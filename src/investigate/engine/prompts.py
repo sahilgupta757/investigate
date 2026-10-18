@@ -41,6 +41,7 @@ def generate_fast_pass(facts: FactsPayload, api_key: str) -> PortfolioReview:
 
     response = client.chat.completions.create(
         model="google/gemini-2.5-flash",
+        max_tokens=1500,
         response_format={"type": "json_object"},
         messages=[
             {"role": "system", "content": SYSTEM_INSTRUCTION},
