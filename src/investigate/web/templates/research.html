@@ -145,11 +145,25 @@ function showReport(r) {
       a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       li.append(a, el('span', s.publisher, 'tag')); return li;
     }));
-    const when = r.data_source === 'live' ? 'live' : 'saved copy';
-    parts.push(el('p', 'Data as of ' + r.data_as_of + ', ' + when + '. ' + r.numbers_checked + ' numbers checked against the data.', 'note'));
+    parts.push(el('p', dataNote(r.data_sources) + ' ' + r.numbers_checked + ' numbers checked against the data.', 'note'));
   }
   parts.push(el('p', r.disclaimer, 'note'));
   reportEl.replaceChildren(...parts);
+}
+
+// One phrase per tool: "fundamentals live, 2026-12-21", "financials from the weekly copy of 2026-12-20".
+function dataNote(sources) {
+  const phrases = (sources || []).map(d => {
+    const name = TOOL_LABEL[d.tool] || d.tool;
+    let text = d.source === 'live' ? name + ' live, ' + d.as_of
+      : d.source === 'weekly' ? name + ' from the weekly copy of ' + d.as_of
+      : name + ' from a saved copy of ' + d.as_of;
+    if (d.weekly_figures_as_of) {
+      text += ' (P/E and market cap use earnings and share count from the weekly copy of ' + d.weekly_figures_as_of + ')';
+    }
+    return text;
+  });
+  return phrases.length ? 'Data: ' + phrases.join('; ') + '.' : '';
 }
 
 function showError(message, gateErrors) {

@@ -62,6 +62,16 @@ class Source(BaseModel):
     url: str
 
 
+class DataSource(BaseModel):
+    """Where one tool's data came from, so the page can label each part honestly."""
+
+    tool: ToolName
+    source: Literal["live", "weekly", "saved"]
+    as_of: date
+    # Set when a live price was combined with per-share figures from the weekly copy.
+    weekly_figures_as_of: date | None = None
+
+
 class Report(BaseModel):
     """What the visitor sees after the gate passes."""
 
@@ -73,7 +83,7 @@ class Report(BaseModel):
     counterpoints: list[str]
     sources: list[Source]
     data_as_of: date
-    data_source: Literal["live", "saved"]
+    data_sources: list[DataSource]
     numbers_checked: int
     disclaimer: str
     out_of_scope: bool = False

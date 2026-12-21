@@ -77,7 +77,8 @@ class ToolResult(BaseModel):
     ticker: str
     data: dict
     as_of: date
-    source: Literal["live", "saved"]
+    # live: fetched now. weekly: the weekly financials copy. saved: a fixed copy of a sample stock.
+    source: Literal["live", "weekly", "saved"]
 
 
 def utc_today() -> date:
@@ -146,7 +147,7 @@ class MarketData:
                 ticker=ticker,
                 data=weekly["financials"],
                 as_of=date.fromisoformat(weekly["as_of"]),
-                source="saved",
+                source="weekly",
             )
             if self._is_fresh(weekly):
                 return weekly_result

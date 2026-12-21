@@ -500,7 +500,7 @@ def test_financials_from_fresh_snapshot(mocker, samples, no_snapshot):
     write_snapshot(no_snapshot)
     fetch = web(mocker, {})
     r = MarketData(samples_dir=samples, today=lambda: date(2026, 12, 23)).financials("DIXON")
-    assert r.source == "saved" and r.as_of == date(2026, 12, 20)
+    assert r.source == "weekly" and r.as_of == date(2026, 12, 20)
     assert r.data["roe_pct"] == 25.2
     assert fetch.call_count == 0
 
@@ -516,7 +516,7 @@ def test_stale_snapshot_is_last_resort(mocker, samples, no_snapshot):
     write_snapshot(no_snapshot, as_of="2026-11-01")
     web(mocker, {SCREENER_URL: (429, "Too Many Requests")})
     r = MarketData(samples_dir=samples, today=lambda: date(2026, 12, 21)).financials("DIXON")
-    assert r.source == "saved" and r.as_of == date(2026, 11, 1)
+    assert r.source == "weekly" and r.as_of == date(2026, 11, 1)
 
 
 def test_financials_name_their_periods(mocker, samples):
