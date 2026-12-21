@@ -4,7 +4,9 @@ Every derived value (crore conversion, distance from the 52-week high) is comput
 Python so the model never does arithmetic.
 """
 
+import html
 import json
+import logging
 import math
 import re
 import threading
@@ -16,6 +18,7 @@ from typing import Any, Literal
 
 import httpx
 import yfinance as yf
+from curl_cffi import requests as browser_requests
 from defusedxml import ElementTree
 from pydantic import BaseModel
 
@@ -32,7 +35,16 @@ NEWS_FEED_URL = "https://news.google.com/rss/search"
 MAX_NEWS_ITEMS = 8
 MAX_TITLE_CHARS = 200
 HTTP_TIMEOUT_S = 10
-CANARY_SYMBOL = "RELIANCE.NS"  # a stock Yahoo always prices, to tell "unknown" from "silent"
+# Yahoo's quote service needs a session cookie ("crumb") that it refuses to cloud servers.
+# Its chart service needs none, and Screener.in has P/E and market cap. Both are fallbacks.
+CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1y&interval=1d"
+SCREENER_URLS = (
+    "https://www.screener.in/company/{ticker}/consolidated/",
+    "https://www.screener.in/company/{ticker}/",
+)
+CRORE = 1e7
+
+log = logging.getLogger(__name__)
 TRADING_DAYS_PER_YEAR = 252
 _ROWS_1M, _ROWS_6M = 21, 126
 
@@ -125,9 +137,10 @@ class MarketData:
                 raise
             return saved
         except Exception as exc:  # Yahoo/network failures of any kind, DataUnavailable included
+            log.warning("%s for %s failed: %s: %s", tool, ticker, type(exc).__name__, exc)
             saved = self._saved(tool, ticker)
             if saved is None:
-                raise DataUnavailable(_unavailable_message(ticker, exc)) from exc
+                raise DataUnavailable(_unavailable_message(ticker)) from exc
             return saved
         result = ToolResult(tool=tool, ticker=ticker, data=data, as_of=key[2], source="live")
         with self._lock:
@@ -149,21 +162,21 @@ class MarketData:
             source="saved",
         )
 
-    def _info(self, ticker: str) -> dict:
-        """Yahoo quote info, NSE first then BSE. Raises UnknownTicker if neither has a price."""
-        for suffix in (".NS", ".BO"):
-            info = yf.Ticker(f"{ticker}{suffix}").info or {}
-            if _num(info.get("currentPrice")) is not None:
-                return info
-        # Yahoo answers some cloud servers with nothing at all. Only call a stock unknown
-        # when Yahoo still prices a stock we know exists.
-        canary = yf.Ticker(CANARY_SYMBOL).info or {}
-        if _num(canary.get("currentPrice")) is None:
-            raise DataUnavailable("the live data source returned nothing for any stock")
-        raise UnknownTicker(f"No NSE or BSE stock found for {ticker}.")
+    def _info(self, ticker: str) -> dict | None:
+        """Yahoo quote info, NSE first then BSE; None when Yahoo gives no price (or refuses)."""
+        try:
+            for suffix in (".NS", ".BO"):
+                info = yf.Ticker(f"{ticker}{suffix}").info or {}
+                if _num(info.get("currentPrice")) is not None:
+                    return info
+        except Exception as exc:
+            log.warning("yahoo quote for %s failed: %s: %s", ticker, type(exc).__name__, exc)
+        return None
 
     def _live_fundamentals(self, ticker: str) -> dict:
         info = self._info(ticker)
+        if info is None:
+            return _fundamentals_from_chart(ticker)
         price = _num(info.get("currentPrice"))
         market_cap = _num(info.get("marketCap"))
         high = _num(info.get("fiftyTwoWeekHigh"))
@@ -190,8 +203,8 @@ class MarketData:
                 closes = [float(c) for c in frame["Close"].dropna()]
                 break
         if not closes:
-            # Empty for both exchanges: unknown stock, or Yahoo is not answering this server.
-            raise UnknownTicker(f"No price history found for {ticker}.")
+            # Empty for both exchanges: unknown stock, or Yahoo is refusing this server.
+            closes = _chart(ticker)["closes"]
         return price_stats(closes)
 
     def _live_news(self, ticker: str) -> dict:
@@ -203,12 +216,96 @@ class MarketData:
         return {"items": parse_news_feed(response.text)}
 
 
-def _unavailable_message(ticker: str, exc: Exception) -> str:
+def _unavailable_message(ticker: str) -> str:
     saved = ", ".join(SAMPLE_TICKERS)
     return (
-        f"Live data for {ticker} is unavailable from the server right now "
-        f"({type(exc).__name__}). Try one of the saved stocks: {saved}."
+        f"Live data for {ticker} is unavailable from the server right now. "
+        f"Try one of the saved stocks: {saved}."
     )
+
+
+def fetch_url(url: str) -> tuple[int, str]:
+    """GET a page the way a browser would (some sources refuse plain HTTP clients)."""
+    response = browser_requests.get(url, impersonate="chrome", timeout=HTTP_TIMEOUT_S)
+    return response.status_code, response.text
+
+
+def _chart(ticker: str) -> dict:
+    """Name, price, 52-week range and daily closes from Yahoo's chart service, NSE then BSE.
+
+    Raises UnknownTicker when both exchanges answer 404, DataUnavailable on any other refusal.
+    """
+    statuses = []
+    for suffix in (".NS", ".BO"):
+        status, body = fetch_url(CHART_URL.format(symbol=f"{ticker}{suffix}"))
+        statuses.append(status)
+        if status != 200:
+            continue
+        result = json.loads(body)["chart"]["result"][0]
+        meta = result["meta"]
+        raw = result["indicators"]["quote"][0].get("close") or []
+        return {
+            "name": meta.get("longName") or meta.get("shortName"),
+            "price": _num(meta.get("regularMarketPrice")),
+            "high": _num(meta.get("fiftyTwoWeekHigh")),
+            "low": _num(meta.get("fiftyTwoWeekLow")),
+            "closes": [float(c) for c in raw if _num(c) is not None],
+        }
+    if all(status == 404 for status in statuses):
+        raise UnknownTicker(f"No NSE or BSE stock found for {ticker}.")
+    raise DataUnavailable(f"chart service answered {statuses}")
+
+
+_RATIO_RE = re.compile(
+    r'<span class="name">\s*([^<]+?)\s*</span>.*?<span class="number">([^<]*)</span>', re.S
+)
+
+
+def _parse_number(text: str) -> float | None:
+    """'77,728' -> 77728.0; blank or non-numeric -> None."""
+    try:
+        return _num(float(html.unescape(text).replace(",", "").strip()))
+    except ValueError:
+        return None
+
+
+def _screener_ratios(ticker: str) -> dict[str, float | None]:
+    """P/E and market cap (crore) from Screener.in; empty values if it cannot be read."""
+    for url in SCREENER_URLS:
+        try:
+            status, body = fetch_url(url.format(ticker=ticker))
+        except Exception as exc:
+            log.warning("screener for %s failed: %s: %s", ticker, type(exc).__name__, exc)
+            break
+        if status != 200:
+            continue
+        block = re.search(r'<ul id="top-ratios">(.*?)</ul>', body, re.S)
+        found = dict(_RATIO_RE.findall(block.group(1))) if block else {}
+        numbers = {name: _parse_number(text) for name, text in found.items()}
+        if numbers.get("Market Cap") is not None:
+            return {"pe_ratio": numbers.get("Stock P/E"), "market_cap_crore": numbers["Market Cap"]}
+    return {"pe_ratio": None, "market_cap_crore": None}
+
+
+def _fundamentals_from_chart(ticker: str) -> dict:
+    """The fundamentals tool's shape, built from the chart service plus Screener ratios."""
+    chart = _chart(ticker)
+    ratios = _screener_ratios(ticker)
+    price, high = chart["price"], chart["high"]
+    below_high = (high - price) / high * 100 if high and price is not None else None
+    crore = ratios["market_cap_crore"]
+    return {
+        "name": chart["name"],
+        "sector": None,
+        "current_price": price,
+        "pe_ratio": _round(ratios["pe_ratio"]),
+        "market_cap": crore * CRORE if crore is not None else None,
+        "market_cap_crore": crore,
+        "fifty_two_week_high": high,
+        "fifty_two_week_low": chart["low"],
+        "pct_below_52w_high": _round(below_high),
+        "weeks_in_range": 52,
+    }
 
 
 def _pct_change(new: float, old: float) -> float | None:
