@@ -1,3 +1,5 @@
+from datetime import date
+
 from investigate.agent.graph import run_research
 from investigate.agent.prompts import DISCLAIMER
 from investigate.agent.state import RunBudget
@@ -30,7 +32,18 @@ def test_happy_path():
     assert rep["counterpoints"] == ["Volatility is 21.7."]
     assert rep["sources"][0]["url"] == "https://n.example/tcs1"
     assert rep["disclaimer"] == DISCLAIMER
-    assert rep["data_source"] == "live" and rep["data_as_of"] == "2026-12-21"
+    assert rep["data_as_of"] == "2026-12-21"
+    assert rep["data_sources"][0] == {
+        "tool": "get_fundamentals",
+        "source": "live",
+        "as_of": "2026-12-21",
+        "weekly_figures_as_of": None,
+    }
+    assert [d["tool"] for d in rep["data_sources"]] == [
+        "get_fundamentals",
+        "get_price_history",
+        "get_recent_news",
+    ]
     assert rep["numbers_checked"] >= 3
     assert rep["ticker"] == "TCS" and rep["question"] == "Quick risk review"
     steps = [e["event"]["step"] for e in ev[:-1]]
@@ -89,4 +102,24 @@ def test_saved_data_is_labelled():
     results["get_recent_news"] = results["get_recent_news"].model_copy(update={"source": "saved"})
     llm = ScriptedLLM([ALL(), json_reply(GOOD), json_reply(CRIT)])
     ev = list(run_research("TCS", "q", llm=llm, data=FakeData(results), budget=RunBudget()))
-    assert ev[-1]["report"]["data_source"] == "saved"
+    news = ev[-1]["report"]["data_sources"][2]
+    assert news["tool"] == "get_recent_news" and news["source"] == "saved"
+
+
+def test_weekly_figures_are_labelled_apart_from_live_prices():
+    results = sample_results()
+    fundamentals = results["get_fundamentals"]
+    results["get_fundamentals"] = fundamentals.model_copy(
+        update={"data": {**fundamentals.data, "per_share_as_of": "2026-12-19"}}
+    )
+    results["get_financials"] = results["get_financials"].model_copy(
+        update={"source": "weekly", "as_of": date(2026, 12, 19)}
+    )
+    calls = tool_reply("get_fundamentals", "get_price_history", "get_recent_news", "get_financials")
+    llm = ScriptedLLM([calls, json_reply(GOOD), json_reply(CRIT)])
+    ev = list(run_research("TCS", "q", llm=llm, data=FakeData(results), budget=RunBudget()))
+    sources = {d["tool"]: d for d in ev[-1]["report"]["data_sources"]}
+    assert sources["get_fundamentals"]["source"] == "live"
+    assert sources["get_fundamentals"]["weekly_figures_as_of"] == "2026-12-19"
+    assert sources["get_financials"]["source"] == "weekly"
+    assert sources["get_financials"]["as_of"] == "2026-12-19"

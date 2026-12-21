@@ -22,7 +22,7 @@ from pydantic import BaseModel, ValidationError
 
 from investigate.agent.gate import check_report, count_checked_numbers
 from investigate.agent.llm import LLM, LLMError, LLMReply, ToolCall
-from investigate.agent.market_data import MarketData
+from investigate.agent.market_data import MarketData, ToolResult
 from investigate.agent.prompts import (
     ANALYST_SYSTEM,
     CRITIC_SYSTEM,
@@ -35,6 +35,7 @@ from investigate.agent.prompts import (
 )
 from investigate.agent.state import (
     Critique,
+    DataSource,
     Draft,
     GateError,
     Report,
@@ -128,6 +129,18 @@ def _assistant_message(reply: LLMReply) -> dict:
             for c in reply.tool_calls
         ]
     return msg
+
+
+def _data_sources(results: list[ToolResult]) -> list[DataSource]:
+    """One label per tool called: live, weekly copy or saved copy, and the date of each."""
+    by_tool: dict[str, DataSource] = {}
+    for r in results:
+        weekly = r.data.get("per_share_as_of") if r.tool == "get_fundamentals" else None
+        by_tool.setdefault(
+            r.tool,
+            DataSource(tool=r.tool, source=r.source, as_of=r.as_of, weekly_figures_as_of=weekly),
+        )
+    return list(by_tool.values())
 
 
 def build_graph(llm: LLM, data: MarketData, budget: RunBudget):
@@ -284,7 +297,7 @@ def build_graph(llm: LLM, data: MarketData, budget: RunBudget):
                 counterpoints=[],
                 sources=[],
                 data_as_of=datetime.now(UTC).date(),
-                data_source="live",
+                data_sources=[],
                 numbers_checked=0,
                 disclaimer=DISCLAIMER,
                 out_of_scope=True,
@@ -305,7 +318,7 @@ def build_graph(llm: LLM, data: MarketData, budget: RunBudget):
             counterpoints=[c for c in state["critique"].counterpoints if c.strip()],
             sources=sources,
             data_as_of=min((r.as_of for r in results), default=datetime.now(UTC).date()),
-            data_source="saved" if any(r.source == "saved" for r in results) else "live",
+            data_sources=_data_sources(results),
             numbers_checked=count_checked_numbers(draft, state["critique"]),
             disclaimer=DISCLAIMER,
         )
