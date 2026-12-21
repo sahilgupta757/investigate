@@ -1,30 +1,41 @@
+"""FastAPI wrapper: the public research demo and the local portfolio dashboard."""
+
 import os
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
+from investigate.config import get_settings
 from investigate.engine.enrichment import build_facts_payload
 from investigate.engine.portfolio import get_current_portfolio
 from investigate.engine.prompts import generate_fast_pass
 from investigate.engine.validator import HallucinationError
 
-app = FastAPI()
+app = FastAPI(title="InvestiGate")
 templates = Jinja2Templates(directory=os.path.join(os.path.dirname(__file__), "templates"))
 
 
-@app.get("/")
-def dashboard(request: Request):
-    openalgo_url = os.environ.get("OPENALGO_URL", "http://openalgo:5000")
-    openalgo_api_key = os.environ.get("OPENALGO_API_KEY", "dummy")
-    cache_path = os.environ.get("CACHE_PATH", "/app/data/cache.json")
+@app.get("/healthz")
+def healthz() -> dict[str, str]:
+    """Liveness check for the hosting platform."""
+    return {"status": "ok"}
 
-    snapshot, is_stale = get_current_portfolio(openalgo_url, openalgo_api_key, cache_path)
 
+@app.get("/", response_class=HTMLResponse)
+def home(request: Request):
+    """Research page in demo mode; the portfolio dashboard otherwise."""
+    settings = get_settings()
+    if settings.demo_mode:
+        return templates.TemplateResponse(request=request, name="research.html", context={})
+
+    snapshot, is_stale = get_current_portfolio(
+        settings.openalgo_url, settings.openalgo_api_key, settings.cache_path
+    )
     if snapshot is None:
         return templates.TemplateResponse(
             request=request, name="dashboard.html", context={"empty_state": True}
         )
-
     return templates.TemplateResponse(
         request=request,
         name="dashboard.html",
@@ -38,24 +49,30 @@ def dashboard(request: Request):
     )
 
 
+@app.get("/research", response_class=HTMLResponse)
+def research_page(request: Request):
+    """The research demo page (also reachable from the local dashboard)."""
+    return templates.TemplateResponse(request=request, name="research.html", context={})
+
+
 @app.post("/api/fast-pass")
 def fast_pass():
-    openalgo_url = os.environ.get("OPENALGO_URL", "http://openalgo:5000")
-    openalgo_api_key = os.environ.get("OPENALGO_API_KEY", "dummy")
-    cache_path = os.environ.get("CACHE_PATH", "/app/data/cache.json")
-    openrouter_api_key = os.environ.get("OPENROUTER_API_KEY")
-
-    if not openrouter_api_key:
+    """Portfolio fast pass from the local dashboard. Not available in demo mode."""
+    settings = get_settings()
+    if settings.demo_mode:
+        raise HTTPException(status_code=404, detail="Not Found")
+    if not settings.openrouter_api_key:
         raise HTTPException(status_code=500, detail="OPENROUTER_API_KEY is missing")
 
-    snapshot, _ = get_current_portfolio(openalgo_url, openalgo_api_key, cache_path)
+    snapshot, _ = get_current_portfolio(
+        settings.openalgo_url, settings.openalgo_api_key, settings.cache_path
+    )
     if snapshot is None:
         raise HTTPException(status_code=400, detail="No portfolio data available")
 
     facts = build_facts_payload(snapshot)
-
     try:
-        review = generate_fast_pass(facts, openrouter_api_key)
+        review = generate_fast_pass(facts, settings.openrouter_api_key)
         return review.model_dump()
     except HallucinationError as e:
         raise HTTPException(status_code=500, detail=str(e)) from e

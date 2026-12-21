@@ -44,3 +44,21 @@ def test_dashboard_empty_state():
         response = client.get("/")
         assert response.status_code == 200
         assert "log into OpenAlgo" in response.text or "connect the broker" in response.text
+
+
+def test_healthz():
+    from investigate.web.app import app
+
+    assert TestClient(app).get("/healthz").json() == {"status": "ok"}
+
+
+def test_demo_mode_hides_broker_routes(monkeypatch):
+    monkeypatch.setenv("DEMO_MODE", "true")
+    from investigate.web.app import app
+
+    c = TestClient(app)
+    assert c.post("/api/fast-pass").status_code == 404
+    home = c.get("/")
+    assert home.status_code == 200
+    assert "research agent demo" in home.text
+    assert "Invested Value" not in home.text
