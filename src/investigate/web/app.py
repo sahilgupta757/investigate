@@ -10,8 +10,9 @@ from fastapi.responses import HTMLResponse, StreamingResponse
 from fastapi.templating import Jinja2Templates
 from starlette.background import BackgroundTask
 
+from investigate.agent.fallback import FallbackLLM, gemini_free_chain
 from investigate.agent.limits import LimitExceeded, RunLimiter
-from investigate.agent.llm import LLM, OpenRouterLLM
+from investigate.agent.llm import LLM, ChatLLM
 from investigate.agent.market_data import (
     SAMPLE_TICKERS,
     DataUnavailable,
@@ -42,16 +43,28 @@ def get_market_data() -> MarketData:
 
 
 @lru_cache(maxsize=4)
-def _llm_for(api_key: str, model: str, max_tokens: int) -> OpenRouterLLM:
-    return OpenRouterLLM(api_key, model, max_tokens)
+def _llm_for(provider: str, api_key: str, model: str, max_tokens: int) -> ChatLLM:
+    return ChatLLM(api_key, model, max_tokens, provider)
+
+
+@lru_cache(maxsize=2)
+def _gemini_chain(api_key: str, max_tokens: int) -> FallbackLLM:
+    return gemini_free_chain(api_key, max_tokens)
 
 
 def get_llm() -> LLM | None:
-    """The configured model client, or None when no API key is set."""
+    """The configured model client, or None when the provider's API key is not set.
+
+    Gemini gets the free-model fallback chain (LLM_MODEL is not used); OpenRouter gets the
+    single model LLM_MODEL names.
+    """
     s = get_settings()
-    if not s.openrouter_api_key:
+    key = s.llm_api_key()
+    if not key:
         return None
-    return _llm_for(s.openrouter_api_key, s.llm_model, s.max_tokens_per_call)
+    if s.llm_provider == "gemini":
+        return _gemini_chain(key, s.max_tokens_per_call)
+    return _llm_for(s.llm_provider, key, s.llm_model, s.max_tokens_per_call)
 
 
 @lru_cache(maxsize=1)

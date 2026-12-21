@@ -1,3 +1,6 @@
+import pytest
+from pydantic import ValidationError
+
 from investigate.config import get_settings
 
 
@@ -25,3 +28,18 @@ def test_env_overrides(monkeypatch):
 def test_demo_mode_false_values(monkeypatch):
     monkeypatch.setenv("DEMO_MODE", "0")
     assert get_settings().demo_mode is False
+
+
+def test_provider_picks_its_own_key(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-key")
+    monkeypatch.setenv("GEMINI_API_KEY", "g-key")
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
+    assert get_settings().llm_api_key() == "or-key"
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    assert get_settings().llm_api_key() == "g-key"
+
+
+def test_unknown_provider_is_refused(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "other")
+    with pytest.raises(ValidationError):
+        get_settings()

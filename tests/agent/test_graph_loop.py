@@ -1,7 +1,7 @@
 import json
 
 from investigate.agent.graph import build_graph, initial_state, parse_json_reply
-from investigate.agent.llm import LLMError
+from investigate.agent.llm import LLMError, LLMReply, ToolCall
 from investigate.agent.state import Draft, RunBudget
 from tests.agent.fakes import (
     FakeData,
@@ -99,3 +99,28 @@ def test_parse_json_reply_variants():
         except ValueError:
             continue
         raise AssertionError(f"accepted {bad!r}")
+
+
+def test_provider_extras_on_a_tool_call_are_sent_back():
+    # Gemini 3 needs each tool call's thought signature returned with the next request.
+    signed = ToolCall(
+        id="c1",
+        name="get_fundamentals",
+        arguments={"ticker": "TCS"},
+        extra_content={"google": {"thought_signature": "sig"}},
+    )
+    _, llm = run([LLMReply(content=None, tool_calls=[signed]), json_reply(D), json_reply(C)])
+    sent = llm.calls[1]["messages"][-2]["tool_calls"][0]
+    assert sent["extra_content"] == {"google": {"thought_signature": "sig"}}
+
+
+def test_no_extras_key_when_the_provider_sent_none():
+    _, llm = run([tool_reply("get_fundamentals"), json_reply(D), json_reply(C)])
+    assert "extra_content" not in llm.calls[1]["messages"][-2]["tool_calls"][0]
+
+
+def test_trace_names_the_model_that_answered():
+    state, _ = run([tool_reply("get_fundamentals"), json_reply(D), json_reply(C)])
+    llm_steps = [e for e in state["trace"] if e.kind == "llm"]
+    assert llm_steps and all(e.model == "fake" for e in llm_steps)
+    assert all(e.model is None for e in state["trace"] if e.kind == "tool")
