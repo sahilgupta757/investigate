@@ -1,7 +1,13 @@
 import pytest
 
 from investigate.engine.enrichment import EnrichedHolding, FactsPayload
-from investigate.engine.validator import HallucinationError, validate_grounding
+from investigate.engine.validator import (
+    HallucinationError,
+    claim_numbers,
+    collect_valid_numbers,
+    ungrounded_numbers,
+    validate_grounding,
+)
 
 
 def test_validate_grounding_success():
@@ -60,3 +66,47 @@ def test_validate_grounding_checks_numeric_json_values():
     facts = FactsPayload(total_value=100.0, holdings_data={})
     with pytest.raises(HallucinationError):
         validate_grounding('{"score": 42}', facts)
+
+
+V = {17.34, 1671268.56, 52.0, -3.2, 12.0}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "PE is 17.3 in FY25 and Q3 was fine",
+        "near its 52-week high over a 6-month span",
+        "market cap of ₹16,71,268.56 crore",
+        "worth 1,671,268.56 crore",
+        "fell 3.2% this month",
+        "as of 21 Dec 2026 and on 2026-12-21",
+        "in FY2025-26 and 2024-25",
+        "on December 21 and 3 March",
+    ],
+)
+def test_accepted(text):
+    assert ungrounded_numbers(text, V) == []
+
+
+def test_letter_after_is_still_a_claim():
+    assert ungrounded_numbers("revenue of 1.5B", V) == ["1.5"]
+
+
+def test_wrong_rounding_rejected():
+    assert ungrounded_numbers("PE is 18", V) == ["18"]
+
+
+def test_currency_prefix_is_a_claim():
+    assert ungrounded_numbers("trades at Rs.1200", V) == ["1200"]
+
+
+def test_year_does_not_eat_a_decimal_price():
+    assert claim_numbers("price of 2025.5 today") == ["2025.5"]
+
+
+def test_numbers_inside_tool_text_count():
+    assert collect_valid_numbers({"t": "profit up 12% to ₹16,371 crore", "n": 5}) == {
+        12.0,
+        16371.0,
+        5.0,
+    }
