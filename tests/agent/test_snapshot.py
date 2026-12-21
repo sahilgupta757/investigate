@@ -1,7 +1,13 @@
 import json
 from datetime import date
 
-from investigate.agent.snapshot import FinancialsSnapshot, load_universe, merge, per_share
+from investigate.agent.snapshot import (
+    SNAPSHOT_PATH,
+    FinancialsSnapshot,
+    load_universe,
+    merge,
+    per_share,
+)
 
 
 def test_per_share_from_price_pe_and_market_cap():
@@ -42,3 +48,11 @@ def test_snapshot_lookup(tmp_path):
 
 def test_missing_snapshot_file_is_empty(tmp_path):
     assert FinancialsSnapshot(tmp_path / "nope.json").entry("DIXON") is None
+
+
+def test_shipped_snapshot_names_its_periods():
+    stocks = json.loads(SNAPSHOT_PATH.read_text())["stocks"]
+    assert len(stocks) == 200
+    for entry in stocks.values():
+        assert entry["financials"]["growth_periods_years"] == [3, 5]
+        assert entry["financials"]["ttm_months"] == 12

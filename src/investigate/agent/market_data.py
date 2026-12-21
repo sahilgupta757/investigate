@@ -420,6 +420,9 @@ def financials_from_page(figures: str, page: str) -> dict:
         "net_worth_crore": net_worth,
         "debt_to_equity": _round(debt_to_equity),
         "balance_sheet_as_of": as_of,
+        # The periods behind the field names, as values, so "3-year growth" can be checked.
+        "growth_periods_years": [3, 5],
+        "ttm_months": 12,
     }
 
 
