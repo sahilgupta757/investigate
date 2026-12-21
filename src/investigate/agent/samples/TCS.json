@@ -1,0 +1,15 @@
+{
+  "as_of": "2026-12-21",
+  "get_fundamentals": {
+    "name": "Tata Consultancy Services Limited",
+    "sector": "Technology",
+    "current_price": 2513.7,
+    "pe_ratio": 17.31,
+    "market_cap": 9094786187264.0,
+    "market_cap_crore": 909478.62,
+    "fifty_two_week_high": 3350.0,
+    "fifty_two_week_low": 1976.8,
+    "pct_below_52w_high": 24.96,
+    "weeks_in_range": 52
+  }
+}

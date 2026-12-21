@@ -1,0 +1,15 @@
+{
+  "as_of": "2026-12-21",
+  "get_fundamentals": {
+    "name": "Reliance Industries Limited",
+    "sector": "Energy",
+    "current_price": 1235.5,
+    "pe_ratio": 20.33,
+    "market_cap": 16719452045312.0,
+    "market_cap_crore": 1671945.2,
+    "fifty_two_week_high": 1611.8,
+    "fifty_two_week_low": 1152.2,
+    "pct_below_52w_high": 23.35,
+    "weeks_in_range": 52
+  }
+}
