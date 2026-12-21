@@ -354,3 +354,107 @@ def test_parse_screener_number(text, want):
     from investigate.agent.market_data import _parse_number
 
     assert _parse_number(text) == want
+
+
+# ---- financials (Screener.in) --------------------------------------------------
+
+SCREENER_URL = "https://www.screener.in/company/"
+
+
+def ranges(title, rows):
+    cells = "".join(f"<tr> <td>{k}:</td> <td>{v}</td> </tr>" for k, v in rows)
+    return f'<table class="ranges-table"> <tr> <th colspan="2">{title}</th> </tr> {cells} </table>'
+
+
+def financials_page(borrowings="295", dividend="0.08"):
+    top = f"""<ul id="top-ratios">
+<li> <span class="name"> Market Cap </span> <span class="value"> <span class="number">77,728</span> Cr. </span> </li>
+<li> <span class="name"> Current Price </span> <span class="value"> <span class="number">12,740</span> </span> </li>
+<li> <span class="name"> Stock P/E </span> <span class="value"> <span class="number">50.1</span> </span> </li>
+<li> <span class="name"> Book Value </span> <span class="value"> <span class="number">961</span> </span> </li>
+<li> <span class="name"> Dividend Yield </span> <span class="value"> <span class="number">{dividend}</span> % </span> </li>
+<li> <span class="name"> ROCE </span> <span class="value"> <span class="number">29.2</span> % </span> </li>
+<li> <span class="name"> ROE </span> <span class="value"> <span class="number">25.2</span> % </span> </li>
+</ul>"""
+    growth = (
+        ranges(
+            "Compounded Sales Growth",
+            [("10 Years", "43%"), ("5 Years", "50%"), ("3 Years", "59%"), ("TTM", "21%")],
+        )
+        + ranges(
+            "Compounded Profit Growth",
+            [("10 Years", "39%"), ("5 Years", "43%"), ("3 Years", "52%"), ("TTM", "-4%")],
+        )
+        + ranges(
+            "Return on Equity",
+            [("10 Years", "24%"), ("5 Years", "23%"), ("3 Years", "26%"), ("Last Year", "31%")],
+        )
+    )
+    sheet = f"""<section id="balance-sheet"> <table class="data-table"> <thead> <tr> <th class="text"></th>
+<th>Mar 2024</th> <th>Mar 2025</th> <th>Sep 2025</th> </tr> </thead> <tbody>
+<tr> <td class="text"> Equity Capital </td> <td>12</td> <td>12</td> <td>12</td> </tr>
+<tr> <td class="text"> Reserves </td> <td>2,600</td> <td>3,200</td> <td>3,920</td> </tr>
+<tr> <td class="text"> <button onclick="x"> Borrowings&nbsp;<span>+</span> </button> </td> <td>200</td> <td>250</td> <td>{borrowings}</td> </tr>
+</tbody> </table> </section>"""
+    return top + growth + sheet
+
+
+def test_financials_from_screener(mocker, samples):
+    web(mocker, {SCREENER_URL + "DIXON/consolidated/": (200, financials_page())})
+    r = MarketData(samples_dir=samples).financials("DIXON")
+    assert r.tool == "get_financials" and r.source == "live"
+    d = r.data
+    assert d["figures"] == "consolidated"
+    assert (d["sales_growth_3y_pct"], d["sales_growth_5y_pct"], d["sales_growth_ttm_pct"]) == (
+        59.0,
+        50.0,
+        21.0,
+    )
+    assert (d["profit_growth_3y_pct"], d["profit_growth_5y_pct"], d["profit_growth_ttm_pct"]) == (
+        52.0,
+        43.0,
+        -4.0,
+    )
+    assert (d["roe_pct"], d["roe_3y_avg_pct"], d["roce_pct"]) == (25.2, 26.0, 29.2)
+    assert d["book_value"] == 961.0 and d["price_to_book"] == 13.26
+    assert d["dividend_yield_pct"] == 0.08
+    assert d["borrowings_crore"] == 295.0 and d["net_worth_crore"] == 3932.0
+    assert d["debt_to_equity"] == 0.08
+    assert d["balance_sheet_as_of"] == "Sep 2025"
+
+
+def test_financials_standalone_when_no_consolidated(mocker, samples):
+    web(
+        mocker,
+        {
+            SCREENER_URL + "DIXON/consolidated/": (404, "not found"),  # checked first
+            SCREENER_URL + "DIXON/": (200, financials_page()),
+        },
+    )
+    assert MarketData(samples_dir=samples).financials("DIXON").data["figures"] == "standalone"
+
+
+def test_financials_missing_parts_are_none(mocker, samples):
+    web(mocker, {SCREENER_URL + "DIXON/consolidated/": (200, "<html>no tables</html>")})
+    d = MarketData(samples_dir=samples).financials("DIXON").data
+    assert d["roe_pct"] is None and d["debt_to_equity"] is None and d["sales_growth_3y_pct"] is None
+
+
+def test_financials_debt_free(mocker, samples):
+    web(mocker, {SCREENER_URL + "DIXON/consolidated/": (200, financials_page(borrowings="0"))})
+    assert MarketData(samples_dir=samples).financials("DIXON").data["debt_to_equity"] == 0.0
+
+
+def test_financials_unknown_stock(mocker, samples):
+    web(mocker, {})
+    with pytest.raises(UnknownTicker):
+        MarketData(samples_dir=samples).financials("NOTREAL")
+
+
+def test_financials_blocked_uses_saved_for_sample(mocker, samples):
+    (samples / "TCS.json").write_text(
+        json.dumps({"as_of": "2026-12-20", "get_financials": {"roe_pct": 52.4}})
+    )
+    web(mocker, {SCREENER_URL: (403, "blocked")})
+    r = MarketData(samples_dir=samples).financials("TCS")
+    assert r.source == "saved" and r.data["roe_pct"] == 52.4

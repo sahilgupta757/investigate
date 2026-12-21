@@ -24,7 +24,7 @@ def test_runs_the_named_tool():
     assert out.call_id == "c1" and out.duration_ms >= 0
 
 
-@pytest.mark.parametrize("name", ["get_price_history", "get_recent_news"])
+@pytest.mark.parametrize("name", ["get_price_history", "get_recent_news", "get_financials"])
 def test_runs_other_tools(name):
     out = run_tool(
         call(name=name, ticker="TCS.NS"), run_ticker="TCS", data=FakeData(sample_results())

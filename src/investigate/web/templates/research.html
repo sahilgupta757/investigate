@@ -89,7 +89,7 @@
 const $ = id => document.getElementById(id);
 const form = $('form'), tickerBox = $('ticker'), ownBox = $('own');
 const runBtn = $('run'), statusEl = $('status'), reportEl = $('report'), traceEl = $('trace');
-const TOOL_LABEL = { get_fundamentals: 'fundamentals', get_price_history: 'price history', get_recent_news: 'news' };
+const TOOL_LABEL = { get_fundamentals: 'fundamentals', get_price_history: 'price history', get_recent_news: 'news', get_financials: 'financials' };
 let totals = { ms: 0, tokens: 0, cost: 0, costKnown: true };
 
 function el(tag, text, cls) {

@@ -25,7 +25,7 @@ from pydantic import BaseModel
 SAMPLES_DIR = Path(__file__).parent / "samples"
 SAMPLE_TICKERS: tuple[str, ...] = ("RELIANCE", "TCS", "HDFCBANK", "INFY", "ITC")
 
-ToolName = Literal["get_fundamentals", "get_price_history", "get_recent_news"]
+ToolName = Literal["get_fundamentals", "get_price_history", "get_recent_news", "get_financials"]
 
 _TICKER_RE = re.compile(r"^[A-Z0-9&-]{1,15}$")
 _SUFFIX_RE = re.compile(r"\.(NS|BO)$")
@@ -120,6 +120,10 @@ class MarketData:
     def news(self, ticker: str) -> ToolResult:
         """Up to 8 recent headlines about the company, newest first. Third-party text."""
         return self._get("get_recent_news", ticker, self._live_news)
+
+    def financials(self, ticker: str) -> ToolResult:
+        """Growth, returns on capital, book value, dividend yield and debt, from Screener.in."""
+        return self._get("get_financials", ticker, _live_financials)
 
     # ---- plumbing -----------------------------------------------------------------
 
@@ -264,27 +268,110 @@ _RATIO_RE = re.compile(
 def _parse_number(text: str) -> float | None:
     """'77,728' -> 77728.0; blank or non-numeric -> None."""
     try:
-        return _num(float(html.unescape(text).replace(",", "").strip()))
+        return _num(float(html.unescape(text).replace(",", "").replace("%", "").strip()))
     except ValueError:
         return None
 
 
+def _screener_page(ticker: str) -> tuple[str, str]:
+    """Screener.in company page as (figures, html): consolidated if it exists, else standalone.
+
+    Raises UnknownTicker when both pages are 404, DataUnavailable on any other refusal.
+    """
+    statuses = []
+    for figures, url in zip(("consolidated", "standalone"), SCREENER_URLS, strict=True):
+        status, body = fetch_url(url.format(ticker=ticker))
+        statuses.append(status)
+        if status == 200:
+            return figures, body
+        if status != 404:
+            break
+    if statuses == [404, 404]:
+        raise UnknownTicker(f"No company page found for {ticker}.")
+    raise DataUnavailable(f"screener answered {statuses}")
+
+
+def _top_ratios(page: str) -> dict[str, float | None]:
+    """The headline numbers at the top of a Screener page, keyed by their label."""
+    block = re.search(r'<ul id="top-ratios">(.*?)</ul>', page, re.S)
+    found = _RATIO_RE.findall(block.group(1)) if block else []
+    return {name: _parse_number(text) for name, text in found}
+
+
 def _screener_ratios(ticker: str) -> dict[str, float | None]:
     """P/E and market cap (crore) from Screener.in; empty values if it cannot be read."""
-    for url in SCREENER_URLS:
-        try:
-            status, body = fetch_url(url.format(ticker=ticker))
-        except Exception as exc:
-            log.warning("screener for %s failed: %s: %s", ticker, type(exc).__name__, exc)
-            break
-        if status != 200:
-            continue
-        block = re.search(r'<ul id="top-ratios">(.*?)</ul>', body, re.S)
-        found = dict(_RATIO_RE.findall(block.group(1))) if block else {}
-        numbers = {name: _parse_number(text) for name, text in found.items()}
-        if numbers.get("Market Cap") is not None:
-            return {"pe_ratio": numbers.get("Stock P/E"), "market_cap_crore": numbers["Market Cap"]}
-    return {"pe_ratio": None, "market_cap_crore": None}
+    try:
+        ratios = _top_ratios(_screener_page(ticker)[1])
+    except Exception as exc:
+        log.warning("screener for %s failed: %s: %s", ticker, type(exc).__name__, exc)
+        ratios = {}
+    return {"pe_ratio": ratios.get("Stock P/E"), "market_cap_crore": ratios.get("Market Cap")}
+
+
+def _text(fragment: str) -> str:
+    """Visible text of an HTML fragment, whitespace collapsed."""
+    plain = html.unescape(re.sub(r"<[^>]+>", " ", fragment)).replace("\xa0", " ")
+    return re.sub(r"\s+", " ", plain).strip()
+
+
+def _ranges_tables(page: str) -> dict[str, dict[str, float | None]]:
+    """Screener's small growth tables: {"Compounded Sales Growth": {"3 Years": 59.0, ...}}."""
+    tables = {}
+    for body in re.findall(r'<table class="ranges-table">(.*?)</table>', page, re.S):
+        title = re.search(r"<th[^>]*>(.*?)</th>", body, re.S)
+        rows = re.findall(r"<td>(.*?):</td>\s*<td>(.*?)</td>", body, re.S)
+        if title:
+            tables[_text(title.group(1))] = {_text(k): _parse_number(_text(v)) for k, v in rows}
+    return tables
+
+
+def _balance_sheet(page: str) -> tuple[str | None, dict[str, float | None]]:
+    """Latest balance-sheet column: (its date label, {row label: value in crore})."""
+    section = re.search(r'id="balance-sheet".*?</table>', page, re.S)
+    if not section:
+        return None, {}
+    headers = [_text(h) for h in re.findall(r"<th[^>]*>(.*?)</th>", section.group(0), re.S)]
+    latest: dict[str, float | None] = {}
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", section.group(0), re.S):
+        cells = [_text(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(cells) >= 2:
+            latest[cells[0].rstrip("+ ").strip()] = _parse_number(cells[-1])
+    return (headers[-1] if headers else None), latest
+
+
+def _live_financials(ticker: str) -> dict:
+    figures, page = _screener_page(ticker)
+    ratios = _top_ratios(page)
+    growth = _ranges_tables(page)
+    sales = growth.get("Compounded Sales Growth", {})
+    profit = growth.get("Compounded Profit Growth", {})
+    roe_history = growth.get("Return on Equity", {})
+    as_of, sheet = _balance_sheet(page)
+
+    price, book = ratios.get("Current Price"), ratios.get("Book Value")
+    equity, reserves = sheet.get("Equity Capital"), sheet.get("Reserves")
+    net_worth = equity + reserves if equity is not None and reserves is not None else None
+    borrowings = sheet.get("Borrowings")
+    debt_to_equity = borrowings / net_worth if borrowings is not None and net_worth else None
+    return {
+        "figures": figures,
+        "sales_growth_3y_pct": sales.get("3 Years"),
+        "sales_growth_5y_pct": sales.get("5 Years"),
+        "sales_growth_ttm_pct": sales.get("TTM"),
+        "profit_growth_3y_pct": profit.get("3 Years"),
+        "profit_growth_5y_pct": profit.get("5 Years"),
+        "profit_growth_ttm_pct": profit.get("TTM"),
+        "roe_pct": ratios.get("ROE"),
+        "roe_3y_avg_pct": roe_history.get("3 Years"),
+        "roce_pct": ratios.get("ROCE"),
+        "book_value": book,
+        "price_to_book": _round(price / book) if price is not None and book else None,
+        "dividend_yield_pct": ratios.get("Dividend Yield"),
+        "borrowings_crore": borrowings,
+        "net_worth_crore": net_worth,
+        "debt_to_equity": _round(debt_to_equity),
+        "balance_sheet_as_of": as_of,
+    }
 
 
 def _fundamentals_from_chart(ticker: str) -> dict:
