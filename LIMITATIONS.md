@@ -1,39 +1,44 @@
 # Limitations
 
-## This Is Not Investment Advice
+## This is not investment advice
 
-InvestiGate is a **personal research tool** built for the author's own
-investment due diligence and as an applied AI engineering learning project.
+InvestiGate is a personal showcase and learning project. It is not a financial product or an
+advisory service, and it is not registered with SEBI as an investment adviser or research
+analyst.
 
-- It is **not** a financial product, service, or advisory platform.
-- It does **not** provide investment recommendations, buy/sell signals, or
-  portfolio advice to anyone.
-- Any stance language (buy / hold / avoid) produced by the system reflects
-  an automated analysis for the author's personal use and should **never**
-  be interpreted as advice to others.
+- The public demo never gives a buy, sell or hold call, a rating or a price target. Reports
+  that contain recommendation language are blocked by code before they are shown.
+- A report describes public data about one stock. It does not know your situation, and it can
+  be wrong.
 
-## Known Technical Limitations
+## The data may be old or incomplete
 
-- **LLM outputs can be wrong.** Despite grounding validation, the system
-  relies on language models that can hallucinate, misinterpret context, or
-  produce incorrect analysis. All outputs should be independently verified.
-- **PDF parsing is imperfect.** Indian annual reports contain complex table
-  layouts, scanned pages, and footnote-heavy financial statements. Some
-  information may be incorrectly extracted or missed entirely.
-- **Data freshness varies.** Broker tokens expire nightly. Structured data
-  depends on API availability. Annual reports are published annually.
-- **Single-user, self-hosted.** No multi-user support, no hosted deployment,
-  no authentication layer.
+- Data comes from public sources (Yahoo Finance, Screener.in and Google News) that can be
+  late, wrong or unavailable.
+- When a live source fails, the five sample stocks fall back to a saved copy, and company
+  financials fall back to a weekly copy. Every report says which data was live, which was a
+  copy, and the date of that copy.
+- A missing value stays missing. The agent does not estimate it.
 
-## Regulatory Context
+## News is third-party text
 
-SEBI (Securities and Exchange Board of India) regulates investment advice
-in India. This project operates within the bounds of personal research and
-is not registered as an investment advisor or research analyst under SEBI
-regulations.
+Headlines and publisher names come from other websites. The app passes them to the model as
+data, caps their length and checks that every link in a report came from a news result. It
+cannot check whether a headline is true.
 
-## Use at Your Own Risk
+## The model can still be wrong
 
-If you use this tool, you accept full responsibility for any investment
-decisions you make. The author accepts no liability for financial losses
-arising from the use of this software.
+Code checks that every number in a report appears in the tool data. It does not check that a
+number is attached to the right field, or that the reasoning around it is sound. The second
+model call that argues against each report helps, but it is not a guarantee.
+
+## Limits may refuse a run
+
+To keep a free public demo running, each visitor gets 5 runs per day and the whole site 50,
+with at most 2 at a time. The free model tier also has daily quotas that reset at midnight
+Pacific time (1:30 pm IST). When a limit is reached, the page says so instead of running.
+
+## Use at your own risk
+
+You are responsible for any investment decision you make. The author accepts no liability
+for losses arising from the use of this software.
