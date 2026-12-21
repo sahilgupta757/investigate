@@ -5,21 +5,31 @@ from functools import lru_cache
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import HTMLResponse, StreamingResponse
 from fastapi.templating import Jinja2Templates
+from starlette.background import BackgroundTask
 
+from investigate.agent.limits import LimitExceeded, RunLimiter
+from investigate.agent.llm import LLM, OpenRouterLLM
 from investigate.agent.market_data import (
     SAMPLE_TICKERS,
     DataUnavailable,
     InvalidTicker,
     MarketData,
     UnknownTicker,
+    normalize_ticker,
 )
+from investigate.agent.prompts import QUESTIONS
+from investigate.agent.state import RunBudget
 from investigate.config import get_settings
 from investigate.engine.enrichment import build_facts_payload
 from investigate.engine.portfolio import get_current_portfolio
 from investigate.engine.prompts import generate_fast_pass
 from investigate.engine.validator import HallucinationError
+from investigate.web.research import ResearchRequest, research_stream, visitor_id
+
+__all__ = ["app", "research_stream", "visitor_id"]
 
 app = FastAPI(title="InvestiGate")
 templates = Jinja2Templates(directory=os.path.join(os.path.dirname(__file__), "templates"))
@@ -29,6 +39,26 @@ templates = Jinja2Templates(directory=os.path.join(os.path.dirname(__file__), "t
 def get_market_data() -> MarketData:
     """One shared market-data instance, so its day cache is shared across requests."""
     return MarketData()
+
+
+@lru_cache(maxsize=4)
+def _llm_for(api_key: str, model: str, max_tokens: int) -> OpenRouterLLM:
+    return OpenRouterLLM(api_key, model, max_tokens)
+
+
+def get_llm() -> LLM | None:
+    """The configured model client, or None when no API key is set."""
+    s = get_settings()
+    if not s.openrouter_api_key:
+        return None
+    return _llm_for(s.openrouter_api_key, s.llm_model, s.max_tokens_per_call)
+
+
+@lru_cache(maxsize=1)
+def get_limiter() -> RunLimiter:
+    """One shared limiter for this process, sized from settings at first use."""
+    s = get_settings()
+    return RunLimiter(s.runs_per_visitor_per_day, s.runs_per_day, s.max_concurrent_runs)
 
 
 @app.get("/healthz")
@@ -43,7 +73,9 @@ def home(request: Request):
     settings = get_settings()
     if settings.demo_mode:
         return templates.TemplateResponse(
-            request=request, name="research.html", context={"samples": SAMPLE_TICKERS}
+            request=request,
+            name="research.html",
+            context={"samples": SAMPLE_TICKERS, "questions": QUESTIONS},
         )
 
     snapshot, is_stale = get_current_portfolio(
@@ -70,7 +102,9 @@ def home(request: Request):
 def research_page(request: Request):
     """The research demo page (also reachable from the local dashboard)."""
     return templates.TemplateResponse(
-        request=request, name="research.html", context={"samples": SAMPLE_TICKERS}
+        request=request,
+        name="research.html",
+        context={"samples": SAMPLE_TICKERS, "questions": QUESTIONS},
     )
 
 
@@ -110,3 +144,66 @@ def data_check(ticker: str, data: Annotated[MarketData, Depends(get_market_data)
         raise HTTPException(status_code=404, detail=str(e)) from e
     except DataUnavailable as e:
         raise HTTPException(status_code=503, detail=str(e)) from e
+
+
+@app.post("/api/research")
+async def research(
+    body: ResearchRequest,
+    request: Request,
+    data: Annotated[MarketData, Depends(get_market_data)],
+    limiter: Annotated[RunLimiter, Depends(get_limiter)],
+    llm: Annotated[LLM | None, Depends(get_llm)],
+) -> StreamingResponse:
+    """Run the research agent for one stock and stream its trace, then the report."""
+    try:
+        ticker = normalize_ticker(body.ticker)
+    except InvalidTicker as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+    if llm is None:
+        raise HTTPException(status_code=503, detail="The demo is not configured with a model key.")
+    try:
+        slot = limiter.try_start(visitor_id(request))
+    except LimitExceeded as e:
+        raise HTTPException(
+            status_code=429,
+            detail={"reason": e.reason, "retry_after_s": e.retry_after_s},
+            headers={"Retry-After": str(e.retry_after_s)},
+        ) from e
+    try:
+        # Resolve the stock before any model call, so a bad ticker costs nothing.
+        await run_in_threadpool(data.fundamentals, ticker)
+    except UnknownTicker as e:
+        slot.refund()
+        raise HTTPException(status_code=404, detail=str(e)) from e
+    except DataUnavailable as e:
+        slot.refund()
+        raise HTTPException(status_code=503, detail=str(e)) from e
+    except Exception:
+        slot.refund()
+        raise
+
+    s = get_settings()
+    budget = RunBudget(s.max_turns, s.llm_timeout_s, s.tool_timeout_s, s.run_timeout_s)
+    events = research_stream(ticker, body.question, llm, data, budget, slot)
+
+    async def stream():
+        try:
+            while True:
+                chunk = await run_in_threadpool(next, events, None)
+                if chunk is None:
+                    break
+                yield chunk
+        finally:
+            # On disconnect the in-flight step finishes in its thread; no further step starts.
+            try:
+                events.close()
+            except ValueError:  # still running in a worker thread; it is closed when freed
+                pass
+
+    return StreamingResponse(
+        stream(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        # Also frees the slot if the client vanished before the stream started.
+        background=BackgroundTask(slot.release),
+    )

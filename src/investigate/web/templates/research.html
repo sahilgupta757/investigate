@@ -5,62 +5,221 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InvestiGate research agent demo</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; }
-  .note { color: #57606a; }
-  .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
-  input { padding: .4rem .6rem; font-size: 1rem; }
-  button { padding: .4rem .8rem; font-size: .95rem; cursor: pointer; }
-  table { border-collapse: collapse; margin-top: 1rem; }
-  td, th { border-bottom: 1px solid #d0d7de; padding: .35rem .8rem; text-align: left; }
-  .error { color: #cf222e; }
-  .badge { display: inline-block; padding: .1rem .5rem; border-radius: 1rem; background: #ddf4ff; font-size: .85rem; }
+  :root { --fg:#1f2328; --muted:#59636e; --line:#d1d9e0; --soft:#f6f8fa; --accent:#0969da; --ok:#1a7f37; --bad:#cf222e; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); margin: 0; line-height: 1.45; }
+  header { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; padding: 1rem 1.5rem; border-bottom:1px solid var(--line); }
+  header h1 { font-size: 1.2rem; margin: 0; }
+  header nav a { color: var(--accent); margin-left: 1rem; text-decoration: none; }
+  main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 3rem; }
+  .note { color: var(--muted); font-size: .9rem; }
+  form { display:grid; gap:.75rem; padding: 1rem; background: var(--soft); border:1px solid var(--line); border-radius: 8px; }
+  .row { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+  input[type=text] { padding:.45rem .6rem; font-size:1rem; border:1px solid var(--line); border-radius:6px; }
+  #ticker { width: 11rem; text-transform: uppercase; }
+  #own { flex: 1; min-width: 16rem; }
+  button { padding:.4rem .8rem; font-size:.95rem; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color:#fff; font-weight:600; }
+  button:disabled { opacity:.5; cursor: default; }
+  .grid { display:grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; margin-top: 1.5rem; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  section h2 { font-size: 1rem; margin: 0 0 .5rem; }
+  .report h3 { font-size: .85rem; text-transform: uppercase; letter-spacing:.04em; color: var(--muted); margin: 1.2rem 0 .3rem; }
+  .report ul { margin: 0; padding-left: 1.2rem; }
+  .tag { font-size:.75rem; color: var(--muted); border:1px solid var(--line); border-radius: 1rem; padding: 0 .45rem; margin-left:.35rem; white-space:nowrap; }
+  .against { border-left: 3px solid #bf8700; padding-left: .8rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  th, td { text-align:left; padding:.3rem .4rem; border-bottom:1px solid var(--line); vertical-align: top; }
+  td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
+  tr.kind-error td, .error { color: var(--bad); }
+  tr.kind-gate td { font-weight: 600; }
+  tr.total td { font-weight: 600; border-top: 2px solid var(--line); }
+  .ok { color: var(--ok); }
+  .empty { color: var(--muted); font-style: italic; }
 </style>
 </head>
 <body>
-<h1>InvestiGate research agent demo</h1>
-<p class="note">Not investment advice. A personal research tool, shown as a demo.</p>
+<header>
+  <h1>InvestiGate research agent demo</h1>
+  <nav>
+    <a href="https://github.com/sahilgupta757/investigate">GitHub</a>
+    <a href="https://github.com/sahilgupta757/investigate#how-a-run-works">How it works</a>
+  </nav>
+</header>
+<main>
+  <p class="note">Not investment advice. A personal research tool, shown as a demo.
+  Free hosting sleeps when idle, so the first request can take about a minute.</p>
 
-<div class="row">
-  <label for="ticker">NSE symbol</label>
-  <input id="ticker" value="RELIANCE" maxlength="20" autocomplete="off">
-  <button id="check">Check data</button>
-</div>
-<div class="row" id="samples">
-  <span class="note">Samples:</span>
-  {% for s in samples %}<button type="button" data-ticker="{{ s }}">{{ s }}</button>{% endfor %}
-</div>
+  <form id="form">
+    <div class="row">
+      <label for="ticker">NSE symbol</label>
+      <input type="text" id="ticker" value="RELIANCE" maxlength="20" autocomplete="off" required>
+      <span class="note">Samples:</span>
+      <span id="samples">{% for s in samples %}<button type="button" data-ticker="{{ s }}">{{ s }}</button> {% endfor %}</span>
+    </div>
+    <div class="row" id="presets">
+      {% for qid, label in questions.items() %}
+      <label><input type="radio" name="q" value="{{ qid }}" {% if loop.first %}checked{% endif %}> {{ label }}</label>
+      {% endfor %}
+      <label><input type="radio" name="q" value="own"> My own question:</label>
+      <input type="text" id="own" maxlength="200" placeholder="e.g. How volatile has it been?" disabled>
+    </div>
+    <div class="row">
+      <button class="primary" id="run" type="submit">Run</button>
+      <span id="status" class="note"></span>
+    </div>
+  </form>
 
-<div id="out"></div>
+  <div class="grid">
+    <section class="report" aria-live="polite">
+      <h2>Report</h2>
+      <div id="report"><p class="empty">Pick a stock and a question, then press Run.</p></div>
+    </section>
+    <section>
+      <h2>Trace</h2>
+      <table>
+        <thead><tr><th>Step</th><th>What happened</th><th class="num">Time</th><th class="num">Tokens</th></tr></thead>
+        <tbody id="trace"><tr><td colspan="4" class="empty">Each step appears here as it runs.</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+</main>
 
 <script>
-const out = document.getElementById('out');
-const tickerBox = document.getElementById('ticker');
+const $ = id => document.getElementById(id);
+const form = $('form'), tickerBox = $('ticker'), ownBox = $('own');
+const runBtn = $('run'), statusEl = $('status'), reportEl = $('report'), traceEl = $('trace');
+const TOOL_LABEL = { get_fundamentals: 'fundamentals', get_price_history: 'price history', get_recent_news: 'news' };
+let totals = { ms: 0, tokens: 0, cost: 0, costKnown: true };
 
 function el(tag, text, cls) {
   const e = document.createElement(tag);
-  if (text !== undefined) e.textContent = text;
+  if (text !== undefined && text !== null) e.textContent = text;
   if (cls) e.className = cls;
   return e;
 }
 
-async function check() {
-  out.replaceChildren(el('p', 'Loading…', 'note'));
-  const res = await fetch('/api/data-check/' + encodeURIComponent(tickerBox.value.trim()));
-  const body = await res.json();
-  if (!res.ok) { out.replaceChildren(el('p', body.detail, 'error')); return; }
-  const label = body.source === 'live' ? 'live' : 'saved data from ' + body.as_of;
-  const head = el('p'); head.append(el('strong', body.ticker + ' '), el('span', label, 'badge'));
-  const table = el('table');
-  for (const [k, v] of Object.entries(body.data)) {
-    const tr = el('tr'); tr.append(el('th', k), el('td', v === null ? '—' : String(v)));
-    table.append(tr);
-  }
-  out.replaceChildren(head, table);
+function list(items, render) {
+  if (!items.length) return el('p', 'None.', 'empty');
+  const ul = el('ul');
+  for (const item of items) ul.append(render(item));
+  return ul;
 }
 
-document.getElementById('check').addEventListener('click', check);
-document.getElementById('samples').addEventListener('click', e => {
-  if (e.target.dataset.ticker) { tickerBox.value = e.target.dataset.ticker; check(); }
+function addTraceRow(ev) {
+  if (traceEl.querySelector('.empty')) traceEl.replaceChildren();
+  totals.ms += ev.duration_ms; totals.tokens += ev.tokens_in + ev.tokens_out;
+  if (ev.kind === 'llm') { if (ev.cost_usd === null) totals.costKnown = false; else totals.cost += ev.cost_usd; }
+  const tr = el('tr', undefined, 'kind-' + ev.kind);
+  const step = ev.prompt_version ? ev.step + ' (' + ev.prompt_version + ')' : ev.step;
+  const summary = el('td', ev.summary, ev.kind === 'gate' && /numbers ok$/.test(ev.summary) ? 'ok' : '');
+  tr.append(el('td', step), summary, el('td', (ev.duration_ms / 1000).toFixed(1) + ' s', 'num'),
+            el('td', ev.kind === 'llm' ? String(ev.tokens_in + ev.tokens_out) : '', 'num'));
+  traceEl.append(tr);
+}
+
+function addTotalRow() {
+  if (!traceEl.children.length) return;
+  const cost = totals.costKnown ? 'cost $' + totals.cost.toFixed(4) : 'cost not reported';
+  const tr = el('tr', undefined, 'total');
+  tr.append(el('td', 'Total'), el('td', cost),
+            el('td', (totals.ms / 1000).toFixed(1) + ' s', 'num'), el('td', String(totals.tokens), 'num'));
+  traceEl.append(tr);
+}
+
+function showReport(r) {
+  const parts = [];
+  if (r.out_of_scope) {
+    parts.push(el('p', r.summary));
+  } else {
+    parts.push(el('h3', 'Summary'), el('p', r.summary));
+    parts.push(el('h3', 'What the data says'), list(r.findings, f => {
+      const li = el('li', f.text); li.append(el('span', TOOL_LABEL[f.tool] || f.tool, 'tag')); return li;
+    }));
+    parts.push(el('h3', 'Risks'), list(r.risks, t => el('li', t)));
+    const against = el('div', undefined, 'against');
+    against.append(list(r.counterpoints, t => el('li', t)));
+    parts.push(el('h3', 'The case against'), against);
+    parts.push(el('h3', 'Sources'), list(r.sources, s => {
+      const li = el('li'); const a = el('a', s.title);
+      a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      li.append(a, el('span', s.publisher, 'tag')); return li;
+    }));
+    const when = r.data_source === 'live' ? 'live' : 'saved copy';
+    parts.push(el('p', 'Data as of ' + r.data_as_of + ', ' + when + '. ' + r.numbers_checked + ' numbers checked against the data.', 'note'));
+  }
+  parts.push(el('p', r.disclaimer, 'note'));
+  reportEl.replaceChildren(...parts);
+}
+
+function showError(message, gateErrors) {
+  const parts = [el('p', message, 'error')];
+  if (gateErrors && gateErrors.length) {
+    parts.push(el('p', 'No report is shown because these checks failed after one repair:', 'note'));
+    parts.push(list(gateErrors, g => el('li', g.kind + ': ' + g.detail)));
+  }
+  reportEl.replaceChildren(...parts);
+}
+
+function humanWait(s) {
+  if (s < 90) return s + ' seconds';
+  if (s < 5400) return Math.round(s / 60) + ' minutes';
+  return Math.round(s / 3600) + ' hours';
+}
+
+async function run(evt) {
+  evt.preventDefault();
+  const choice = form.querySelector('input[name=q]:checked').value;
+  const body = { ticker: tickerBox.value.trim() };
+  if (choice === 'own') body.question_text = ownBox.value; else body.question_id = choice;
+  runBtn.disabled = true; statusEl.textContent = 'Running…';
+  totals = { ms: 0, tokens: 0, cost: 0, costKnown: true };
+  traceEl.replaceChildren(); reportEl.replaceChildren(el('p', 'Working…', 'empty'));
+  try {
+    const res = await fetch('/api/research', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      if (res.status === 429 && err.detail) {
+        const why = { visitor: 'your 5 runs for today', day: 'the demo\'s daily runs', busy: 'two runs already in progress' }[err.detail.reason] || err.detail.reason;
+        showError('Limit reached: ' + why + '. Try again in ' + humanWait(err.detail.retry_after_s) + '.');
+      } else if (res.status === 422) {
+        showError('Please give a stock and one question (your own question is up to 200 characters).');
+      } else {
+        showError(typeof err.detail === 'string' ? err.detail : 'Request failed (' + res.status + ').');
+      }
+      return;
+    }
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = '';
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += value;
+      let cut;
+      while ((cut = buffer.indexOf('\n\n')) >= 0) {
+        const block = buffer.slice(0, cut); buffer = buffer.slice(cut + 2);
+        const type = (block.match(/^event: (.*)$/m) || [])[1];
+        const dataLine = (block.match(/^data: (.*)$/m) || [])[1];
+        if (!type || !dataLine) continue;
+        const data = JSON.parse(dataLine);
+        if (type === 'trace') addTraceRow(data);
+        else if (type === 'report') showReport(data);
+        else if (type === 'error') showError(data.message, data.gate_errors);
+      }
+    }
+    addTotalRow();
+  } catch (e) {
+    showError('Connection lost: ' + e.message);
+  } finally {
+    runBtn.disabled = false; statusEl.textContent = '';
+  }
+}
+
+form.addEventListener('submit', run);
+$('samples').addEventListener('click', e => { if (e.target.dataset.ticker) tickerBox.value = e.target.dataset.ticker; });
+$('presets').addEventListener('change', () => {
+  const own = form.querySelector('input[name=q]:checked').value === 'own';
+  ownBox.disabled = !own; if (own) ownBox.focus();
 });
 </script>
 </body>
