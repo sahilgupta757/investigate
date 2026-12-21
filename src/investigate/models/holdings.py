@@ -17,12 +17,13 @@ class PortfolioSnapshot(BaseModel):
     holdings: list[Holding]
 
     @property
-    def total_value(self) -> float:
+    def invested_value(self) -> float:
+        """Cost basis: sum of quantity x average buy price (not market value)."""
         return sum(h.quantity * h.avg_price for h in self.holdings)
 
     @property
     def allocations(self) -> list[dict]:
-        tot = self.total_value
+        tot = self.invested_value
         if tot <= 0:
             return []
         return [

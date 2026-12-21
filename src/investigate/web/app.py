@@ -33,7 +33,7 @@ def dashboard(request: Request):
             "empty_state": False,
             "snapshot": snapshot,
             "is_stale": is_stale,
-            "total_value": snapshot.total_value,
+            "invested_value": snapshot.invested_value,
             "allocations": snapshot.allocations,
         },
     )

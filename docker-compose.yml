@@ -15,7 +15,7 @@ services:
       - ./src:/app/src
       - ./data:/app/data
     environment:
-      - OPENALGO_API_KEY=1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+      - OPENALGO_API_KEY=${OPENALGO_API_KEY:?set OPENALGO_API_KEY in .env}
       - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
     depends_on:
       - openalgo

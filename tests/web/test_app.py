@@ -31,6 +31,7 @@ def test_dashboard_renders():
         response = client.get("/")
         assert response.status_code == 200
         assert "RELIANCE" in response.text
+        assert "Invested Value" in response.text
         assert "Chart.js" in response.text or "chart.js" in response.text
 
 

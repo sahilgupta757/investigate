@@ -25,14 +25,15 @@
         </div>
         {% endif %}
         
-        <h2>Total Value: {{ "%.2f"|format(total_value) }}</h2>
+        <h2>Invested Value (at avg cost): {{ "%.2f"|format(invested_value) }}</h2>
+        <p>Allocation below is by cost basis, not current market price.</p>
         
         <table border="1">
             <tr>
                 <th>Ticker</th>
                 <th>Quantity</th>
                 <th>Avg Price</th>
-                <th>Value</th>
+                <th>Invested</th>
             </tr>
             {% for holding in snapshot.holdings %}
             <tr>
