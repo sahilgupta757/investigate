@@ -80,7 +80,6 @@ class FallbackLLM:
         """Send the request to the best model with room; raise LLMError if none can answer."""
         deadline = self._now() + timeout_s
         reasons: list[str] = []
-        first_attempt = True
         for slot in self._in_order():
             time_left = deadline - self._now()
             if time_left < 1:
@@ -90,8 +89,8 @@ class FallbackLLM:
             if reason:
                 reasons.append(f"{slot.model}: {reason}")
                 continue
-            wait = time_left if first_attempt else min(time_left, FALLBACK_TIMEOUT_S)
-            first_attempt = False
+            # No model gets the whole budget, so a hanging one leaves time for the next.
+            wait = min(time_left, FALLBACK_TIMEOUT_S)
             try:
                 return self._clients[slot.model].chat(
                     messages, tools=tools, json_mode=json_mode, timeout_s=wait

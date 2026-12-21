@@ -112,8 +112,9 @@ function addTraceRow(ev) {
   if (ev.kind === 'llm') { if (ev.cost_usd === null) totals.costKnown = false; else totals.cost += ev.cost_usd; }
   const tr = el('tr', undefined, 'kind-' + ev.kind);
   const step = ev.prompt_version ? ev.step + ' (' + ev.prompt_version + ')' : ev.step;
+  const stepText = ev.model ? step + ' · ' + ev.model : step;
   const summary = el('td', ev.summary, ev.kind === 'gate' && /numbers ok$/.test(ev.summary) ? 'ok' : '');
-  tr.append(el('td', step), summary, el('td', (ev.duration_ms / 1000).toFixed(1) + ' s', 'num'),
+  tr.append(el('td', stepText), summary, el('td', (ev.duration_ms / 1000).toFixed(1) + ' s', 'num'),
             el('td', ev.kind === 'llm' ? String(ev.tokens_in + ev.tokens_out) : '', 'num'));
   traceEl.append(tr);
 }

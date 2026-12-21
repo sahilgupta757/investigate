@@ -13,13 +13,23 @@ from investigate.engine.validator import claim_numbers, collect_valid_numbers, u
 _URL_RE = re.compile(r"https?://[^\s)\]\"'>,]+", re.IGNORECASE)
 
 _ACTIONS = r"(?:buy|sell|hold|accumulate|avoid|exit)"
+_SHOULD = r"\b(?:should|must|ought\s+to)\s+(?:consider\s+)?"
+# Advice is a call to act on the stock. "should hold" and "must avoid" also describe a company
+# ("TCS should hold its margins"), so for those two the object must be the stock itself.
 ADVICE_PATTERNS = [
     re.compile(p, re.IGNORECASE)
     for p in (
         r"\btarget\s+price",
         r"\bprice\s+target",
         r"\b(?:we|i)\s+(?:would\s+)?(?:recommend|suggest|advise)",
-        rf"\b(?:should|must|ought\s+to)\s+{_ACTIONS}\b",
+        r"\bit\s+is\s+(?:recommended|advisable)\b",
+        rf"{_SHOULD}(?:buy|sell|accumulat|exit)\w*",
+        rf"{_SHOULD}(?:hold|avoid)\w*\s+(?:(?:the|this|these|its)\s+)?"
+        r"(?:stock|shares?|it|position|counter)\b",
+        rf"{_SHOULD}(?:hold|avoid)\w*\s*(?:[.!]|$)",
+        r"(?:^|[.!?]\s+)(?:buy|sell|accumulate|exit|avoid)\b(?![-?])",  # an order, not a question
+        r"\bbook\s+profits?\b",
+        r"\b(?:good|right|ideal)\s+time\s+to\s+(?:buy|sell|enter|exit|accumulate)\b",
         rf"\b{_ACTIONS}\s+(?:rating|call|recommendation)s?\b",
         r"\b(?:is|as|remains)\s+an?\s+(?:strong\s+)?(?:buy|sell|hold)\b",
         r"\brating\s*:\s*(?:buy|sell|hold)\b",

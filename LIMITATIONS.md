@@ -6,8 +6,9 @@ InvestiGate is a personal showcase and learning project. It is not a financial p
 advisory service, and it is not registered with SEBI as an investment adviser or research
 analyst.
 
-- The public demo never gives a buy, sell or hold call, a rating or a price target. Reports
-  that contain recommendation language are blocked by code before they are shown.
+- The public demo is built never to give a buy, sell or hold call, a rating or a price
+  target. Code blocks a report that contains a known recommendation phrase before it is shown,
+  but a list of phrases cannot catch every wording.
 - A report describes public data about one stock. It does not know your situation, and it can
   be wrong.
 
@@ -36,7 +37,7 @@ model call that argues against each report helps, but it is not a guarantee.
 
 To keep a free public demo running, each visitor gets 5 runs per day and the whole site 50,
 with at most 2 at a time. The free model tier also has daily quotas that reset at midnight
-Pacific time (1:30 pm IST). When a limit is reached, the page says so instead of running.
+Pacific time (1:30 pm IST in winter). When a limit is reached, the page says so instead of running.
 
 ## Use at your own risk
 

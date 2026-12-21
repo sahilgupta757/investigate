@@ -122,7 +122,7 @@ def test_one_call_stops_trying_when_its_time_is_used():
 def test_later_models_get_a_shorter_wait():
     llm, clients = chain(A, B, errors={"a": [BUSY]})
     llm.chat([], timeout_s=30)
-    assert clients["a"].timeouts == [30]
+    assert clients["a"].timeouts == [FALLBACK_TIMEOUT_S]
     assert clients["b"].timeouts == [FALLBACK_TIMEOUT_S]
 
 
@@ -161,3 +161,14 @@ def test_gemini_chain_puts_the_tested_flash_lite_models_first(mocker):
     # 1500 for the answer plus room for hidden thinking, which Gemini counts in the same cap
     assert first.args == ("key", "gemini-3.5-flash-lite", 1500 + THINKING_ROOM_TOKENS, "gemini")
     assert first.kwargs == {"retries": 0}
+
+
+def test_a_hanging_first_model_leaves_time_for_the_next():
+    hang = (
+        FALLBACK_TIMEOUT_S,
+        LLMError("Model call failed: APITimeoutError", try_another_model=True),
+    )
+    llm, clients = chain(A, B, errors={"a": [hang]})
+    assert llm.chat([], timeout_s=30).model == "b"
+    assert clients["a"].timeouts == [FALLBACK_TIMEOUT_S]
+    assert clients["b"].timeouts == [30 - FALLBACK_TIMEOUT_S]

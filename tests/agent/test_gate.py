@@ -75,6 +75,13 @@ def test_empty_critique():
         "Brokers have a buy rating.",
         "Rating: Sell",
         "You must exit now.",
+        "Buy this stock now.",
+        "Investors should consider buying the stock.",
+        "This is a good time to buy.",
+        "It is recommended to accumulate on dips.",
+        "Book profits at current levels.",
+        "Results are weak. Sell before the next quarter.",
+        "Investors should avoid this stock.",
     ],
 )
 def test_advice_rejected(text):
@@ -95,6 +102,10 @@ def test_advice_in_critique_rejected():
         "A share buyback was announced.",
         "Funds hold a large stake.",
         "Buying interest rose.",
+        "TCS should hold its margins if deal wins continue.",
+        "The company must avoid complacency on costs.",
+        "Sell-off pressure eased in December.",
+        "A headline asked: Will the deal revive interest? Buy?",
     ],
 )
 def test_ordinary_words_pass(text):

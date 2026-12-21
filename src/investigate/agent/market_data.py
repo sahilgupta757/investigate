@@ -10,6 +10,7 @@ import logging
 import math
 import re
 import threading
+import time
 from collections.abc import Callable
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
@@ -43,7 +44,11 @@ _COMPANY_SUFFIX_RE = re.compile(r"\s+(Limited|Ltd\.?)$", re.IGNORECASE)
 NEWS_FEED_URL = "https://news.google.com/rss/search"
 MAX_NEWS_ITEMS = 8
 MAX_TITLE_CHARS = 200
-HTTP_TIMEOUT_S = 10
+# Short enough that two tries (NSE, then BSE) end inside the 10 s tool timeout, so a hanging
+# source still falls back to the saved copy instead of the tool being abandoned.
+HTTP_TIMEOUT_S = 4
+# A source that just failed for a stock is not asked again for this long.
+FAILURE_MEMORY_S = 300
 # Yahoo's quote service needs a session cookie ("crumb") that it refuses to cloud servers.
 # Its chart service needs none, and Screener.in has P/E and market cap. Both are fallbacks.
 CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1y&interval=1d"
@@ -110,10 +115,15 @@ class MarketData:
     """Live Yahoo data with an in-memory day cache and saved copies for the sample stocks."""
 
     def __init__(
-        self, samples_dir: Path = SAMPLES_DIR, today: Callable[[], date] = utc_today
+        self,
+        samples_dir: Path = SAMPLES_DIR,
+        today: Callable[[], date] = utc_today,
+        now: Callable[[], float] = time.monotonic,
     ) -> None:
         self._samples_dir = samples_dir
         self._today = today
+        self._now = now
+        self._failed_at: dict[tuple[str, str], float] = {}
         self._cache: dict[tuple[str, str, date], ToolResult] = {}
         self._lock = threading.Lock()
         self._snapshot: FinancialsSnapshot | None = None
@@ -166,7 +176,11 @@ class MarketData:
         with self._lock:
             if key in self._cache:
                 return self._cache[key]
+            failed_at = self._failed_at.get((tool, ticker))
+        recently_failed = failed_at is not None and self._now() - failed_at < FAILURE_MEMORY_S
         try:
+            if recently_failed:
+                raise DataUnavailable("this source failed a few minutes ago")
             data = fetch(ticker)
         except UnknownTicker:
             saved = self._saved(tool, ticker)
@@ -174,7 +188,10 @@ class MarketData:
                 raise
             return saved
         except Exception as exc:  # Yahoo/network failures of any kind, DataUnavailable included
-            log.warning("%s for %s failed: %s: %s", tool, ticker, type(exc).__name__, exc)
+            if not recently_failed:
+                log.warning("%s for %s failed: %s: %s", tool, ticker, type(exc).__name__, exc)
+                with self._lock:
+                    self._failed_at[(tool, ticker)] = self._now()
             saved = self._saved(tool, ticker)
             if saved is None:
                 raise DataUnavailable(_unavailable_message(ticker)) from exc

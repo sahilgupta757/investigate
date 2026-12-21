@@ -13,8 +13,9 @@ investment advice and never gives a buy, sell or hold call.
 **https://investigate-demo.onrender.com/**
 
 The site runs on Render's free plan, which sleeps when nobody uses it, so the first page load
-can take about a minute. Five stocks have saved data and always work: RELIANCE, TCS,
-HDFCBANK, INFY and ITC. Any other listed stock is tried live.
+can take about a minute. Five stocks have saved data to fall back on, so they work even when a
+live source is down: RELIANCE, TCS, HDFCBANK, INFY and ITC. Any other listed stock is tried
+live.
 
 ## How a run works
 
@@ -57,7 +58,7 @@ streams each step to the page as it happens, so the visitor watches the trace bu
 | Tool | Source | If the source fails |
 |---|---|---|
 | Fundamentals, price history | Yahoo Finance chart data, live | Saved copy for the five sample stocks |
-| Financials | Screener.in, live | Weekly copy for the Nifty 200, refreshed by a scheduled GitHub Action |
+| Financials | Weekly copy for the Nifty 200, refreshed by a scheduled GitHub Action | Screener.in live when the copy is over 10 days old or the stock is not in it |
 | Recent news | Google News RSS, live | Saved copy for the five sample stocks |
 
 Every report says which tools used live data, the weekly copy or a saved copy, and the date
@@ -85,7 +86,8 @@ on any OpenRouter model.
 
 - **Numbers are checked in code.** The model may only state numbers that a tool returned.
 - **Tools are read-only** and pinned to one ticker per run.
-- **No advice.** Recommendation language fails the gate, and the page shows a fixed
+- **No advice.** A list of recommendation phrases ("should buy", "target price", "book
+  profits", an order such as "Sell before results") fails the gate, and the page shows a fixed
   disclaimer.
 - **Untrusted text stays data.** News headlines are length-capped and passed as tool data. The
   eval set includes a planted headline that tries to give the model instructions.
@@ -161,14 +163,20 @@ automatic deploys to Render once CI passes.
 
 - The gate checks that a number appears in the tool data, not that it is attached to the right
   field. "P/E of 24" passes if 24 is the market cap in some unit.
-- Years (2025, FY2025-26) and durations ("6 months") are not checked as numbers.
+- Years and durations ("FY2025-26", "6 months") are not checked as numbers, and nor is any
+  bare whole number from 1900 to 2099, because it reads as a year.
+- Small whole numbers are easy to ground: the tool data holds many of them, and the check allows
+  a 1% difference for rounding.
+- The advice check is a list of phrases. It cannot catch every way of wording a
+  recommendation.
 - Limits and the model counters reset when the server restarts, which on Render's free plan
   happens after every sleep. Google's own quota is the backstop.
 - Yahoo and Screener may block a cloud server. The sample stocks then use saved data and the
   report says so. Other stocks may fail with a clear message.
 - On Google's free tier, Google may use the content of requests to improve its products. Only
   public market data and the visitor's question are sent.
-- The daily free quota resets at midnight Pacific time (1:30 pm IST). When every model in the
+- The daily free quota resets at midnight Pacific time (1:30 pm IST, or 12:30 pm while the US
+  is on summer time). When every model in the
   chain is busy or out of quota, the run fails with a message instead of a report.
 
 ## Run it locally
