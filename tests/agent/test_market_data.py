@@ -22,6 +22,53 @@ INFO = {
 }
 
 
+CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/"
+
+
+def chart_json(closes=None, price=12740.0, high=15000.0, low=9600.0):
+    closes = closes if closes is not None else [100.0] * 252 + [110.0]
+    meta = {
+        "longName": "Dixon Technologies (India) Limited",
+        "regularMarketPrice": price,
+        "fiftyTwoWeekHigh": high,
+        "fiftyTwoWeekLow": low,
+    }
+    return json.dumps(
+        {"chart": {"result": [{"meta": meta, "indicators": {"quote": [{"close": closes}]}}]}}
+    )
+
+
+SCREENER_HTML = """<ul id="top-ratios">
+<li class="flex"> <span class="name"> Market Cap </span>
+  <span class="nowrap value"> &#x20b9; <span class="number">77,728</span> Cr. </span> </li>
+<li class="flex"> <span class="name"> Current Price </span>
+  <span class="nowrap value"> <span class="number">12,699</span> </span> </li>
+<li class="flex"> <span class="name"> Stock P/E </span>
+  <span class="nowrap value"> <span class="number">50.1</span> </span> </li>
+</ul>"""
+
+
+def web(mocker, pages):
+    """Answer fetch_url from a {url prefix: (status, body)} map; 404 for anything else."""
+
+    def fetch(url):
+        for prefix, reply in pages.items():
+            if url.startswith(prefix):
+                return reply
+        return 404, "not found"
+
+    return mocker.patch("investigate.agent.market_data.fetch_url", side_effect=fetch)
+
+
+@pytest.fixture(autouse=True)
+def no_network(mocker):
+    """Tests never reach the real fallback sources unless they say what those return."""
+    mocker.patch(
+        "investigate.agent.market_data.fetch_url",
+        side_effect=ConnectionError("network disabled in tests"),
+    )
+
+
 @pytest.fixture
 def samples(tmp_path):
     (tmp_path / "TCS.json").write_text(
@@ -80,37 +127,66 @@ def test_partial_data_gives_none(mocker):
     assert d["pct_below_52w_high"] is None
 
 
-def yahoo_knows_only(mocker, *symbols):
-    """Yahoo answers with a price for the given symbols and with nothing for any other."""
-
-    def make(symbol):
-        t = mocker.Mock()
-        t.info = INFO if symbol in symbols else {}
-        return t
-
-    return mocker.patch("yfinance.Ticker", side_effect=make)
-
-
 def test_unknown_ticker(mocker):
-    yahoo_knows_only(mocker, "RELIANCE.NS")
+    mocker.patch("yfinance.Ticker").return_value.info = {}
+    web(mocker, {})  # the chart answers 404 on both exchanges
     with pytest.raises(UnknownTicker):
         MarketData().fundamentals("NOTREAL")
 
 
-def test_silent_yahoo_is_unavailable_not_unknown(mocker, samples):
-    # From some cloud servers Yahoo answers every symbol with nothing, the known ones too.
-    yahoo_knows_only(mocker)
-    with pytest.raises(DataUnavailable) as e:
-        MarketData(samples_dir=samples).fundamentals("WIPRO")
-    assert "not found" not in str(e.value)
-    assert "saved stocks" in str(e.value) and "TCS" in str(e.value)
+def test_quote_blocked_falls_back_to_chart_and_screener(mocker, samples):
+    # On cloud servers Yahoo's quote service answers 401 "Invalid Crumb"; the chart still works.
+    mocker.patch("yfinance.Ticker").return_value.info = {}
+    fetch = web(
+        mocker,
+        {
+            CHART_URL + "DIXON.NS": (200, chart_json()),
+            "https://www.screener.in/company/DIXON/consolidated/": (200, SCREENER_HTML),
+        },
+    )
+    r = MarketData(samples_dir=samples).fundamentals("DIXON")
+    assert r.source == "live"
+    d = r.data
+    assert d["name"] == "Dixon Technologies (India) Limited"
+    assert d["current_price"] == 12740.0
+    assert (d["fifty_two_week_high"], d["fifty_two_week_low"]) == (15000.0, 9600.0)
+    assert d["pct_below_52w_high"] == 15.07
+    assert d["pe_ratio"] == 50.1
+    assert d["market_cap_crore"] == 77728.0
+    assert d["market_cap"] == 777280000000.0
+    assert d["sector"] is None
+    assert fetch.call_count == 2
 
 
-def test_blocked_message_names_saved_stocks(mocker, samples):
-    mocker.patch("yfinance.Ticker", side_effect=RuntimeError("429"))
+def test_fallback_without_ratios_still_gives_price(mocker, samples):
+    mocker.patch("yfinance.Ticker", side_effect=RuntimeError("401 Invalid Crumb"))
+    web(mocker, {CHART_URL + "DIXON.NS": (200, chart_json())})
+    d = MarketData(samples_dir=samples).fundamentals("DIXON").data
+    assert d["current_price"] == 12740.0
+    assert d["pe_ratio"] is None and d["market_cap_crore"] is None
+
+
+def test_fallback_tries_bse_chart(mocker, samples):
+    mocker.patch("yfinance.Ticker").return_value.info = {}
+    web(mocker, {CHART_URL + "DIXON.BO": (200, chart_json(price=12700.0))})
+    assert MarketData(samples_dir=samples).fundamentals("DIXON").data["current_price"] == 12700.0
+
+
+def test_everything_blocked_is_unavailable_with_saved_stocks(mocker, samples):
+    mocker.patch("yfinance.Ticker").return_value.info = {}
+    web(mocker, {CHART_URL: (429, "Too Many Requests")})
     with pytest.raises(DataUnavailable) as e:
         MarketData(samples_dir=samples).fundamentals("WIPRO")
-    assert "saved stocks" in str(e.value)
+    msg = str(e.value)
+    assert "not found" not in msg and "Unavailable)" not in msg and "Error" not in msg
+    assert "saved stocks" in msg and "TCS" in msg
+
+
+def test_data_failure_is_logged(mocker, samples, caplog):
+    mocker.patch("yfinance.Ticker", side_effect=RuntimeError("401 Invalid Crumb"))
+    with pytest.raises(DataUnavailable):
+        MarketData(samples_dir=samples).fundamentals("WIPRO")
+    assert "Invalid Crumb" in caplog.text and "WIPRO" in caplog.text
 
 
 def test_blocked_sample_uses_saved(mocker, samples):
@@ -193,8 +269,20 @@ def test_empty_history_for_sample_uses_saved(mocker, samples):
 
 def test_empty_history_for_other_stock_is_unknown(mocker, samples):
     mocker.patch("yfinance.Ticker").return_value.history.return_value = pd.DataFrame({"Close": []})
+    web(mocker, {})
     with pytest.raises(UnknownTicker):
         MarketData(samples_dir=samples).price_history("WIPRO")
+
+
+def test_history_falls_back_to_chart(mocker, samples):
+    mocker.patch("yfinance.Ticker").return_value.history.return_value = pd.DataFrame({"Close": []})
+    series = [100.0] * 253
+    series[-1] = 110.0
+    series[5] = None  # the chart has gaps on some days
+    web(mocker, {CHART_URL + "DIXON.NS": (200, chart_json(closes=series))})
+    r = MarketData(samples_dir=samples).price_history("DIXON")
+    assert r.source == "live"
+    assert r.data["return_1y_pct"] == 10.0 and r.data["trading_days"] == 252
 
 
 # ---- news ----------------------------------------------------------------------
@@ -257,3 +345,12 @@ def test_news_feed_down_uses_saved(respx_mock, mocker, samples):
     respx_mock.get(url__startswith=FEED).respond(503)
     with pytest.raises(DataUnavailable):
         MarketData(samples_dir=samples).news("WIPRO")
+
+
+@pytest.mark.parametrize(
+    "text,want", [("77,728", 77728.0), ("50.1", 50.1), ("", None), (" ", None)]
+)
+def test_parse_screener_number(text, want):
+    from investigate.agent.market_data import _parse_number
+
+    assert _parse_number(text) == want
