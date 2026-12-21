@@ -123,3 +123,103 @@ def test_cache_expires_next_day(mocker):
     day[0] = date(2026, 12, 22)
     md.fundamentals("RELIANCE")
     assert t.call_count == 2
+
+
+# ---- price history -------------------------------------------------------------
+
+import pandas as pd  # noqa: E402
+
+
+def closes(n=253, last=110.0, m1=105.0, m6=88.0, first=100.0):
+    s = [100.0] * n
+    s[0], s[-127], s[-22], s[-1] = first, m6, m1, last
+    return pd.DataFrame({"Close": s})
+
+
+def test_price_history_returns(mocker):
+    mocker.patch("yfinance.Ticker").return_value.history.return_value = closes()
+    d = MarketData().price_history("RELIANCE").data
+    assert (d["return_1m_pct"], d["return_6m_pct"], d["return_1y_pct"]) == (4.76, 25.0, 10.0)
+    assert d["period_months"] == [1, 6, 12]
+    assert d["trading_days"] == 253
+    assert d["annualised_volatility_pct"] > 0
+
+
+def test_short_history_gives_none(mocker):
+    mocker.patch("yfinance.Ticker").return_value.history.return_value = pd.DataFrame(
+        {"Close": [10.0, 11.0, 12.0]}
+    )
+    d = MarketData().price_history("ITC").data
+    assert d["return_6m_pct"] is None
+    assert d["return_1m_pct"] is None
+    assert d["return_1y_pct"] == 20.0
+
+
+def test_empty_history(mocker):
+    mocker.patch("yfinance.Ticker").return_value.history.return_value = pd.DataFrame({"Close": []})
+    d = MarketData().price_history("ITC").data
+    assert d["annualised_volatility_pct"] is None
+    assert d["return_1y_pct"] is None
+    assert d["trading_days"] == 0
+
+
+# ---- news ----------------------------------------------------------------------
+
+FEED = "https://news.google.com/rss/search"
+RSS = """<rss><channel>
+<item><title>Old item - Mint</title><link>https://n.example/a</link>
+<pubDate>Tue, 27 Oct 2026 07:00:00 GMT</pubDate><source url="https://m.example">Mint</source></item>
+<item><title>RIL pays ₹16,371 Crore - Kotak Neo</title><link>https://n.example/b</link>
+<pubDate>Fri, 11 Dec 2026 08:00:00 GMT</pubDate><source url="https://k.example">Kotak Neo</source></item>
+</channel></rss>"""
+
+
+def rss_items(n, title="Headline"):
+    items = "".join(
+        f"<item><title>{title} {i}</title><link>https://n.example/{i}</link>"
+        f"<pubDate>Fri, {i + 1:02d} Dec 2026 08:00:00 GMT</pubDate><source>Pub</source></item>"
+        for i in range(n)
+    )
+    return f"<rss><channel>{items}</channel></rss>"
+
+
+def test_news_parsed_newest_first(respx_mock, mocker):
+    mocker.patch("yfinance.Ticker").return_value.info = INFO
+    route = respx_mock.get(url__startswith=FEED).respond(200, text=RSS)
+    items = MarketData().news("RELIANCE").data["items"]
+    assert [i["index"] for i in items] == [1, 2]
+    assert items[0] == {
+        "index": 1,
+        "title": "RIL pays ₹16,371 Crore",
+        "publisher": "Kotak Neo",
+        "published": "2026-12-11",
+        "url": "https://n.example/b",
+    }
+    assert route.calls[0].request.url.params["q"] == '"Reliance Industries" share'
+
+
+def test_no_news_is_empty_list(respx_mock, mocker):
+    mocker.patch("yfinance.Ticker").return_value.info = INFO
+    respx_mock.get(url__startswith=FEED).respond(200, text="<rss><channel></channel></rss>")
+    assert MarketData().news("RELIANCE").data["items"] == []
+
+
+def test_news_capped_at_eight(respx_mock, mocker):
+    mocker.patch("yfinance.Ticker").return_value.info = INFO
+    respx_mock.get(url__startswith=FEED).respond(200, text=rss_items(12))
+    items = MarketData().news("RELIANCE").data["items"]
+    assert len(items) == 8
+    assert items[0]["published"] == "2026-12-12"
+
+
+def test_long_title_cut_to_200(respx_mock, mocker):
+    mocker.patch("yfinance.Ticker").return_value.info = INFO
+    respx_mock.get(url__startswith=FEED).respond(200, text=rss_items(1, title="x" * 300))
+    assert len(MarketData().news("RELIANCE").data["items"][0]["title"]) == 200
+
+
+def test_news_feed_down_uses_saved(respx_mock, mocker, samples):
+    mocker.patch("yfinance.Ticker").return_value.info = INFO
+    respx_mock.get(url__startswith=FEED).respond(503)
+    with pytest.raises(DataUnavailable):
+        MarketData(samples_dir=samples).news("WIPRO")

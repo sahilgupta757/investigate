@@ -11,5 +11,77 @@
     "fifty_two_week_low": 980.4,
     "pct_below_52w_high": 35.47,
     "weeks_in_range": 52
+  },
+  "get_price_history": {
+    "return_1m_pct": 2.12,
+    "return_6m_pct": 1.16,
+    "return_1y_pct": -31.04,
+    "annualised_volatility_pct": 33.02,
+    "period_months": [
+      1,
+      6,
+      12
+    ],
+    "trading_days": 246
+  },
+  "get_recent_news": {
+    "items": [
+      {
+        "index": 1,
+        "title": "Why CLSA says Accenture may outpace TCS, Infosys as cybersecurity demand rises",
+        "publisher": "The Financial Express",
+        "published": "2026-12-21",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNWEhVVVhRdDB6VXRfS0Z5QkwzSnJvVkdhTWxCUUVabnlDcy1CUkZEWERxY19MUFNkc3hSQzVtRHE3d2NKdC1pcHo1ZzBLZF93aWR6WXhLajU0a2VQcEFUdzRNMWJKTFJJSUxYeWdWMzRQZlZVSk1mWHV0RjlrMGlQSnRjaWtRRHZhNVNyNTJGdGZVS2NlTkJSLUNHTlJqZUV4aVBIQThCdEJZQ2xrcF9mTVZPYjZwZ1FBSjZQazh3YUxsRDJY0gHLAUFVX3lxTE5EY2RwZjJ6QlFES3lZUXhYazBraGJRU2VVUENHNnNFdS14QWlTbFByUjhNWWV6b3VKSFptWXlQVEhHVkdqT0t0bmY2Sy1QWDYxU1dWZVlwSW5lb0g2VDVQSkg5dGtwaVNDZHB2NXNwVGdNV0drUzkwamtjdmhZNWRZNmNrb2hNcGFkdHNRVmdqVWNNZjdOUGJzczhHeW4tdVE1Q1V0VWNLOFVCWlhhX3NGQ2Q3OXNWWjF1b0VKYmQ5M3pRNzZ2THBPbFRV?oc=5"
+      },
+      {
+        "index": 2,
+        "title": "Compare with HCL Infosys",
+        "publisher": "Equitymaster",
+        "published": "2026-12-20",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRHJhRXFYNFkybjhPejFXUWdtSEdlMTBpZy00UzdmTWhfbHJ2a01aNm1xamN3dEJrQ2o1a1RaRHN4TW9pZlV4alp1MzF6S1VnRXp0MVYzZkd3QTZOSW4yRjhlekl5NHZNWDhseUJ2UWtORklNcVVJdGxfSG8wb3B5N3h6OGFQVFhQUnZsNnBwRTM3d0pXU0dyNlNpbjBpYUEySW9naHpTRjBRWnJ1VFJ0UElpbkd0UjI3?oc=5"
+      },
+      {
+        "index": 3,
+        "title": "Infosys Share Price Prediction for Monday: Key Levels for 21 Dec 2026",
+        "publisher": "Univest",
+        "published": "2026-12-20",
+        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPaGVCaW1zbUZmVElpclhFVm1ILXU3aWpxMWtuVHY1NHpHeFJqNkx6dzZkbHpGdzk2dTQ2eEIzWGRrbmRsOE9IbHItTlhDdU96UEk4cmlianVIakNsd0ltWVlPQkJ1UHF3RDg4NHZJaFZoVFZITmVaanF5Z1dGQWlNR0FtQjFULWY2R0xB?oc=5"
+      },
+      {
+        "index": 4,
+        "title": "Infosys Share Price, TCS Share Price Rise as Nifty IT Gains After Accenture Results; HAL Share Price Under Pressure",
+        "publisher": "Kotak Neo",
+        "published": "2026-12-18",
+        "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPVng3S1BpbWY4VHBiOHVkZGZ3eFV4ZUk2bWVHT3NvZFVPc2tlTXM5aURhdllheW9BN1F0VEViZXpCQkFUMU9acllUMHNWOUk3V3pGU2hJdUIwbUJpWmNINlN5cVVNMTBVZ2MycUV6WHk0cktRNXZZbnowR25mZmVHN1RJTUQ5czBnSlF3eEE4di1fSm42c1ZQSzZVbWhaODlPekQ5ZGo3WmZjMkU5UVZQRHUxcDFRZTI3bExKNk5GenNJUFVESU05Z0tHMk44SEtJUGZYUEVtTlNBZktIVnhBNjVXUGxEUQ?oc=5"
+      },
+      {
+        "index": 5,
+        "title": "Infosys, TCS, HCLTech: IT stocks in spotlight after Accenture Q1 earnings; what you need to know",
+        "publisher": "Upstox",
+        "published": "2026-12-18",
+        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRGdmWWtxVVJfSGhTU0JYZ1J1OEZEUWE5c2ltbVU2d2NxWU5ySG9GcVBjMVVrZGxHN2MzN09SWnlmQXBncjlWOFlRSFpwRmV6R1B4UndqTVJjc3AtcWdGX2hrczdQdUZsVGJjTGlTQl9yaHRiRXNQc0l4LXJtY1ZYLWlxT09kWS03bk9zUHpCMllFRXEtVy1iRWVMR2dZR0w5aUw4NXp2bjk5YTYwa3QzcDU0Q3lRVUNpSHE2RndER3lKVDdsYUU0Q3RYcGZMUmthdm1ZZV9IcE80VGRuNHV2TFc3YXlRbW8?oc=5"
+      },
+      {
+        "index": 6,
+        "title": "Top gainers and losers, Dec 17: TCS shares fall 3%, Infosys down 2%, Trent surges 2%; check list",
+        "publisher": "Upstox",
+        "published": "2026-12-17",
+        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQZll5ekowZEtodzliX0lLaGg2NjlpM1AxRWcwNVYxNk40bG1icklCeF9saHdSQUVneDdZUHNxdURkQXBpdDlsanN1a1dmUFNPclpZT1ZNSGtxQl9sMzdyUGdtUDZOTDdrWk5WSGhOUFBKZEdIRXhMbGR4aW94MkRnZXU2TERYSlFCRjRUczNhRHRCMEFoUFBHaWpyeGdhT0N3cEhzMnFTWVVFNURValR1ajFEOU95QTk5TFhtamVWdHBaZmpzTG52QUxiVzJucFYwTlBBb0RScDV0U21ZbmxoNA?oc=5"
+      },
+      {
+        "index": 7,
+        "title": "Infosys Zooms After Posting Stellar Q3 Numbers, Clean Chit To Top Brass",
+        "publisher": "NDTV Profit",
+        "published": "2026-12-16",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMUpkM0F3aUZTcS1HRVRDeU0tRXlqWWg3eUFmUXdjOHJFd241Y3RvM0wxR1h3QUNzWEZRQUpFblNVMUxWb05FV1FXQmhIcHBodi1vcWE0akJZSlNHclJ6dDY2RzZPNExtcTN6VG15Zkx5VGhUUkE0bkNMeS1zdWZkLW5mY3djcTFHT3M1RE1yOU9icGs0dlN2MmVoNU5QdEh0TkdfV2NpZzBXWEQ4ZW5oZU9HQUZMeWJuQlNvdkdhYlQ?oc=5"
+      },
+      {
+        "index": 8,
+        "title": "Infosys Share Price Falls Over 3% as Nifty IT Stocks Slide. What Is Driving the Sell-Off?",
+        "publisher": "Kotak Neo",
+        "published": "2026-12-16",
+        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVTNnbzNHQ1ZxZmtpQm9uTlhqRUNiRmN6S1JUMnNRbFRrR3lSNzdJU045NjJCVUlVUVUxWlVuUVViX21fTTQtWTZlUC0wVjdBMXRRMFJXTHVkZm5JV0YtOTk4RmUteUN4VFdJSzZpejdHdXFhQmw0QmpQWHM0aGIxaGxuVWY2UHd5c0VMT25MdGdJNGVheWx4UjJqY25IWmVjS1Rod2NuQXFOd2dvbWpuTXJEb0pIRDRZbkdPb1Vha1hyMTZrNk4xRmZ5LUQ?oc=5"
+      }
+    ]
   }
 }

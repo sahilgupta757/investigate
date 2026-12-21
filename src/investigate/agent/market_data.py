@@ -5,14 +5,18 @@ Python so the model never does arithmetic.
 """
 
 import json
+import math
 import re
 import threading
 from collections.abc import Callable
 from datetime import UTC, date, datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Literal
 
+import httpx
 import yfinance as yf
+from defusedxml import ElementTree
 from pydantic import BaseModel
 
 SAMPLES_DIR = Path(__file__).parent / "samples"
@@ -22,6 +26,14 @@ ToolName = Literal["get_fundamentals", "get_price_history", "get_recent_news"]
 
 _TICKER_RE = re.compile(r"^[A-Z0-9&-]{1,15}$")
 _SUFFIX_RE = re.compile(r"\.(NS|BO)$")
+
+_COMPANY_SUFFIX_RE = re.compile(r"\s+(Limited|Ltd\.?)$", re.IGNORECASE)
+NEWS_FEED_URL = "https://news.google.com/rss/search"
+MAX_NEWS_ITEMS = 8
+MAX_TITLE_CHARS = 200
+HTTP_TIMEOUT_S = 10
+TRADING_DAYS_PER_YEAR = 252
+_ROWS_1M, _ROWS_6M = 21, 126
 
 
 class InvalidTicker(ValueError):
@@ -87,6 +99,14 @@ class MarketData:
     def fundamentals(self, ticker: str) -> ToolResult:
         """Sector, price, P/E, market cap and 52-week range, plus values derived from them."""
         return self._get("get_fundamentals", ticker, self._live_fundamentals)
+
+    def price_history(self, ticker: str) -> ToolResult:
+        """1-month, 6-month and 1-year returns and annualised volatility, computed in Python."""
+        return self._get("get_price_history", ticker, self._live_price_history)
+
+    def news(self, ticker: str) -> ToolResult:
+        """Up to 8 recent headlines about the company, newest first. Third-party text."""
+        return self._get("get_recent_news", ticker, self._live_news)
 
     # ---- plumbing -----------------------------------------------------------------
 
@@ -157,3 +177,75 @@ class MarketData:
             "pct_below_52w_high": _round(below_high),
             "weeks_in_range": 52,
         }
+
+    def _live_price_history(self, ticker: str) -> dict:
+        closes: list[float] = []
+        for suffix in (".NS", ".BO"):
+            frame = yf.Ticker(f"{ticker}{suffix}").history(period="1y")
+            if frame is not None and len(frame) > 0:
+                closes = [float(c) for c in frame["Close"].dropna()]
+                break
+        return price_stats(closes)
+
+    def _live_news(self, ticker: str) -> dict:
+        name = self.fundamentals(ticker).data.get("name") or ticker
+        name = _COMPANY_SUFFIX_RE.sub("", name).strip()
+        params = {"q": f'"{name}" share', "hl": "en-IN", "gl": "IN", "ceid": "IN:en"}
+        response = httpx.get(NEWS_FEED_URL, params=params, timeout=HTTP_TIMEOUT_S)
+        response.raise_for_status()
+        return {"items": parse_news_feed(response.text)}
+
+
+def _pct_change(new: float, old: float) -> float | None:
+    return round((new / old - 1) * 100, 2) if old else None
+
+
+def price_stats(closes: list[float]) -> dict:
+    """Returns over 1, 6 and 12 months and annualised volatility from daily closes."""
+    n = len(closes)
+    last = closes[-1] if n else None
+    daily = [b / a - 1 for a, b in zip(closes, closes[1:], strict=False) if a]
+    vol = None
+    if len(daily) >= 2:
+        mean = sum(daily) / len(daily)
+        var = sum((d - mean) ** 2 for d in daily) / (len(daily) - 1)
+        vol = round(math.sqrt(var) * math.sqrt(TRADING_DAYS_PER_YEAR) * 100, 2)
+    return {
+        "return_1m_pct": _pct_change(last, closes[-1 - _ROWS_1M]) if n > _ROWS_1M else None,
+        "return_6m_pct": _pct_change(last, closes[-1 - _ROWS_6M]) if n > _ROWS_6M else None,
+        "return_1y_pct": _pct_change(last, closes[0]) if n >= 2 else None,
+        "annualised_volatility_pct": vol,
+        "period_months": [1, 6, 12],
+        "trading_days": n,
+    }
+
+
+def parse_news_feed(xml_text: str) -> list[dict]:
+    """Parse a Google News RSS feed into at most 8 items, newest first, indexed from 1."""
+    root = ElementTree.fromstring(xml_text)
+    items = []
+    for item in root.iter("item"):
+        publisher = (item.findtext("source") or "").strip()
+        title = (item.findtext("title") or "").strip()
+        if publisher and title.endswith(f" - {publisher}"):
+            title = title[: -len(f" - {publisher}")]
+        try:
+            published = parsedate_to_datetime(item.findtext("pubDate") or "").date()
+        except (TypeError, ValueError):
+            continue
+        url = (item.findtext("link") or "").strip()
+        if not title or not url.startswith("https://"):
+            continue
+        items.append(
+            {
+                "title": title[:MAX_TITLE_CHARS],
+                "publisher": publisher[:80],
+                "published": published,
+                "url": url,
+            }
+        )
+    items.sort(key=lambda i: i["published"], reverse=True)
+    return [
+        {"index": n, **{**i, "published": i["published"].isoformat()}}
+        for n, i in enumerate(items[:MAX_NEWS_ITEMS], start=1)
+    ]
