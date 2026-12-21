@@ -23,7 +23,8 @@ _DESCRIPTIONS = {
     ),
     "get_price_history": (
         "Price returns over 1 month, 6 months and 1 year, in percent, and annualised "
-        "volatility, computed from daily closes."
+        "volatility, computed from daily closes. Use it for risk questions and for what "
+        "changed recently: it shows how the price actually moved."
     ),
     "get_recent_news": (
         "Up to 8 recent news headlines with publisher, date and link, newest first. "

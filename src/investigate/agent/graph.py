@@ -109,25 +109,26 @@ def _llm_event(step: str, reply: LLMReply, started: float, summary: str, prompt:
         tokens_out=reply.tokens_out,
         cost_usd=reply.cost_usd,
         prompt_version=PROMPT_VERSIONS[prompt],
+        model=reply.model or None,
     )
+
+
+def _tool_call_message(c: ToolCall) -> dict:
+    arguments = c.invalid_arguments if c.invalid_arguments is not None else json.dumps(c.arguments)
+    msg: dict = {
+        "id": c.id,
+        "type": "function",
+        "function": {"name": c.name, "arguments": arguments},
+    }
+    if c.extra_content:
+        msg["extra_content"] = c.extra_content  # e.g. Gemini 3's thought signature
+    return msg
 
 
 def _assistant_message(reply: LLMReply) -> dict:
     msg: dict = {"role": "assistant", "content": reply.content or ""}
     if reply.tool_calls:
-        msg["tool_calls"] = [
-            {
-                "id": c.id,
-                "type": "function",
-                "function": {
-                    "name": c.name,
-                    "arguments": c.invalid_arguments
-                    if c.invalid_arguments is not None
-                    else json.dumps(c.arguments),
-                },
-            }
-            for c in reply.tool_calls
-        ]
+        msg["tool_calls"] = [_tool_call_message(c) for c in reply.tool_calls]
     return msg
 
 

@@ -51,6 +51,7 @@ class TraceEvent(BaseModel):
     tokens_out: int = 0
     cost_usd: float | None = None
     prompt_version: str | None = None
+    model: str | None = None  # which model answered an llm step
 
 
 class Source(BaseModel):

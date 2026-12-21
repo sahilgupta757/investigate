@@ -2,7 +2,7 @@ import httpx2
 import openai
 import pytest
 
-from investigate.agent.llm import LLMError, OpenRouterLLM
+from investigate.agent.llm import ChatLLM, LLMError
 
 
 def _resp(mocker, content="hi", tool_calls=None, usage=(120, 30), cost=0.0004):
@@ -37,7 +37,7 @@ def create(mocker):
 
 
 def llm():
-    return OpenRouterLLM(api_key="k", model="test/model")
+    return ChatLLM(api_key="k", model="test/model")
 
 
 def test_maps_reply(create, mocker):
@@ -115,3 +115,58 @@ def test_missing_cost_is_none(create, mocker):
     r.usage.model_extra = {}
     create.return_value = r
     assert llm().chat([]).cost_usd is None
+
+
+def test_error_message_names_the_status_code(create):
+    create.side_effect = [_err(403)]
+    with pytest.raises(LLMError, match="APIStatusError 403"):
+        llm().chat([])
+
+
+def test_openrouter_is_the_default_provider(mocker):
+    client = mocker.patch("openai.OpenAI")
+    ChatLLM(api_key="k", model="m")
+    assert client.call_args.kwargs["base_url"] == "https://openrouter.ai/api/v1"
+
+
+def test_gemini_provider_uses_googles_endpoint_without_openrouter_extras(mocker):
+    client = mocker.patch("openai.OpenAI")
+    client.return_value.chat.completions.create.return_value = _resp(mocker)
+    ChatLLM(api_key="k", model="gemini-3.5-flash-lite", provider="gemini").chat([])
+    assert client.call_args.kwargs["base_url"] == (
+        "https://generativelanguage.googleapis.com/v1beta/openai/"
+    )
+    assert "extra_body" not in client.return_value.chat.completions.create.call_args.kwargs
+
+
+def test_unknown_provider_is_refused():
+    with pytest.raises(ValueError, match="Unknown model provider"):
+        ChatLLM(api_key="k", model="m", provider="other")
+
+
+def test_keeps_the_providers_extra_content_on_a_tool_call(create, mocker):
+    tc = _tool_call(mocker, "get_fundamentals", '{"ticker": "TCS"}')
+    tc.model_extra = {"extra_content": {"google": {"thought_signature": "sig"}}}
+    create.return_value = _resp(mocker, tool_calls=[tc])
+    call = llm().chat([]).tool_calls[0]
+    assert call.extra_content == {"google": {"thought_signature": "sig"}}
+
+
+def test_busy_and_limit_errors_say_another_model_may_work(create):
+    create.side_effect = [_err(503), _err(503)]
+    with pytest.raises(LLMError) as busy:
+        llm().chat([])
+    assert busy.value.try_another_model is True
+    assert busy.value.status == 503
+
+    create.side_effect = [_err(400)]
+    with pytest.raises(LLMError) as bad_request:
+        llm().chat([])
+    assert bad_request.value.try_another_model is False
+
+
+def test_no_retry_when_retries_is_zero(create):
+    create.side_effect = [_err(429)]
+    with pytest.raises(LLMError):
+        ChatLLM(api_key="k", model="m", retries=0).chat([])
+    assert create.call_count == 1
