@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import patch
 
 import httpx
@@ -9,13 +9,9 @@ from investigate.models.holdings import PortfolioSnapshot
 
 
 def test_get_portfolio_fresh():
-    dummy = PortfolioSnapshot(
-        as_of=datetime.now(timezone.utc), source="openalgo", holdings=[]
-    )
+    dummy = PortfolioSnapshot(as_of=datetime.now(UTC), source="openalgo", holdings=[])
     with (
-        patch(
-            "investigate.engine.portfolio.fetch_holdings", return_value=dummy
-        ) as mock_fetch,
+        patch("investigate.engine.portfolio.fetch_holdings", return_value=dummy),
         patch("investigate.engine.portfolio.save_snapshot") as mock_save,
     ):
         snapshot, is_stale = get_current_portfolio("http://url", "dummy_key", "cache.json")
@@ -25,17 +21,13 @@ def test_get_portfolio_fresh():
 
 
 def test_get_portfolio_stale_fallback():
-    dummy_cache = PortfolioSnapshot(
-        as_of=datetime.now(timezone.utc), source="openalgo", holdings=[]
-    )
+    dummy_cache = PortfolioSnapshot(as_of=datetime.now(UTC), source="openalgo", holdings=[])
     with (
         patch(
             "investigate.engine.portfolio.fetch_holdings",
             side_effect=httpx.RequestError("error"),
         ),
-        patch(
-            "investigate.engine.portfolio.load_snapshot", return_value=dummy_cache
-        ) as mock_load,
+        patch("investigate.engine.portfolio.load_snapshot", return_value=dummy_cache) as mock_load,
     ):
         snapshot, is_stale = get_current_portfolio("http://url", "dummy_key", "cache.json")
         assert is_stale
@@ -44,17 +36,13 @@ def test_get_portfolio_stale_fallback():
 
 
 def test_get_portfolio_validation_fallback():
-    dummy_cache = PortfolioSnapshot(
-        as_of=datetime.now(timezone.utc), source="openalgo", holdings=[]
-    )
+    dummy_cache = PortfolioSnapshot(as_of=datetime.now(UTC), source="openalgo", holdings=[])
     with (
         patch(
             "investigate.engine.portfolio.fetch_holdings",
             side_effect=ValidationError.from_exception_data("error", []),
         ),
-        patch(
-            "investigate.engine.portfolio.load_snapshot", return_value=dummy_cache
-        ) as mock_load,
+        patch("investigate.engine.portfolio.load_snapshot", return_value=dummy_cache) as mock_load,
     ):
         snapshot, is_stale = get_current_portfolio("http://url", "dummy_key", "cache.json")
         assert is_stale
@@ -73,3 +61,45 @@ def test_get_portfolio_empty_state():
         snapshot, is_stale = get_current_portfolio("http://url", "dummy_key", "cache.json")
         assert not is_stale
         assert snapshot is None
+
+
+def test_get_portfolio_unexpected_error_propagates():
+    # A programming bug must surface, not be masked by stale cache.
+    import pytest
+
+    with (
+        patch(
+            "investigate.engine.portfolio.fetch_holdings",
+            side_effect=RuntimeError("bug"),
+        ),
+        patch("investigate.engine.portfolio.load_snapshot") as mock_load,
+    ):
+        with pytest.raises(RuntimeError):
+            get_current_portfolio("http://url", "dummy_key", "cache.json")
+        mock_load.assert_not_called()
+
+
+def test_get_portfolio_corrupt_cache_returns_none():
+    with (
+        patch(
+            "investigate.engine.portfolio.fetch_holdings",
+            side_effect=httpx.RequestError("error"),
+        ),
+        patch(
+            "investigate.engine.portfolio.load_snapshot",
+            side_effect=ValueError("bad json"),
+        ),
+    ):
+        assert get_current_portfolio("http://url", "k", "cache.json") == (None, False)
+
+
+def test_get_portfolio_cache_write_failure_still_returns_fresh():
+    dummy = PortfolioSnapshot(as_of=datetime.now(UTC), source="openalgo", holdings=[])
+    with (
+        patch("investigate.engine.portfolio.fetch_holdings", return_value=dummy),
+        patch(
+            "investigate.engine.portfolio.save_snapshot",
+            side_effect=OSError("disk full"),
+        ),
+    ):
+        assert get_current_portfolio("http://url", "k", "cache.json") == (dummy, False)

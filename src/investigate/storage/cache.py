@@ -14,6 +14,6 @@ def save_snapshot(snapshot: PortfolioSnapshot, filepath: str) -> None:
 def load_snapshot(filepath: str) -> PortfolioSnapshot | None:
     if not os.path.exists(filepath):
         return None
-    with open(filepath, "r") as f:
+    with open(filepath) as f:
         content = f.read()
     return PortfolioSnapshot.model_validate_json(content)

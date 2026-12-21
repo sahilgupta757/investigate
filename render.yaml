@@ -1,0 +1,17 @@
+# Render blueprint for the public demo. Secrets are set in the Render dashboard, never here.
+services:
+  - type: web
+    name: investigate-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    branch: main
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      - key: LLM_MODEL
+        value: google/gemini-2.5-flash
+      - key: OPENROUTER_API_KEY
+        sync: false

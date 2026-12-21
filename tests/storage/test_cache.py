@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from investigate.models.holdings import Holding, PortfolioSnapshot
 from investigate.storage.cache import load_snapshot, save_snapshot
@@ -7,7 +7,7 @@ from investigate.storage.cache import load_snapshot, save_snapshot
 def test_save_and_load_snapshot(tmp_path):
     filepath = tmp_path / "cache.json"
     snapshot = PortfolioSnapshot(
-        as_of=datetime(2026, 9, 21, 12, 0, tzinfo=timezone.utc),
+        as_of=datetime(2026, 9, 21, 12, 0, tzinfo=UTC),
         source="openalgo",
         holdings=[
             Holding(
