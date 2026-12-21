@@ -1,0 +1,44 @@
+name: Refresh financials snapshot
+
+# Screener.in refuses some cloud servers, so the site keeps a weekly copy of company
+# financials (never prices) for the Nifty 200. Financials change about once a quarter.
+on:
+  schedule:
+    - cron: "30 2 * * 6" # Saturday 02:30 UTC (08:00 IST), markets closed
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the snapshot
+  actions: write # start CI on that commit, so Render deploys it
+
+concurrency: refresh-financials
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: python scripts/refresh_financials.py
+      - run: ruff check src tests && pytest -q
+      - name: Commit the snapshot if it changed, then run CI on it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=src/investigate/agent/snapshots/financials.json
+          if git diff --quiet -- "$file"; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$file"
+          git commit -m "chore: weekly financials snapshot"
+          git pull --rebase -q origin main
+          git push origin HEAD:main
+          # Pushes made with the workflow token start no workflows, and Render deploys
+          # only commits whose checks passed, so start CI explicitly.
+          gh workflow run ci.yml --ref main

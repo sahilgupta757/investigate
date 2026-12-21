@@ -13,14 +13,23 @@ import threading
 from collections.abc import Callable
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
+from functools import cache
 from pathlib import Path
 from typing import Any, Literal
+from urllib.parse import quote
 
 import httpx
 import yfinance as yf
 from curl_cffi import requests as browser_requests
 from defusedxml import ElementTree
 from pydantic import BaseModel
+
+from investigate.agent.snapshot import (
+    SNAPSHOT_FRESH_DAYS,
+    SNAPSHOT_PATH,
+    FinancialsSnapshot,
+    load_universe,
+)
 
 SAMPLES_DIR = Path(__file__).parent / "samples"
 SAMPLE_TICKERS: tuple[str, ...] = ("RELIANCE", "TCS", "HDFCBANK", "INFY", "ITC")
@@ -106,6 +115,7 @@ class MarketData:
         self._today = today
         self._cache: dict[tuple[str, str, date], ToolResult] = {}
         self._lock = threading.Lock()
+        self._snapshot: FinancialsSnapshot | None = None
 
     # ---- public tools -------------------------------------------------------------
 
@@ -122,8 +132,30 @@ class MarketData:
         return self._get("get_recent_news", ticker, self._live_news)
 
     def financials(self, ticker: str) -> ToolResult:
-        """Growth, returns on capital, book value, dividend yield and debt, from Screener.in."""
-        return self._get("get_financials", ticker, _live_financials)
+        """Growth, returns on capital, book value, dividend yield and debt, from Screener.in.
+
+        A weekly copy less than SNAPSHOT_FRESH_DAYS old is used as is; otherwise Screener is
+        read live, and an older weekly copy is the last resort.
+        """
+        ticker = normalize_ticker(ticker)
+        weekly = self._weekly(ticker)
+        weekly_result = None
+        if weekly is not None:
+            weekly_result = ToolResult(
+                tool="get_financials",
+                ticker=ticker,
+                data=weekly["financials"],
+                as_of=date.fromisoformat(weekly["as_of"]),
+                source="saved",
+            )
+            if self._is_fresh(weekly):
+                return weekly_result
+        try:
+            return self._get("get_financials", ticker, _live_financials)
+        except DataUnavailable:
+            if weekly_result is None:
+                raise
+            return weekly_result
 
     # ---- plumbing -----------------------------------------------------------------
 
@@ -166,6 +198,16 @@ class MarketData:
             source="saved",
         )
 
+    def _weekly(self, ticker: str) -> dict | None:
+        """This stock's entry in the weekly financials snapshot, if any."""
+        if self._snapshot is None:
+            self._snapshot = FinancialsSnapshot(SNAPSHOT_PATH)
+        return self._snapshot.entry(ticker)
+
+    def _is_fresh(self, weekly: dict) -> bool:
+        age = (self._today() - date.fromisoformat(weekly["as_of"])).days
+        return age <= SNAPSHOT_FRESH_DAYS
+
     def _info(self, ticker: str) -> dict | None:
         """Yahoo quote info, NSE first then BSE; None when Yahoo gives no price (or refuses)."""
         try:
@@ -180,7 +222,10 @@ class MarketData:
     def _live_fundamentals(self, ticker: str) -> dict:
         info = self._info(ticker)
         if info is None:
-            return _fundamentals_from_chart(ticker)
+            weekly = self._weekly(ticker)
+            return _fundamentals_from_chart(
+                ticker, weekly, weekly is not None and self._is_fresh(weekly)
+            )
         price = _num(info.get("currentPrice"))
         market_cap = _num(info.get("marketCap"))
         high = _num(info.get("fiftyTwoWeekHigh"))
@@ -273,14 +318,14 @@ def _parse_number(text: str) -> float | None:
         return None
 
 
-def _screener_page(ticker: str) -> tuple[str, str]:
+def screener_page(ticker: str) -> tuple[str, str]:
     """Screener.in company page as (figures, html): consolidated if it exists, else standalone.
 
     Raises UnknownTicker when both pages are 404, DataUnavailable on any other refusal.
     """
     statuses = []
     for figures, url in zip(("consolidated", "standalone"), SCREENER_URLS, strict=True):
-        status, body = fetch_url(url.format(ticker=ticker))
+        status, body = fetch_url(url.format(ticker=quote(ticker, safe="")))
         statuses.append(status)
         if status == 200:
             return figures, body
@@ -291,7 +336,7 @@ def _screener_page(ticker: str) -> tuple[str, str]:
     raise DataUnavailable(f"screener answered {statuses}")
 
 
-def _top_ratios(page: str) -> dict[str, float | None]:
+def top_ratios(page: str) -> dict[str, float | None]:
     """The headline numbers at the top of a Screener page, keyed by their label."""
     block = re.search(r'<ul id="top-ratios">(.*?)</ul>', page, re.S)
     found = _RATIO_RE.findall(block.group(1)) if block else []
@@ -301,7 +346,7 @@ def _top_ratios(page: str) -> dict[str, float | None]:
 def _screener_ratios(ticker: str) -> dict[str, float | None]:
     """P/E and market cap (crore) from Screener.in; empty values if it cannot be read."""
     try:
-        ratios = _top_ratios(_screener_page(ticker)[1])
+        ratios = top_ratios(screener_page(ticker)[1])
     except Exception as exc:
         log.warning("screener for %s failed: %s: %s", ticker, type(exc).__name__, exc)
         ratios = {}
@@ -340,8 +385,12 @@ def _balance_sheet(page: str) -> tuple[str | None, dict[str, float | None]]:
 
 
 def _live_financials(ticker: str) -> dict:
-    figures, page = _screener_page(ticker)
-    ratios = _top_ratios(page)
+    return financials_from_page(*screener_page(ticker))
+
+
+def financials_from_page(figures: str, page: str) -> dict:
+    """The financials tool's data from one Screener company page; missing parts are None."""
+    ratios = top_ratios(page)
     growth = _ranges_tables(page)
     sales = growth.get("Compounded Sales Growth", {})
     profit = growth.get("Compounded Profit Growth", {})
@@ -374,24 +423,48 @@ def _live_financials(ticker: str) -> dict:
     }
 
 
-def _fundamentals_from_chart(ticker: str) -> dict:
-    """The fundamentals tool's shape, built from the chart service plus Screener ratios."""
+@cache
+def _industries() -> dict[str, str]:
+    return load_universe()
+
+
+def _valuation(
+    ticker: str, price: float | None, weekly: dict | None, fresh: bool
+) -> tuple[float | None, float | None, str | None]:
+    """(P/E, market cap in rupees, date of the per-share figures used, if from the snapshot).
+
+    A fresh weekly copy is used without asking Screener; otherwise Screener is read live,
+    and an older weekly copy is the last resort.
+    """
+    if not fresh:
+        live = _screener_ratios(ticker)
+        crore = live["market_cap_crore"]
+        if live["pe_ratio"] is not None or crore is not None or weekly is None:
+            return live["pe_ratio"], crore * CRORE if crore is not None else None, None
+    eps, shares = weekly.get("eps"), weekly.get("shares")
+    pe_ratio = price / eps if price is not None and eps else None
+    market_cap = price * shares if price is not None and shares else None
+    return pe_ratio, market_cap, weekly["as_of"]
+
+
+def _fundamentals_from_chart(ticker: str, weekly: dict | None, fresh: bool) -> dict:
+    """The fundamentals tool's shape, from the chart service plus per-share figures."""
     chart = _chart(ticker)
-    ratios = _screener_ratios(ticker)
     price, high = chart["price"], chart["high"]
     below_high = (high - price) / high * 100 if high and price is not None else None
-    crore = ratios["market_cap_crore"]
+    pe_ratio, market_cap, per_share_as_of = _valuation(ticker, price, weekly, fresh)
     return {
         "name": chart["name"],
-        "sector": None,
+        "sector": (weekly or {}).get("sector") or _industries().get(ticker),
         "current_price": price,
-        "pe_ratio": _round(ratios["pe_ratio"]),
-        "market_cap": crore * CRORE if crore is not None else None,
-        "market_cap_crore": crore,
+        "pe_ratio": _round(pe_ratio),
+        "market_cap": market_cap,
+        "market_cap_crore": _round(market_cap / CRORE) if market_cap is not None else None,
         "fifty_two_week_high": high,
         "fifty_two_week_low": chart["low"],
         "pct_below_52w_high": _round(below_high),
         "weeks_in_range": 52,
+        "per_share_as_of": per_share_as_of,
     }
 
 
