@@ -21,6 +21,13 @@ def sample_results(ticker: str = "TCS") -> dict[str, ToolResult]:
             "pct_below_52w_high": 12.4,
             "weeks_in_range": 52,
         },
+        "get_financials": {
+            "figures": "consolidated",
+            "sales_growth_3y_pct": 9.0,
+            "profit_growth_3y_pct": 8.0,
+            "roe_pct": 52.4,
+            "debt_to_equity": 0.08,
+        },
         "get_price_history": {
             "return_1m_pct": -3.2,
             "return_6m_pct": 8.1,
@@ -68,6 +75,9 @@ class FakeData:
 
     def news(self, ticker: str) -> ToolResult:
         return self._get("get_recent_news")
+
+    def financials(self, ticker: str) -> ToolResult:
+        return self._get("get_financials")
 
 
 class SlowData(FakeData):

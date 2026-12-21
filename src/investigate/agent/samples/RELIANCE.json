@@ -83,5 +83,24 @@
         "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNU2RDV0dFbThwcHExWGR3ZHF2WDNyeVdpcG1PV1N4VWdSZkFKVDFjdU9PMnZRQ181blZUaG4tZUZHNVl0S3pkdkRUSVVfdFNPV19pRTlMd0xqMDNBVlNta3J2WWdTYnRHeVpFUEh4TXFmaGZzSHQtdG02NE96Vm5HQWJ0TmpyVDk4YUlqVGE3S3NZb3BfcUxpYncxZUFUTEU5RkVFcjgta1lzSXUtaWhmMzQxTTk3dkQxNnNEbGw1Y2xEeDV6dHZFUTViMEJuQjktOXdPRjUxbmF2UQ?oc=5"
       }
     ]
+  },
+  "get_financials": {
+    "figures": "consolidated",
+    "sales_growth_3y_pct": 6.0,
+    "sales_growth_5y_pct": 18.0,
+    "sales_growth_ttm_pct": 20.0,
+    "profit_growth_3y_pct": 5.0,
+    "profit_growth_5y_pct": 12.0,
+    "profit_growth_ttm_pct": 7.0,
+    "roe_pct": 8.91,
+    "roe_3y_avg_pct": 9.0,
+    "roce_pct": 10.3,
+    "book_value": 698.0,
+    "price_to_book": 1.77,
+    "dividend_yield_pct": 0.49,
+    "borrowings_crore": 405322.0,
+    "net_worth_crore": 944404.0,
+    "debt_to_equity": 0.43,
+    "balance_sheet_as_of": "Sep 2026"
   }
 }

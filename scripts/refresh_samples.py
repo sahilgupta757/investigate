@@ -15,6 +15,7 @@ TOOLS = {
     "get_fundamentals": "fundamentals",
     "get_price_history": "price_history",
     "get_recent_news": "news",
+    "get_financials": "financials",
 }
 
 
