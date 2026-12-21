@@ -1,17 +1,16 @@
 import os
-from fastapi import FastAPI, Request, HTTPException
-from fastapi.templating import Jinja2Templates
-from pydantic import BaseModel
 
-from investigate.engine.portfolio import get_current_portfolio
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.templating import Jinja2Templates
+
 from investigate.engine.enrichment import build_facts_payload
+from investigate.engine.portfolio import get_current_portfolio
 from investigate.engine.prompts import generate_fast_pass
 from investigate.engine.validator import HallucinationError
 
 app = FastAPI()
-templates = Jinja2Templates(
-    directory=os.path.join(os.path.dirname(__file__), "templates")
-)
+templates = Jinja2Templates(directory=os.path.join(os.path.dirname(__file__), "templates"))
+
 
 @app.get("/")
 def dashboard(request: Request):
@@ -38,6 +37,7 @@ def dashboard(request: Request):
         },
     )
 
+
 @app.post("/api/fast-pass")
 def fast_pass():
     openalgo_url = os.environ.get("OPENALGO_URL", "http://openalgo:5000")
@@ -53,11 +53,11 @@ def fast_pass():
         raise HTTPException(status_code=400, detail="No portfolio data available")
 
     facts = build_facts_payload(snapshot)
-    
+
     try:
         review = generate_fast_pass(facts, openrouter_api_key)
         return review.model_dump()
     except HallucinationError as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e)) from e
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"LLM Error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"LLM Error: {e}") from e

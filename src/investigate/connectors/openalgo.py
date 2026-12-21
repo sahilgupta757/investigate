@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import httpx
 
@@ -23,6 +23,4 @@ def fetch_holdings(base_url: str, api_key: str) -> PortfolioSnapshot:
             )
         )
 
-    return PortfolioSnapshot(
-        as_of=datetime.now(timezone.utc), source="openalgo", holdings=holdings
-    )
+    return PortfolioSnapshot(as_of=datetime.now(UTC), source="openalgo", holdings=holdings)

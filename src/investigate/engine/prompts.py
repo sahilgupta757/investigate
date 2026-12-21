@@ -1,14 +1,18 @@
-from pydantic import BaseModel, Field
 import openai
-import json
+from pydantic import BaseModel, Field
+
 from investigate.engine.enrichment import FactsPayload
 from investigate.engine.validator import validate_grounding
+
 
 class PortfolioReview(BaseModel):
     summary: str = Field(description="High level summary of the portfolio health")
     strengths: list[str] = Field(description="List of portfolio strengths")
     concentration_risks: list[str] = Field(description="Any concentration risks identified")
-    valuation_anomalies: list[str] = Field(description="Any valuation anomalies like extremely high or negative P/E")
+    valuation_anomalies: list[str] = Field(
+        description="Any valuation anomalies like extremely high or negative P/E"
+    )
+
 
 SYSTEM_INSTRUCTION = """
 You are a senior equity analyst evaluating a portfolio. 
@@ -21,17 +25,18 @@ CRITICAL RULES:
 3. You are strictly forbidden from doing arithmetic. Use only the exact numbers provided in the payload.
 """
 
+
 def generate_fast_pass(facts: FactsPayload, api_key: str) -> PortfolioReview:
-    
+
     # Empty portfolio handling
     if facts.total_value <= 0 or not facts.holdings_data:
         return PortfolioReview(
             summary="Portfolio is empty.",
             strengths=[],
             concentration_risks=[],
-            valuation_anomalies=[]
+            valuation_anomalies=[],
         )
-        
+
     client = openai.OpenAI(
         base_url="https://openrouter.ai/api/v1",
         api_key=api_key,
@@ -45,8 +50,8 @@ def generate_fast_pass(facts: FactsPayload, api_key: str) -> PortfolioReview:
         response_format={"type": "json_object"},
         messages=[
             {"role": "system", "content": SYSTEM_INSTRUCTION},
-            {"role": "user", "content": f"Analyze this portfolio: {facts_json}"}
-        ]
+            {"role": "user", "content": f"Analyze this portfolio: {facts_json}"},
+        ],
     )
 
     content = response.choices[0].message.content

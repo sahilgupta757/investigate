@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -15,7 +15,7 @@ def test_portfolio_snapshot_creation():
         asset_type="equity",
     )
     snapshot = PortfolioSnapshot(
-        as_of=datetime(2026, 9, 21, 12, 0, tzinfo=timezone.utc),
+        as_of=datetime(2026, 9, 21, 12, 0, tzinfo=UTC),
         source="openalgo",
         holdings=[holding],
     )

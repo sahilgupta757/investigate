@@ -1,20 +1,23 @@
-from investigate.models.holdings import PortfolioSnapshot
-from pydantic import BaseModel
-from typing import Optional
 import yfinance as yf
+from pydantic import BaseModel
+
+from investigate.models.holdings import PortfolioSnapshot
+
 
 class EnrichedHolding(BaseModel):
-    sector: Optional[str] = None
-    pe_ratio: Optional[float] = None
-    market_cap: Optional[float] = None
-    current_price: Optional[float] = None
-    fifty_two_week_high: Optional[float] = None
-    fifty_two_week_low: Optional[float] = None
-    allocation_percentage: Optional[float] = None
+    sector: str | None = None
+    pe_ratio: float | None = None
+    market_cap: float | None = None
+    current_price: float | None = None
+    fifty_two_week_high: float | None = None
+    fifty_two_week_low: float | None = None
+    allocation_percentage: float | None = None
+
 
 class FactsPayload(BaseModel):
     total_value: float
     holdings_data: dict[str, EnrichedHolding]
+
 
 def build_facts_payload(snapshot: PortfolioSnapshot) -> FactsPayload:
     holdings_data = {}
@@ -36,12 +39,12 @@ def build_facts_payload(snapshot: PortfolioSnapshot) -> FactsPayload:
                 info = yt.info
             except Exception:
                 info = {}
-                
+
         if info is None:
             info = {}
 
         current_price = info.get("currentPrice")
-        
+
         # We need a price for allocation. If current_price is missing, fallback to avg_price
         price_for_calc = current_price if current_price is not None else h.avg_price
         total_value += h.quantity * price_for_calc
@@ -53,19 +56,20 @@ def build_facts_payload(snapshot: PortfolioSnapshot) -> FactsPayload:
             current_price=current_price,
             fifty_two_week_high=info.get("fiftyTwoWeekHigh"),
             fifty_two_week_low=info.get("fiftyTwoWeekLow"),
-            allocation_percentage=None  # We'll calculate this after getting total_value
+            allocation_percentage=None,  # We'll calculate this after getting total_value
         )
-        
+
     for ticker, h_data in holdings_data.items():
         original_holding = next(h for h in snapshot.holdings if h.ticker == ticker)
-        price_for_calc = h_data.current_price if h_data.current_price is not None else original_holding.avg_price
-        
+        price_for_calc = (
+            h_data.current_price if h_data.current_price is not None else original_holding.avg_price
+        )
+
         if total_value > 0:
-            h_data.allocation_percentage = (original_holding.quantity * price_for_calc / total_value) * 100
+            h_data.allocation_percentage = (
+                original_holding.quantity * price_for_calc / total_value
+            ) * 100
         else:
             h_data.allocation_percentage = 0.0
 
-    return FactsPayload(
-        total_value=total_value,
-        holdings_data=holdings_data
-    )
+    return FactsPayload(total_value=total_value, holdings_data=holdings_data)

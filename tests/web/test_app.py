@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -11,7 +11,7 @@ def test_dashboard_renders():
     # To be safe, patch first.
     with patch("investigate.web.app.get_current_portfolio") as mock_get:
         dummy = PortfolioSnapshot(
-            as_of=datetime.now(timezone.utc),
+            as_of=datetime.now(UTC),
             source="openalgo",
             holdings=[
                 Holding(
@@ -43,7 +43,4 @@ def test_dashboard_empty_state():
         client = TestClient(app)
         response = client.get("/")
         assert response.status_code == 200
-        assert (
-            "log into OpenAlgo" in response.text
-            or "connect the broker" in response.text
-        )
+        assert "log into OpenAlgo" in response.text or "connect the broker" in response.text
