@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch: # started by the weekly snapshot job
 
 jobs:
   test:

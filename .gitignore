@@ -39,6 +39,8 @@ htmlcov/
 data/
 *.pdf
 snapshots/
+# ...except the public weekly financials copy the demo ships with
+!src/investigate/agent/snapshots/
 
 # Postgres / Docker volumes
 volumes/

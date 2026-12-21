@@ -61,6 +61,26 @@ def web(mocker, pages):
 
 
 @pytest.fixture(autouse=True)
+def no_snapshot(mocker, tmp_path_factory):
+    """Tests use no weekly snapshot unless they write one."""
+    path = tmp_path_factory.mktemp("snap") / "financials.json"
+    mocker.patch("investigate.agent.market_data.SNAPSHOT_PATH", path)
+    return path
+
+
+def write_snapshot(path, ticker="DIXON", as_of="2026-12-20", **extra):
+    entry = {
+        "as_of": as_of,
+        "sector": "Consumer Durables",
+        "eps": 254.29,
+        "shares": 61010989,
+        "financials": {"figures": "consolidated", "roe_pct": 25.2, "debt_to_equity": 0.21},
+        **extra,
+    }
+    path.write_text(json.dumps({"as_of": as_of, "stocks": {ticker: entry}}))
+
+
+@pytest.fixture(autouse=True)
 def no_network(mocker):
     """Tests never reach the real fallback sources unless they say what those return."""
     mocker.patch(
@@ -154,7 +174,7 @@ def test_quote_blocked_falls_back_to_chart_and_screener(mocker, samples):
     assert d["pe_ratio"] == 50.1
     assert d["market_cap_crore"] == 77728.0
     assert d["market_cap"] == 777280000000.0
-    assert d["sector"] is None
+    assert d["sector"] == "Consumer Durables"  # industry from the NSE index list
     assert fetch.call_count == 2
 
 
@@ -458,3 +478,42 @@ def test_financials_blocked_uses_saved_for_sample(mocker, samples):
     web(mocker, {SCREENER_URL: (403, "blocked")})
     r = MarketData(samples_dir=samples).financials("TCS")
     assert r.source == "saved" and r.data["roe_pct"] == 52.4
+
+
+# ---- weekly financials snapshot -------------------------------------------------
+
+
+def test_fundamentals_fallback_uses_snapshot_per_share(mocker, samples, no_snapshot):
+    write_snapshot(no_snapshot)
+    mocker.patch("yfinance.Ticker").return_value.info = {}
+    fetch = web(mocker, {CHART_URL + "DIXON.NS": (200, chart_json(price=12740.0))})
+    d = MarketData(samples_dir=samples, today=lambda: date(2026, 12, 21)).fundamentals("DIXON").data
+    assert d["pe_ratio"] == 50.1  # live price / weekly EPS, computed in Python
+    assert d["market_cap_crore"] == 77728.0  # 12740 x 61010989 / 1e7, rounded
+    assert d["market_cap"] == 12740.0 * 61010989
+    assert d["sector"] == "Consumer Durables"
+    assert d["per_share_as_of"] == "2026-12-20"
+    assert fetch.call_count == 1  # chart only: no Screener request
+
+
+def test_financials_from_fresh_snapshot(mocker, samples, no_snapshot):
+    write_snapshot(no_snapshot)
+    fetch = web(mocker, {})
+    r = MarketData(samples_dir=samples, today=lambda: date(2026, 12, 23)).financials("DIXON")
+    assert r.source == "saved" and r.as_of == date(2026, 12, 20)
+    assert r.data["roe_pct"] == 25.2
+    assert fetch.call_count == 0
+
+
+def test_stale_snapshot_tries_live_first(mocker, samples, no_snapshot):
+    write_snapshot(no_snapshot, as_of="2026-11-01")
+    web(mocker, {SCREENER_URL + "DIXON/consolidated/": (200, financials_page())})
+    r = MarketData(samples_dir=samples, today=lambda: date(2026, 12, 21)).financials("DIXON")
+    assert r.source == "live" and r.data["sales_growth_3y_pct"] == 59.0
+
+
+def test_stale_snapshot_is_last_resort(mocker, samples, no_snapshot):
+    write_snapshot(no_snapshot, as_of="2026-11-01")
+    web(mocker, {SCREENER_URL: (429, "Too Many Requests")})
+    r = MarketData(samples_dir=samples, today=lambda: date(2026, 12, 21)).financials("DIXON")
+    assert r.source == "saved" and r.as_of == date(2026, 11, 1)
