@@ -517,3 +517,10 @@ def test_stale_snapshot_is_last_resort(mocker, samples, no_snapshot):
     web(mocker, {SCREENER_URL: (429, "Too Many Requests")})
     r = MarketData(samples_dir=samples, today=lambda: date(2026, 12, 21)).financials("DIXON")
     assert r.source == "saved" and r.as_of == date(2026, 11, 1)
+
+
+def test_financials_name_their_periods(mocker, samples):
+    # "3-year growth" must be checkable: the gate reads values, never field names.
+    web(mocker, {SCREENER_URL + "DIXON/consolidated/": (200, financials_page())})
+    d = MarketData(samples_dir=samples).financials("DIXON").data
+    assert d["growth_periods_years"] == [3, 5] and d["ttm_months"] == 12

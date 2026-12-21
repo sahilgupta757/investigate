@@ -101,6 +101,11 @@
     "borrowings_crore": 405322.0,
     "net_worth_crore": 944404.0,
     "debt_to_equity": 0.43,
-    "balance_sheet_as_of": "Sep 2026"
+    "balance_sheet_as_of": "Sep 2026",
+    "growth_periods_years": [
+      3,
+      5
+    ],
+    "ttm_months": 12
   }
 }
