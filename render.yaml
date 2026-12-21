@@ -12,6 +12,6 @@ services:
       - key: DEMO_MODE
         value: "true"
       - key: LLM_MODEL
-        value: google/gemini-2.5-flash
+        value: google/gemini-3.1-flash-lite
       - key: OPENROUTER_API_KEY
         sync: false
