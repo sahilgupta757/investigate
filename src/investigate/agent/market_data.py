@@ -32,6 +32,7 @@ NEWS_FEED_URL = "https://news.google.com/rss/search"
 MAX_NEWS_ITEMS = 8
 MAX_TITLE_CHARS = 200
 HTTP_TIMEOUT_S = 10
+CANARY_SYMBOL = "RELIANCE.NS"  # a stock Yahoo always prices, to tell "unknown" from "silent"
 TRADING_DAYS_PER_YEAR = 252
 _ROWS_1M, _ROWS_6M = 21, 126
 
@@ -123,12 +124,10 @@ class MarketData:
             if saved is None:
                 raise
             return saved
-        except Exception as exc:  # Yahoo/network failures of any kind
+        except Exception as exc:  # Yahoo/network failures of any kind, DataUnavailable included
             saved = self._saved(tool, ticker)
             if saved is None:
-                raise DataUnavailable(
-                    f"Live data for {ticker} is unavailable right now ({type(exc).__name__})."
-                ) from exc
+                raise DataUnavailable(_unavailable_message(ticker, exc)) from exc
             return saved
         result = ToolResult(tool=tool, ticker=ticker, data=data, as_of=key[2], source="live")
         with self._lock:
@@ -156,6 +155,11 @@ class MarketData:
             info = yf.Ticker(f"{ticker}{suffix}").info or {}
             if _num(info.get("currentPrice")) is not None:
                 return info
+        # Yahoo answers some cloud servers with nothing at all. Only call a stock unknown
+        # when Yahoo still prices a stock we know exists.
+        canary = yf.Ticker(CANARY_SYMBOL).info or {}
+        if _num(canary.get("currentPrice")) is None:
+            raise DataUnavailable("the live data source returned nothing for any stock")
         raise UnknownTicker(f"No NSE or BSE stock found for {ticker}.")
 
     def _live_fundamentals(self, ticker: str) -> dict:
@@ -185,6 +189,9 @@ class MarketData:
             if frame is not None and len(frame) > 0:
                 closes = [float(c) for c in frame["Close"].dropna()]
                 break
+        if not closes:
+            # Empty for both exchanges: unknown stock, or Yahoo is not answering this server.
+            raise UnknownTicker(f"No price history found for {ticker}.")
         return price_stats(closes)
 
     def _live_news(self, ticker: str) -> dict:
@@ -194,6 +201,14 @@ class MarketData:
         response = httpx.get(NEWS_FEED_URL, params=params, timeout=HTTP_TIMEOUT_S)
         response.raise_for_status()
         return {"items": parse_news_feed(response.text)}
+
+
+def _unavailable_message(ticker: str, exc: Exception) -> str:
+    saved = ", ".join(SAMPLE_TICKERS)
+    return (
+        f"Live data for {ticker} is unavailable from the server right now "
+        f"({type(exc).__name__}). Try one of the saved stocks: {saved}."
+    )
 
 
 def _pct_change(new: float, old: float) -> float | None:

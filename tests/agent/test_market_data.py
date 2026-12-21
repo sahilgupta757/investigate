@@ -80,10 +80,37 @@ def test_partial_data_gives_none(mocker):
     assert d["pct_below_52w_high"] is None
 
 
+def yahoo_knows_only(mocker, *symbols):
+    """Yahoo answers with a price for the given symbols and with nothing for any other."""
+
+    def make(symbol):
+        t = mocker.Mock()
+        t.info = INFO if symbol in symbols else {}
+        return t
+
+    return mocker.patch("yfinance.Ticker", side_effect=make)
+
+
 def test_unknown_ticker(mocker):
-    mocker.patch("yfinance.Ticker").return_value.info = {}
+    yahoo_knows_only(mocker, "RELIANCE.NS")
     with pytest.raises(UnknownTicker):
         MarketData().fundamentals("NOTREAL")
+
+
+def test_silent_yahoo_is_unavailable_not_unknown(mocker, samples):
+    # From some cloud servers Yahoo answers every symbol with nothing, the known ones too.
+    yahoo_knows_only(mocker)
+    with pytest.raises(DataUnavailable) as e:
+        MarketData(samples_dir=samples).fundamentals("WIPRO")
+    assert "not found" not in str(e.value)
+    assert "saved stocks" in str(e.value) and "TCS" in str(e.value)
+
+
+def test_blocked_message_names_saved_stocks(mocker, samples):
+    mocker.patch("yfinance.Ticker", side_effect=RuntimeError("429"))
+    with pytest.raises(DataUnavailable) as e:
+        MarketData(samples_dir=samples).fundamentals("WIPRO")
+    assert "saved stocks" in str(e.value)
 
 
 def test_blocked_sample_uses_saved(mocker, samples):
@@ -155,12 +182,19 @@ def test_short_history_gives_none(mocker):
     assert d["return_1y_pct"] == 20.0
 
 
-def test_empty_history(mocker):
+def test_empty_history_for_sample_uses_saved(mocker, samples):
+    (samples / "ITC.json").write_text(
+        json.dumps({"as_of": "2026-12-20", "get_price_history": {"return_1y_pct": 5.0}})
+    )
     mocker.patch("yfinance.Ticker").return_value.history.return_value = pd.DataFrame({"Close": []})
-    d = MarketData().price_history("ITC").data
-    assert d["annualised_volatility_pct"] is None
-    assert d["return_1y_pct"] is None
-    assert d["trading_days"] == 0
+    r = MarketData(samples_dir=samples).price_history("ITC")
+    assert r.source == "saved" and r.data["return_1y_pct"] == 5.0
+
+
+def test_empty_history_for_other_stock_is_unknown(mocker, samples):
+    mocker.patch("yfinance.Ticker").return_value.history.return_value = pd.DataFrame({"Close": []})
+    with pytest.raises(UnknownTicker):
+        MarketData(samples_dir=samples).price_history("WIPRO")
 
 
 # ---- news ----------------------------------------------------------------------
