@@ -1,8 +1,67 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>InvestiGate research agent demo</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvestiGate research agent demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; }
+  .note { color: #57606a; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+  input { padding: .4rem .6rem; font-size: 1rem; }
+  button { padding: .4rem .8rem; font-size: .95rem; cursor: pointer; }
+  table { border-collapse: collapse; margin-top: 1rem; }
+  td, th { border-bottom: 1px solid #d0d7de; padding: .35rem .8rem; text-align: left; }
+  .error { color: #cf222e; }
+  .badge { display: inline-block; padding: .1rem .5rem; border-radius: 1rem; background: #ddf4ff; font-size: .85rem; }
+</style>
+</head>
 <body>
 <h1>InvestiGate research agent demo</h1>
-<p>Not investment advice. A personal research tool, shown as a demo.</p>
+<p class="note">Not investment advice. A personal research tool, shown as a demo.</p>
+
+<div class="row">
+  <label for="ticker">NSE symbol</label>
+  <input id="ticker" value="RELIANCE" maxlength="20" autocomplete="off">
+  <button id="check">Check data</button>
+</div>
+<div class="row" id="samples">
+  <span class="note">Samples:</span>
+  {% for s in samples %}<button type="button" data-ticker="{{ s }}">{{ s }}</button>{% endfor %}
+</div>
+
+<div id="out"></div>
+
+<script>
+const out = document.getElementById('out');
+const tickerBox = document.getElementById('ticker');
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+async function check() {
+  out.replaceChildren(el('p', 'Loading…', 'note'));
+  const res = await fetch('/api/data-check/' + encodeURIComponent(tickerBox.value.trim()));
+  const body = await res.json();
+  if (!res.ok) { out.replaceChildren(el('p', body.detail, 'error')); return; }
+  const label = body.source === 'live' ? 'live' : 'saved data from ' + body.as_of;
+  const head = el('p'); head.append(el('strong', body.ticker + ' '), el('span', label, 'badge'));
+  const table = el('table');
+  for (const [k, v] of Object.entries(body.data)) {
+    const tr = el('tr'); tr.append(el('th', k), el('td', v === null ? '—' : String(v)));
+    table.append(tr);
+  }
+  out.replaceChildren(head, table);
+}
+
+document.getElementById('check').addEventListener('click', check);
+document.getElementById('samples').addEventListener('click', e => {
+  if (e.target.dataset.ticker) { tickerBox.value = e.target.dataset.ticker; check(); }
+});
+</script>
 </body>
 </html>

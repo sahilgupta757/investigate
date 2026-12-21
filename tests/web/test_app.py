@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
 from unittest.mock import patch
 
+import pytest
 from fastapi.testclient import TestClient
 
 from investigate.models.holdings import Holding, PortfolioSnapshot
@@ -62,3 +63,16 @@ def test_demo_mode_hides_broker_routes(monkeypatch):
     assert home.status_code == 200
     assert "research agent demo" in home.text
     assert "Invested Value" not in home.text
+
+
+def test_data_check_ok(client_with_fake_data):
+    body = client_with_fake_data.get("/api/data-check/reliance").json()
+    assert body["ticker"] == "RELIANCE"
+    assert body["source"] in ("live", "saved")
+
+
+@pytest.mark.parametrize("ticker,status", [("DROP%20TABLE", 400), ("NOTREAL", 404), ("WIPRO", 503)])
+def test_data_check_errors(client_with_fake_data, ticker, status):
+    r = client_with_fake_data.get(f"/api/data-check/{ticker}")
+    assert r.status_code == status
+    assert isinstance(r.json()["detail"], str)

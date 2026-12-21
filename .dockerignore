@@ -1,0 +1,14 @@
+venv
+.venv
+.git
+.github
+tests
+docs
+data
+openalgo-data
+.env
+.superpowers
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
