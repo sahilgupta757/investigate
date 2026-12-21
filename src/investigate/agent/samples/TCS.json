@@ -11,5 +11,77 @@
     "fifty_two_week_low": 1976.8,
     "pct_below_52w_high": 24.96,
     "weeks_in_range": 52
+  },
+  "get_price_history": {
+    "return_1m_pct": 7.3,
+    "return_6m_pct": 15.32,
+    "return_1y_pct": -21.13,
+    "annualised_volatility_pct": 31.88,
+    "period_months": [
+      1,
+      6,
+      12
+    ],
+    "trading_days": 246
+  },
+  "get_recent_news": {
+    "items": [
+      {
+        "index": 1,
+        "title": "Tejas Networks wins Rs 1537 crore order from Tata Consultancy Services for BSNL 4G",
+        "publisher": "scanx.trade",
+        "published": "2026-12-19",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPa1FHeG9jVmRMOE5JOHFNeFhmWUhkenFCUlQxbGVWNDVsNmJDZ0ZIUlo1WXVybjhpSEwxQWNiZDk3cm15S2g4dFBBcUJ6c3NBWDdPbXh5bENWekhOZXktOXp3Q0xvd1pKT0c0WEc0MjlYRDFfZmZ5UXFOUTFjZWdudV9Iay1Gd3lQeWJnc1ZVUkZjaDdhQnFXeDZ0aTc3YjdwUmJRSXpHU0M0dnRiVWJHTms4NndWU3poa09EZjZBcw?oc=5"
+      },
+      {
+        "index": 2,
+        "title": "TCS launches India's first lights-out factory lab in Pune",
+        "publisher": "scanx.trade",
+        "published": "2026-12-19",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSEk1aTM2cWdjcHZsbkVpalcxc2tiQ05TQUJ0R1ZJSVNSYjNlM3gwMjEzVXBTQ3pENmdFdmtOZkhkQkt2WDd3SDdZOGVhMW4xcmFrRlQ1Xzc4UkRHNmRVSWFoZFNUOTB2Q1ExZUlKTFMyV2VOTVRpSlhOdXFTR083dUZVN1FzWXczVVZKay10UGdMN2xMNkQ0NGRRNHFUUGp1eXUtTHZWaEV3YXNndEpNU3RMTQ?oc=5"
+      },
+      {
+        "index": 3,
+        "title": "TCS appoints Ramakrishna Mohan and Arun Pradeep as Business Heads",
+        "publisher": "scanx.trade",
+        "published": "2026-12-19",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPY3BoWGpxc2xXTGF3dWlZMk5QS0M0X29oR1AzNFpJcncwYldoWXN6ZV9BMnZDSHdneFptcXhnMTZlS3lhd2dTRzNlLV9Tb2t2RVB6dkU5T3AwOHhFQlY3NzFjLXpxVUZVUFBQaEVYTnN3M3ZKVFBQQkZiVHBmeE5HOGdEQ20taVhreW9YSUg3RUVpV1RuR2NWMFkwOVBsSldMWEJXRW5KVlg0ZUZ0VFNXZ3JYUmt4dExNdThMQ3dxekF4YmY3?oc=5"
+      },
+      {
+        "index": 4,
+        "title": "Tata Consultancy Services Share Price, Stock Price Today - NSE/BSE Live",
+        "publisher": "NDTV Profit",
+        "published": "2026-12-18",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORnN4VzB3OXRpcnRraEFqVFY2UTFfZllnSkFUdEppVEc5SnpCbjJZbm9hRWFGMDlNam5BTVd2eHpSQ2luR0VMcVoyaWFCd2RCVHZOZVZxU0oyVDhTU2NnYldqZUVxS29ZY2hORFRTaTJ5YWczOUhnbG1xS0RjZ196N3BnYnFQZw?oc=5"
+      },
+      {
+        "index": 5,
+        "title": "TCS share in Tata Group's market cap hits 19-year low",
+        "publisher": "The Economic Times",
+        "published": "2026-12-18",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNGNXYW0xekItYWg5UjlmNlJmQ3hBamxTNV9QMjJsOHVOaXV3UXNyZlMxUk9DalVGb29uRzl3QXhUQ3hEWmN2N2hMWmJOa2Vra3RtZmJRUFZnN05XTTRKU1pidllZbG9JMFR1Mi0tZWRCbzB3RmtNYlAwYUVPZ1BRS2tpaDgyMzFRUWx5a0RHMklmQS1lRDVNNmlLZl9fWUsxQWJOMVpUUXVVb1hrbnZLRks1M0FxdEM0blBXV1FFVDR5dkF60gHKAUFVX3lxTE1jUHg4QlBFOEN2V0ExQllJMU1jRVZWVHNHZVBzV2g0ei12c0RBYVVvd2Z6SmZoanBuZ2U4LXJtNjlIOU1TaThZdXdaSzNfMktjcUQyWWlldFpzWldNSHR4TVhGNTl5bmM1NDR5Q2Vnei14QnZ0U1picVl0dGFXR3d5bWRtZXAzNlFTc2JvZTRMOVVsTUJITUpreWlxdHVzWDJoMDFNVV9SUTBBSVBQN0Rxa0dpUjRId1FZQ3hBUG41Q0U0LWJFbkRSdFE?oc=5"
+      },
+      {
+        "index": 6,
+        "title": "TCS Q1 FY27 revenue rises 13.9% YoY to \u20b972,275 crore",
+        "publisher": "scanx.trade",
+        "published": "2026-12-18",
+        "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNekM5TjBPVjJHZkFxVkNNZkl6dm1kVkY1cW43S0lNQmZBSU1RN2JjQUtPVnQxRUtnOU1CMWthRE5KSElJcFNQNG15NlkzUUJKMlZ6TVdMeFV0ODZsRVk2WkVwekp5MG9BYm5BVGt6RHdNRlpKMzNnQm1UYTZvbmpOSzJPeEJkemdOdUtMQU5ZZDM1ZjY3eDl3SmhUQUdCTDlYdGxnWHk0dDhSa1FGZUpWZWU1OW9BaXlOV2d2bWltdDFnT0QzRVZydTR6TmRHeFhfMDdZYWEwLW9hUmQyUWtTV3h2SEFTSG5sai1JalJfQVc?oc=5"
+      },
+      {
+        "index": 7,
+        "title": "Stocks Radar: Tata Consultancy Services, Cipla, Mahindra & Mahindra And More",
+        "publisher": "NDTV Profit",
+        "published": "2026-12-18",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSjVjeHkzQmxSeXNIVmtaVFAzZG1iYTJ3MWh6b2dhS3VaYm1XNTlMYTlJdGVITjN4dHpndTZWaVFoTEM2bmR3N2J3cTlSWU5RMVNwZFpzYTdpdm1DMjZYeVlhUGwwQmZlc05WYUdDMGlCdEtRaUZyek5vNHNXOE4xaHVIYVI3bFUtNGRtTGRraEIwcU1jZE10ZHBIVV81cFh2MHB2Y0VQMlFfYkhNRlVhSmJkWEFLS2RkWGNz?oc=5"
+      },
+      {
+        "index": 8,
+        "title": "TCS Partners With MHADA to Develop AI-Powered Rental Housing Platform; Shares Rise 0.68%",
+        "publisher": "HDFC Sky",
+        "published": "2026-12-18",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTF85TUxvMmhrdnNfX253bF9kdVpYdFRia2xKcmhtcldVczFzMngzejNVczg1UGoxV2ZtanVabG1EUEdjbjNqYW9haFNYa1ZiSDRiVy04QnhWV3dMNWFPanp1RFBvbi1QT0VMZ2J6RVF2RGhmcDVVS2JpZjM1Vy1STmVmR3RlTjVQc3RzYkw0SUE?oc=5"
+      }
+    ]
   }
 }

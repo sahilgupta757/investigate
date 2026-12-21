@@ -11,5 +11,77 @@
     "fifty_two_week_low": 669.2,
     "pct_below_52w_high": 13.71,
     "weeks_in_range": 52
+  },
+  "get_price_history": {
+    "return_1m_pct": 5.68,
+    "return_6m_pct": 10.49,
+    "return_1y_pct": -10.62,
+    "annualised_volatility_pct": 24.31,
+    "period_months": [
+      1,
+      6,
+      12
+    ],
+    "trading_days": 246
+  },
+  "get_recent_news": {
+    "items": [
+      {
+        "index": 1,
+        "title": "HDFC Bank shares slip after flat opening",
+        "publisher": "BusinessLine",
+        "published": "2026-12-21",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUmNwYm9VekZJbXo1T1Y5M0w5ZGVqQkZVVE9mME94bFhHa1h4eWhUTHp4NU00eDl6RXdnM3R5d2kwZl9CR01saUMxZUVSVUVJX2RxZHNVVzVuN3hUc2E2OVhqMjBIOWlMdjZTaXpDTmZrVld5aDJ0eWtrTUxjZzBtOUdtRnEzVHE4Q1VDc1h3M1k2V0Q0el80R2NBNlV1SzVDN2lJS3h1RmtkYk5JSUY2OHdhbl81OFBrZzFn0gHCAUFVX3lxTE5xTVladk51QzN0dzQ5dnZheTctTXBkYXc3TFpweXQyTUpheTJmY2ZSWjNfX1ZlQlMtV29RS2EzZ0htZE9saVpENkZqUHBIbng3NGtsMnpwVHhTNU5FNmlfUjM1NkpPVmhNazVwM1Q0SXMwdW43M1VJQkNDbTdOSnFvWkJMNUxDQTlTSDBETzBlb0Q2SjByR2w3b19ZbU92U1pDYVlhbFFpV0NBUUQtS21ZTWE2cU8zMWp1ZERzQ195a2VR?oc=5"
+      },
+      {
+        "index": 2,
+        "title": "HDFC Bank shares slip after flat opening",
+        "publisher": "TradingView",
+        "published": "2026-12-21",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNa3BKMFh2bDZpS0k3d3U3ZEhCN0dlOXZ3YkdWRXVDMkZQRGZUVjRENTZvZUZnWU02aTdlSkpQTlEzNU5nbWVzOFI0VTNGUVRqX0p2VlAyWjJsb2MtZ0VyN1EwbGg2Z29jUFVWNk5NcGhkTWRGaXhJSTIzU09taGZVSmo1WTZ5ZWFWT25uSktlV2ZBVkdrR1BBcV9PcFA0UQ?oc=5"
+      },
+      {
+        "index": 3,
+        "title": "HDFC Bank, Nestle India, Godawari Power, Rentomojo and more: Nirmal Bang shares New Year 2027 picks; check targets",
+        "publisher": "Livemint",
+        "published": "2026-12-21",
+        "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQbHVKeVBzVEpmbTJpM0tZSm5SbEJrMlpaSFU4TjNhaWtpM1Vfa1BaMW5hMGJqZ1VMSHJjMzlRQUhTVjR1anowU3JTTmp4bGpiSkJYR1hNMGo0dDJ3eWlxRGpXTjRqZmVfajhIdU4ybUcyblU5c2JQdDFqZDU1d2k5V2d1TEExWXhEaFgwNVpPUWg0YmZBLVRnQlEwLV9XcGlhRmZueFNRQnA5QThaMEl0MWJOYVVnVm41V2VwWWtPQm1HUlVZMHByN2NBSldBRnBLTVpYMEh4QzFyc2VNaVVTTlBPNnZhRkkzLTcwSmJSMldXUERYaGtaZzM4XzE1YWhqS2FJTkFlNkVsSGPSAZACQVVfeXFMTlNWVERwZ2ppVUF2LXlSc2RtXzc5N1ZpQU5QWF9hdlhpV0dJLXE0ZkZldldZYWhrTEVKN01fWnQxLWZ1R2JQN2wtQzRBQnNfUHZFZDh3eTBSWEV0UENERmFNV2haNUQwcnpsb3FMa1VPOG5CZ3J3d1B3enNCVkJncWUxWWFvbUpBNy1qRzZUVDRaYVo0a2VMZnJsN3M3TzRwQ2tLYm0yMTlyNzdTQnpGc1ZORDJqak1yTklhaWF4bzNXZm1wOS1IR1lWX01UTnlsOTZrUVZHa3BfQWZoU0RUdTJWVXl4V0FzVW5Ia0YzdWlVUHFXUUxCem9waUdrd0k0NjVrdGVhS0Z0UDAwMHdIOGM?oc=5"
+      },
+      {
+        "index": 4,
+        "title": "Stocks to buy: Jefferies lists HDFC Bank, Groww among its 10 top stock picks for 2027",
+        "publisher": "The Economic Times",
+        "published": "2026-12-21",
+        "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQemwyTFYyOWJjeXl5SjFrY3h2dWJZZDFfSFlUdUd0dFg5TVBvZ2pULXN0SVUtcnRMb3ExWHV1RnNfaGNILWRtdk1PQ3NxNElZSmZfcG5FZGNYWnNPRzR3dGM5WmZ5TTVjNmdwWFhqUFY5OTM1bTBPZWpmY0JfZzl2YVlyRzJLT3dZTnRNR1JPQlBqWHFLZ2FXRHFUMDVJdm5jY0xyaGhsQWNpakJwYU5SeG80dU01dHZWT1R4OGx5cWp6RTdGRFpJQUx3M05zbXREa2s1TVNkY01QQWlUcXFrOFZER2JHZnN5cDZneVBVaG42WWM2cS1OZjM5OU16aW9SVUdDUA?oc=5"
+      },
+      {
+        "index": 5,
+        "title": "\u20b9122 lakh crore made in 5 years. The next opportunity may be in stocks you're ignoring",
+        "publisher": "The Economic Times",
+        "published": "2026-12-21",
+        "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxPT09tbzV3a29wcGJGZDduaGJyaUdGVjhmTzhKU3hvUzJkaEd2bVhjMzhhbVU2OExOZnpES01fd1d3SWlxekVseDgtR1pBc20xUktyZTc2cW1LZXdRb2tGbkd2LW8tVUN2d1BsVjZhV1RjREFJWXdYLVRhM3pBNlhZUXJkNDA2dUMwQ1o4N2lKbnR0UHI4MjNjaXFwMTg5ZkFQRVlRYnpUOFZzSWk5aWhQTkg4bG1xZ19VVzUtbkM4ZVFFeFRQd2pKVC1SM0hQN21PejFTNWNvUVoxSXJ6YjNhd3hSY0V5Qm9mM0ptZnFNZVU2ZWRscjZaXzQ0NkF5UG5YZEZIWW4wZGRFNzRvZWljaDh3cjl5YzdPQ1pRclZvU0hhUmVvUmhR?oc=5"
+      },
+      {
+        "index": 6,
+        "title": "HDFC Bank, RIL among JioBlackRock Mutual Fund's top 10 stock holdings in November",
+        "publisher": "The Economic Times",
+        "published": "2026-12-21",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOSDQ0VzV3R09ZZjNjWk5HdG9oZDR3bGtvaW1SX21VQUNzYl8yeGJPY2h4cU5GOHBsMGJfSXFqSmZpNlJycHBvTnk1bklmaE1QcVFSek5TMGpoc0J4MDZBYTlEQnh5eGFPTmtKUldyRWNodTFVWXdOaE92OFV1V3RlTFJoQXplX0FzRGZCMnJoRVRLMXdLOVJ4SGQtdl8wM050MFR5R2hfSGNRSEx4XzdUN0VHX3J0dTFOWHB5dUZDeWxDMldnZFc4OUxvOE5wbzNUNjRvN1AyOUt0WXc?oc=5"
+      },
+      {
+        "index": 7,
+        "title": "HDFC Bank shares dip amid active trading and mixed performance",
+        "publisher": "NewsBytes",
+        "published": "2026-12-21",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOXBrQ1V2SG95dWh2WmVmRlVRZENDMUhJRXNSMFdPVlkzWTBHd2RtVUk0Si0zaDRVM0d5el93dEVrZVkteU9VMDlxVk5ubXNReXl2bkRLQ0MzOGdoS0YtMTNmWUozZklfcU5iNG1DNTZROHNwTHZvd1VpZlZ1N3RwOHl4c3ZtMFcwTS1jUTNSbUt2MDQyRTF0OHlpZGFpLV9OeUxxU3drWmQ4cUh5ejdZ?oc=5"
+      },
+      {
+        "index": 8,
+        "title": "Stocks to buy in 2027: HDFC Bank, Nestle, and 4 others with up to 36% upside potential. Own any?",
+        "publisher": "The Economic Times",
+        "published": "2026-12-21",
+        "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxONXRQeVN5ZE9IazQ3XzEwMEpySG9Sek51X091Ym5PdXRMeUFpSzhVWW1sUTJlRlpTNXgtbWxaaktOUS1pUENzeFZIZkNqN3RNSmdsZEJKRG54SXNUbDRuamVzQUNIbl9neThzWjdTNlZQaFNsYVdndnloVEVxLTh6LXVIMVgzbDJiN1hrc3dVbzVXdWJnMVBDVF9KdFowdFptT19NSHdobWItZVdLNy1xckVhS2d4aDBsYlNqbGttSndBb0swWVZhbTlJMmQ4M29TTDJ4Xy11OWxjZjRuZE94Z0t5Q081Y0lqWkwyYUVTYTBIbEln?oc=5"
+      }
+    ]
   }
 }

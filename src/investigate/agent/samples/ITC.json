@@ -11,5 +11,77 @@
     "fifty_two_week_low": 252.8,
     "pct_below_52w_high": 26.5,
     "weeks_in_range": 52
+  },
+  "get_price_history": {
+    "return_1m_pct": 0.0,
+    "return_6m_pct": 3.38,
+    "return_1y_pct": -21.61,
+    "annualised_volatility_pct": 23.93,
+    "period_months": [
+      1,
+      6,
+      12
+    ],
+    "trading_days": 246
+  },
+  "get_recent_news": {
+    "items": [
+      {
+        "index": 1,
+        "title": "ITC shareholders stare at losses for second straight year, brokerages signal recovery?",
+        "publisher": "Business Today",
+        "published": "2026-12-20",
+        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQOGZ2TDk2WlpkWWxRd0hHYWpWdHliV0lFdURSdnpza2ZWM0lkZDlXcmUzeEFqb3AteHZvQTNXZHRxM2YyZ1Rpa3luZWdFaGQyeVZlMXpWNm1NTEFnbHI5T0tKVlVOWDdyNWxGWFRSbUlRbFp5MlRTNnhpUnpNMlB5RmhhbTZFQW1nVlRGMTVEMzc2MlQxNDhBSkswTW1sckdRV0MzRm5KNWswTThiQ0ZyOUtmX1NobDRQWHVrNUpGSDl6bHVkLUNLcm9TbWJ2TFp5TnVDMndncDViMENMN1BGYkRWTE03QkXSAewBQVVfeXFMUGtvVHVIbHdDYThxaTl4MDF0TmFFakQyR1dUOVEzSUx1Q19DX2lBSzZBcWYxZ0dnbm5GTzd6bmNnSTVWak5ycUtjQWdJZ2FrRld6RnRyWVRrRjVWQ2lqV0tjMVhyRHEzN1JNaDZ5b1NDbTE0YkJaUDBPVTdINnc1YkhRc05jLUNENW9hWXFYRmcwWXZ4SkZUeGVCS3Q1LWRfMktHMG9vX0RlSmR5VWRSTG5ESEZoUUgzZld3V3o2ZTk4dE1nSVc4a1NaOF9CTHJOM2JMbnpJOHZ4QVpfaUp1aUFpV3ZyWmlmUGlPSjU?oc=5"
+      },
+      {
+        "index": 2,
+        "title": "ITC shareholders approve final dividend, reappoint Hemant Bhargava",
+        "publisher": "scanx.trade",
+        "published": "2026-12-19",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRy1jS2tHNDMyYXkwUW1HNWVPbV9CQ3R6ZE9ja1ltTjMtQ2RpT3A0QUZLdUN0WGRoSkZ4T2hIZEQzYkVhTFlWaDdfWW9XeWd6MU5DMGEwd2FwV2R6SEg0TEgwVnV4TzB6SENyRzU3WUwxY2lRMzhQM1U1UmN1am1tVGx3VUhpOVhGYTBSTkdjdkd0ckNZaDVwZTVXbTVoVW4xRGpzWXVCZHA4Vl9kSjdBbTJ0aU0?oc=5"
+      },
+      {
+        "index": 3,
+        "title": "Merger News: ITC Infotech acquires 1.67 cr shares of Happiest Minds; separate listing planned - Know ratio; stock impact",
+        "publisher": "Livemint",
+        "published": "2026-12-16",
+        "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPLURNMnFxN1BydlJUZEFBV3pVUjItdmN0UzNLTW1vb05ncW9zU3RrampQOGN1bFgyNVdZVk85V3ZjS0x1b3ZFbXRMcTRLVnNQV1hCS2JzNV9YcU5XUzVCZXBKcXZaaGlMQTRJRzZKLVZDWE5UUzFWMDdkSzJrbVdMSkI4ZjFaUDJoeDdjaXhlRWd5eTUxSXZOWXZ0LUM0VVhOQmZvc0l4R0lTSzNsZS1vRVd3QWs4ajQzWUZDNFd2U2hYUldJbkR4YVdkZFlYWW1XbmtZZkpuU0FENzhGYjRNT3RCcC1YRk9fWHlCRVFnbHF6ak95YnNLX0VRN19TVEJ6ZjZoazJzMWwxc1VlLWltMjVQSdIBmAJBVV95cUxNSU1oSThZWXdqcWVzY2pHODcwSGlKbHZiS0hhcGpTc0FVSzVaSzhJazh4Wml4S0tZWDFiNUpSR0ZaaVM5cnVmcUpYWTFBemNDckc2OWU4NC1wNTlkMkNLRGZfWnRIdnhKZ01yY1BNN2xHbnlOcGhCT2xrQTAwOTVmZzZqeXNFN0pDY0FVdUQ0OHhwNmhHZU9tR0R2UjR3OVZWUVNJOXBSM1pZX3lGemlvYmNEazNtSjZoeWpiWm1UUnNqMWNrSV9lWjBsU3VsRVFUUkdBOFpxYzMyOXI1clJLaXdzdmVETnRnTGd5NFdJZUFtQ2ZOWXNfeU4xclExYnJ2c3dpRXRCanRtSzBsYTZ5MzhNcjhmZXBB?oc=5"
+      },
+      {
+        "index": 4,
+        "title": "ITC Share Price Falls as ITC Infotech Acquires 11% Stake in Happiest Minds Ahead of Merger and Listing",
+        "publisher": "Kotak Neo",
+        "published": "2026-12-15",
+        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQVkxIRlRXVFdCQVZCMHdWVG9CQjRFNDZYZ05qT2M0UkJzQ1UzSzd1QUhlZUlDck1wY1lPR3Q2cnFScm5tX3l5Y0hkOUEyaU8wQkNnOVp6bTVQZ2EwdUI3MUNqZTYxcERpNGtEZmx4VmNNcTl2dVllelB6MmNsakFkT0FSQzg1NXN1SkNOQ1FuMVpqSGJPS21uVEdQQmRrNWw5NjhYSEYwclFkVnpjR0stR1FYaHBtaUoyaGE5ckwzaHlnUElIYWJuT0ljSHR5UHdjSzZWSWlXdUFjY2FNdU1TbQ?oc=5"
+      },
+      {
+        "index": 5,
+        "title": "ITC (NSEI:ITC) Stock May Be Trading At A Premium To Cash Flow",
+        "publisher": "Simply Wall St",
+        "published": "2026-12-15",
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPUWRqLVFmNzd3SXZBY2w0N3ZvYTM3U19LWHFrWUZDRUlJMmI3bWhabmxKSngzUXFsd3c2dDBrTWh6NFp5YXBrRXhQcUVjeFRnVVlNSGZHUXV0ekRkVEpqaEZSQzlrc3BGUWs4eEpZVHhyb1lpZjFGcFBQdld4Sl9SQ0t3dlVRd0dWUXo5WTRYN0lENC1pdmV0aHdwdFlYT0EtOUhoaUdFWUhvNUZ4VGZ6UUdYRVBDZ1BqeHpVMGFYOGEtVUdYcFpXdzZSX1N2MmNhTlHSAdcBQVVfeXFMTUhIeUVnZ1k0QVpUWE5IbEhsSWktY1Z4ZWFhdXdueWpNVTVMalFrOFZJMGhHNS1QOFJlNXd1Q0lTY0Q5R1NpOVNxOGMxWDZWelpHUnpobmtTSnFXdFFXZnVoNkRiaC1KTmZaT05EekdwOHlLVDFMMEw3VXRVMDNzbDVqaVpGUm0xZjFzbkhqV0tjTl9nbGp1V2RLVVY2UGRnTV9NTzR0WVZuV05HRTAwcU1XWVB1eE81RWVkazN5dzNFNmdTSWJDb2NHdW5iUnR6ZjVZcHlROTg?oc=5"
+      },
+      {
+        "index": 6,
+        "title": "SBI, ICICI Bank, HDFC Bank, Axis Bank: MFs sold bank stocks, bought RIL, TCS, ITC shares in Nov",
+        "publisher": "Business Today",
+        "published": "2026-12-15",
+        "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQM1lIRjA2N3Q5TXJSSlJfOXA3Y2R6Q3lGLU5HeV9OM3Z5NkdWb1g4UW1tV3dyNlJYOVJNNnk5M1F5ZHBHS2gweEZMNzZHb3IzNVpfWmYyaTFjT3lyaERpdDVzZWlVQkV2aFNrLS05S2NTWGkyVUg3aE1xbmlEWlVkV3g2VGlEeERMUkx0M1BqRG4tNnNzVzZMSzdIVEEySGpMd2NpUjA0NDd5TVludVlzSjlJWHJFaVhodmplVWVpd0o0N1pnazRsNGQtVU16amh3bWc2eTRab3Vhd2VlTGw5NFcycUV6NGtENF9katIB8gFBVV95cUxPRWtHVDhKNlo0dzVNOU5YWExuN2hJTF9RZDFTbnJ2NVpVbVVmbFl6UXB6d1JxYkNpTHZkUWNfOUhTTlludzB6ajFoUE5VT3MtaF82M1JfZTRXYm45czI1cTdjZWdhQjNtUXFWSDdoM2p3Vm9IUm4tN1Jud01SR2ZGWkRvQ09uTHV1TFB5QzVMc1UzcjNCaG1LMkhUMHpqazRYZHlSQjBMVGlPNktvY19WSzJpZkhIdkg2enVnTFJadFpvdjJQN2VWWE9YbWpQSm9Sbl9LaENnSnJyN2lsQ01fQ1B4NDZUTmNrMXlWdE9VLURfUQ?oc=5"
+      },
+      {
+        "index": 7,
+        "title": "ITC takes Dark Fantasy beyond metros, taps quick commerce for growth",
+        "publisher": "Business Standard",
+        "published": "2026-12-13",
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOckJ3TmdsOEdQcWQ5ek0zaDRZWVdpRVpQMFJsbVgxSm1LMFR2eUNaN2FUQnEwa195RGZxVUk3M2F5dG5QeWNqZVhDTWhJRnVvTWxWSWtZSVRxT29BXzhvbWlTS3FUV0JFU211bFgzOW9CWWlhd3hZaTNnUXhOcXJwRVVNVENIUldDd2lqMlg5QmljV2lwNm5PQVg4Rm41LUlJV1hWNWZVOU5YQ01IV0tReURaa2YyUjFHYzM5c3JwVzV2ZG9oeWJwVWxaVHVyZW9DUEHSAdcBQVVfeXFMTWgwY3hyYjNfVENSRk45aFc4RTBYOUo4V3lyYk9hZ2lxUTFTam5DRzM2aFpOYWNmOGVucFY5d3Vzak1oYURpcmo5bF9vZUpIZ1F2U3doMlFveWdlb1VfWmtMa1hLcWQ4UDQ1dzl6UkV6YjFmTnp6YmxaMFJwd09KWFpKdlpyaEFiWk56d1l1WWxnU0NWTHdRcEpZdWNkNnJNSXVHMXpfM0I0aGNUTzVGSkM4c0N1QkJZM1hUYkd6ajNhal9OUHhlSDBvUWlrOTFOMDliV2ZFb1k?oc=5"
+      },
+      {
+        "index": 8,
+        "title": "TCS, Infosys, ITC and SBI Among Top Dividend-Paying Stocks in 2026 as Total Payouts Cross \u20b95.5 Lakh Crore",
+        "publisher": "Kotak Neo",
+        "published": "2026-12-11",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOX0p0S0lMUG01ZVp0MzlKbDh3S1FENzE5cE40a3lWSGVVR2trWGJPTWhNVGxuRWJOVG00aGIwSlloNTNrM0dGbnNvcjVwcjRkZVBZMFpJWkozYXZBLXprcl9zUVFRblVET0g4andQQnc5QWpyUms3ZzBPRVZ1T0MwT1plcEJJYktBWHBFNWhiQW5KbHVQVmtMZWZxalhpTnp2STBUSDVCLTFZVVlMR010OTg3NDRjeGNTLWpPTTZwYTBJY1JqTER3bHFKN2RmMUhXbkNJSnk3TQ?oc=5"
+      }
+    ]
   }
 }

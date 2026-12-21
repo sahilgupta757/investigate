@@ -11,7 +11,8 @@ class Settings(BaseModel):
     """Every tunable value. Environment variable names are the field names upper-cased."""
 
     demo_mode: bool = False
-    # Free OpenRouter router for local testing; the deployed service sets LLM_MODEL.
+    # Free OpenRouter router for local testing (tool calls 3/3 in a smoke test, 21 Dec 2026).
+    # The deployed service sets LLM_MODEL to a paid model.
     llm_model: str = "openrouter/free"
     openrouter_api_key: str | None = None
     max_turns: int = 6
