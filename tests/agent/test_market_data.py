@@ -4,6 +4,8 @@ from datetime import date
 import pytest
 
 from investigate.agent.market_data import (
+    FAILURE_MEMORY_S,
+    HTTP_TIMEOUT_S,
     DataUnavailable,
     InvalidTicker,
     MarketData,
@@ -524,3 +526,29 @@ def test_financials_name_their_periods(mocker, samples):
     web(mocker, {SCREENER_URL + "DIXON/consolidated/": (200, financials_page())})
     d = MarketData(samples_dir=samples).financials("DIXON").data
     assert d["growth_periods_years"] == [3, 5] and d["ttm_months"] == 12
+
+
+def test_failed_source_is_not_asked_again_for_a_while(mocker, samples):
+    t = mocker.patch("yfinance.Ticker", side_effect=RuntimeError("timed out"))
+    clock = [1000.0]
+    md = MarketData(samples_dir=samples, now=lambda: clock[0])
+    assert md.fundamentals("TCS").source == "saved"
+    calls = t.call_count
+    assert md.fundamentals("TCS").source == "saved"
+    with pytest.raises(DataUnavailable):
+        md.fundamentals("WIPRO")
+    wipro_calls = t.call_count
+    with pytest.raises(DataUnavailable):
+        md.fundamentals("WIPRO")
+    assert t.call_count == wipro_calls  # neither stock went back to the dead source
+    assert wipro_calls > calls
+    clock[0] += FAILURE_MEMORY_S + 1
+    md.fundamentals("TCS")
+    assert t.call_count > wipro_calls
+
+
+def test_a_hanging_source_gives_up_well_inside_the_tool_timeout():
+    from investigate.config import Settings
+
+    # a tool may try two addresses (NSE, then BSE) before it falls back to a saved copy
+    assert 2 * HTTP_TIMEOUT_S < Settings().tool_timeout_s

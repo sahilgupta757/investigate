@@ -26,9 +26,10 @@ _NOT_CLAIMS = [
 ]
 
 # A number: Indian or Western digit grouping, optional decimals and exponent. Digits glued to a
-# preceding letter (FY25, Q3, H1) never start a claim; a trailing letter (1.5B) does not matter.
+# preceding letter (FY25, Q3, H1) never start a claim, except after a currency (Rs1,500, INR450,
+# USD12), which is how Indian press writes amounts. A trailing letter (1.5B) does not matter.
 _NUMBER_RE = re.compile(
-    r"(?<![A-Za-z0-9])(?<!\d[.,])"
+    r"(?:(?:(?<=\bRs)|(?<=\bRS)|(?<=\bINR)|(?<=\bUSD))(?=\d)|(?<![A-Za-z0-9]))(?<!\d[.,])"
     r"(?:\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d+)?"
 )
 

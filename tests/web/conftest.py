@@ -31,7 +31,7 @@ class StubData:
 
 @pytest.fixture
 def client_with_fake_data(monkeypatch):
-    monkeypatch.setenv("DEMO_MODE", "true")
+    monkeypatch.setenv("DEMO_MODE", "false")  # data-check is a local tool, off in the demo
     from investigate.web.app import app, get_market_data
 
     app.dependency_overrides[get_market_data] = lambda: StubData()

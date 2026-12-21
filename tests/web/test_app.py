@@ -59,6 +59,7 @@ def test_demo_mode_hides_broker_routes(monkeypatch):
 
     c = TestClient(app)
     assert c.post("/api/fast-pass").status_code == 404
+    assert c.get("/api/data-check/reliance").status_code == 404
     home = c.get("/")
     assert home.status_code == 200
     assert "research agent demo" in home.text
@@ -76,3 +77,10 @@ def test_data_check_errors(client_with_fake_data, ticker, status):
     r = client_with_fake_data.get(f"/api/data-check/{ticker}")
     assert r.status_code == status
     assert isinstance(r.json()["detail"], str)
+
+
+def test_trace_rows_name_the_model(monkeypatch):
+    monkeypatch.setenv("DEMO_MODE", "true")
+    from investigate.web.app import app
+
+    assert "ev.model" in TestClient(app).get("/").text

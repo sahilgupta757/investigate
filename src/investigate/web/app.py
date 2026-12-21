@@ -148,7 +148,12 @@ def fast_pass():
 
 @app.get("/api/data-check/{ticker}")
 def data_check(ticker: str, data: Annotated[MarketData, Depends(get_market_data)]) -> dict:
-    """Fundamentals for one stock, without any model call. Shows whether live data works."""
+    """Fundamentals for one stock, without any model call. Shows whether live data works.
+
+    Local only: in the public demo it would let anyone make the server fetch any symbol.
+    """
+    if get_settings().demo_mode:
+        raise HTTPException(status_code=404)
     try:
         return data.fundamentals(ticker).model_dump(mode="json")
     except InvalidTicker as e:

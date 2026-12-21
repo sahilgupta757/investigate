@@ -110,3 +110,17 @@ def test_numbers_inside_tool_text_count():
         16371.0,
         5.0,
     }
+
+
+@pytest.mark.parametrize(
+    "text,want",
+    [
+        ("price is Rs9999", ["9999"]),
+        ("INR4500 per share", ["4500"]),
+        ("Rs1,500 crore", ["1500"]),
+        ("USD12 billion", ["12"]),
+        ("FY25 and Q3 and H1", []),
+    ],
+)
+def test_currency_glued_to_a_number_is_still_a_claim(text, want):
+    assert claim_numbers(text) == want
