@@ -10,6 +10,13 @@ argues against it, and code checks every number and link before anything is show
 The repository also holds a local portfolio dashboard that reads holdings from a self-hosted
 broker gateway. That dashboard is off in the public demo.
 
+## Where to start
+
+Read [ARCHITECTURE.md](ARCHITECTURE.md) before changing anything. It covers every part, the
+reasons behind it, and which file to edit for which change. When a commit changes the run's
+steps, the data sources, the models, the limits or the deploy, update that page in the same
+commit.
+
 ## Rules for the code
 
 - **The agent and engine are plain Python.** Code under `src/investigate/agent/`,

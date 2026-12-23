@@ -53,11 +53,15 @@ The steps are wired with LangGraph (`src/investigate/agent/graph.py`), but each 
 plain Python function you can call and test on its own. FastAPI is a thin wrapper that
 streams each step to the page as it happens, so the visitor watches the trace build up.
 
+This is the short version. [ARCHITECTURE.md](ARCHITECTURE.md) explains every part in detail,
+with diagrams: the request checks, each data source, the model chain, the gate, the deploy and a
+code map.
+
 ### Where the data comes from
 
 | Tool | Source | If the source fails |
 |---|---|---|
-| Fundamentals, price history | Yahoo Finance chart data, live | Saved copy for the five sample stocks |
+| Fundamentals, price history | Yahoo Finance, live | Yahoo's chart service, then a saved copy for the five sample stocks |
 | Financials | Weekly copy for the Nifty 200, refreshed by a scheduled GitHub Action | Screener.in live when the copy is over 10 days old or the stock is not in it |
 | Recent news | Google News RSS, live | Saved copy for the five sample stocks |
 
