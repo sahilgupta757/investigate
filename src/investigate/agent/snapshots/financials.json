@@ -1,10 +1,10 @@
 {
- "as_of": "2026-12-21",
+ "as_of": "2026-12-26",
  "stocks": {
   "360ONE": {
    "sector": "Financial Services",
-   "eps": 28.75,
-   "shares": 433903785,
+   "eps": 28.76,
+   "shares": 433833063,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 30.0,
@@ -17,8 +17,8 @@
     "roe_3y_avg_pct": 18.0,
     "roce_pct": 12.1,
     "book_value": 254.0,
-    "price_to_book": 4.99,
-    "dividend_yield_pct": 1.06,
+    "price_to_book": 4.86,
+    "dividend_yield_pct": 1.09,
     "borrowings_crore": 17341.0,
     "net_worth_crore": 10361.0,
     "debt_to_equity": 1.67,
@@ -29,12 +29,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ABB": {
    "sector": "Capital Goods",
-   "eps": 73.87,
-   "shares": 211908427,
+   "eps": 74.22,
+   "shares": 211908851,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": null,
@@ -47,7 +47,7 @@
     "roe_3y_avg_pct": null,
     "roce_pct": 29.9,
     "book_value": 441.0,
-    "price_to_book": 17.09,
+    "price_to_book": 17.17,
     "dividend_yield_pct": 0.52,
     "borrowings_crore": 145.0,
     "net_worth_crore": 9339.0,
@@ -59,12 +59,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ABCAPITAL": {
    "sector": "Financial Services",
-   "eps": 16.24,
-   "shares": 2739334975,
+   "eps": 16.28,
+   "shares": 2738855721,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 15.0,
@@ -77,7 +77,7 @@
     "roe_3y_avg_pct": 12.0,
     "roce_pct": 8.72,
     "book_value": 156.0,
-    "price_to_book": 2.6,
+    "price_to_book": 2.58,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": null,
     "net_worth_crore": 42688.0,
@@ -89,12 +89,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ADANIENSOL": {
    "sector": "Power",
    "eps": 30.31,
-   "shares": 1222669291,
+   "shares": 1222957075,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 28.0,
@@ -107,7 +107,7 @@
     "roe_3y_avg_pct": 10.0,
     "roce_pct": 9.65,
     "book_value": 256.0,
-    "price_to_book": 4.96,
+    "price_to_book": 4.91,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 51801.0,
     "net_worth_crore": 31304.0,
@@ -119,12 +119,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ADANIENT": {
    "sector": "Metals & Mining",
    "eps": 23.75,
-   "shares": 1353309797,
+   "shares": 1353310013,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": -8.0,
@@ -137,7 +137,7 @@
     "roe_3y_avg_pct": 7.0,
     "roce_pct": 5.8,
     "book_value": 724.0,
-    "price_to_book": 3.13,
+    "price_to_book": 3.16,
     "dividend_yield_pct": 0.06,
     "borrowings_crore": 117933.0,
     "net_worth_crore": 97952.0,
@@ -149,12 +149,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ADANIGREEN": {
    "sector": "Power",
    "eps": 11.86,
-   "shares": 1646721461,
+   "shares": 1647481343,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 18.0,
@@ -167,7 +167,7 @@
     "roe_3y_avg_pct": 13.0,
     "roce_pct": 7.39,
     "book_value": 131.0,
-    "price_to_book": 8.36,
+    "price_to_book": 8.18,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 118372.0,
     "net_worth_crore": 21592.0,
@@ -179,12 +179,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ADANIPORTS": {
    "sector": "Services",
-   "eps": 59.93,
-   "shares": 2304212555,
+   "eps": 59.9,
+   "shares": 2304346132,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 23.0,
@@ -197,8 +197,8 @@
     "roe_3y_avg_pct": 18.0,
     "roce_pct": 14.1,
     "book_value": 444.0,
-    "price_to_book": 4.09,
-    "dividend_yield_pct": 0.41,
+    "price_to_book": 4.05,
+    "dividend_yield_pct": 0.42,
     "borrowings_crore": 65998.0,
     "net_worth_crore": 102240.0,
     "debt_to_equity": 0.65,
@@ -209,12 +209,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ADANIPOWER": {
    "sector": "Power",
-   "eps": 9.44,
-   "shares": 19267165775,
+   "eps": 9.46,
+   "shares": 19284712042,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 12.0,
@@ -227,7 +227,7 @@
     "roe_3y_avg_pct": 32.0,
     "roce_pct": 17.2,
     "book_value": 39.8,
-    "price_to_book": 4.7,
+    "price_to_book": 4.8,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 63061.0,
     "net_worth_crore": 76758.0,
@@ -239,12 +239,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "AMBUJACEM": {
    "sector": "Construction Materials",
-   "eps": 12.13,
-   "shares": 2486728395,
+   "eps": 12.15,
+   "shares": 2484054878,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 9.0,
@@ -257,8 +257,8 @@
     "roe_3y_avg_pct": 9.0,
     "roce_pct": 5.61,
     "book_value": 240.0,
-    "price_to_book": 1.35,
-    "dividend_yield_pct": 0.62,
+    "price_to_book": 1.37,
+    "dividend_yield_pct": 0.61,
     "borrowings_crore": 1003.0,
     "net_worth_crore": 59672.0,
     "debt_to_equity": 0.02,
@@ -269,12 +269,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "APARINDS": {
    "sector": "Capital Goods",
-   "eps": 334.8,
-   "shares": 41875280,
+   "eps": 334.68,
+   "shares": 41875000,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 17.0,
@@ -287,8 +287,8 @@
     "roe_3y_avg_pct": 22.0,
     "roce_pct": 31.8,
     "book_value": 2035.0,
-    "price_to_book": 7.68,
-    "dividend_yield_pct": 0.38,
+    "price_to_book": 7.35,
+    "dividend_yield_pct": 0.4,
     "borrowings_crore": 1014.0,
     "net_worth_crore": 8520.0,
     "debt_to_equity": 0.12,
@@ -299,12 +299,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "APLAPOLLO": {
    "sector": "Capital Goods",
-   "eps": 47.13,
-   "shares": 277573171,
+   "eps": 47.2,
+   "shares": 277656250,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 13.0,
@@ -317,8 +317,8 @@
     "roe_3y_avg_pct": 22.0,
     "roce_pct": 31.8,
     "book_value": 207.0,
-    "price_to_book": 7.92,
-    "dividend_yield_pct": 0.52,
+    "price_to_book": 7.73,
+    "dividend_yield_pct": 0.53,
     "borrowings_crore": 963.0,
     "net_worth_crore": 5741.0,
     "debt_to_equity": 0.17,
@@ -329,12 +329,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "APOLLOHOSP": {
    "sector": "Healthcare",
-   "eps": 157.31,
-   "shares": 143784910,
+   "eps": 157.37,
+   "shares": 143776697,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 15.0,
@@ -347,7 +347,7 @@
     "roe_3y_avg_pct": 18.0,
     "roce_pct": 17.4,
     "book_value": 738.0,
-    "price_to_book": 13.0,
+    "price_to_book": 12.82,
     "dividend_yield_pct": 0.21,
     "borrowings_crore": 8149.0,
     "net_worth_crore": 10604.0,
@@ -359,12 +359,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ASHOKLEY": {
    "sector": "Capital Goods",
-   "eps": 6.43,
-   "shares": 5875902778,
+   "eps": 6.47,
+   "shares": 5853475177,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 11.0,
@@ -377,8 +377,8 @@
     "roe_3y_avg_pct": 28.0,
     "roce_pct": 13.6,
     "book_value": 22.5,
-    "price_to_book": 6.4,
-    "dividend_yield_pct": 2.43,
+    "price_to_book": 6.27,
+    "dividend_yield_pct": 2.49,
     "borrowings_crore": 64067.0,
     "net_worth_crore": 13200.0,
     "debt_to_equity": 4.85,
@@ -389,12 +389,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ASIANPAINT": {
    "sector": "Consumer Durables",
-   "eps": 51.62,
-   "shares": 959196078,
+   "eps": 51.67,
+   "shares": 959198381,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 1.0,
@@ -407,8 +407,8 @@
     "roe_3y_avg_pct": 24.0,
     "roce_pct": 26.3,
     "book_value": 227.0,
-    "price_to_book": 11.23,
-    "dividend_yield_pct": 1.08,
+    "price_to_book": 10.88,
+    "dividend_yield_pct": 1.11,
     "borrowings_crore": 4596.0,
     "net_worth_crore": 21735.0,
     "debt_to_equity": 0.21,
@@ -419,12 +419,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ASTRAL": {
    "sector": "Capital Goods",
-   "eps": 22.01,
-   "shares": 268735441,
+   "eps": 22.02,
+   "shares": 268648410,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 8.0,
@@ -437,8 +437,8 @@
     "roe_3y_avg_pct": 15.0,
     "roce_pct": 19.2,
     "book_value": 158.0,
-    "price_to_book": 7.61,
-    "dividend_yield_pct": 0.33,
+    "price_to_book": 7.16,
+    "dividend_yield_pct": 0.35,
     "borrowings_crore": 333.0,
     "net_worth_crore": 4239.0,
     "debt_to_equity": 0.08,
@@ -449,12 +449,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ATGL": {
    "sector": "Oil Gas & Consumable Fuels",
    "eps": 5.84,
-   "shares": 1099802372,
+   "shares": 1099470468,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 10.0,
@@ -467,7 +467,7 @@
     "roe_3y_avg_pct": 17.0,
     "roce_pct": 15.3,
     "book_value": 47.1,
-    "price_to_book": 10.74,
+    "price_to_book": 10.42,
     "dividend_yield_pct": 0.05,
     "borrowings_crore": 2427.0,
     "net_worth_crore": 5177.0,
@@ -479,12 +479,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "AUBANK": {
    "sector": "Financial Services",
    "eps": 4.18,
-   "shares": 814371069,
+   "shares": 814768908,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 29.0,
@@ -498,7 +498,7 @@
     "roce_pct": 12.4,
     "book_value": null,
     "price_to_book": null,
-    "dividend_yield_pct": 0.1,
+    "dividend_yield_pct": 0.11,
     "borrowings_crore": null,
     "net_worth_crore": 1987.0,
     "debt_to_equity": null,
@@ -509,12 +509,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "AUROPHARMA": {
    "sector": "Healthcare",
-   "eps": 70.51,
-   "shares": 575435792,
+   "eps": 70.62,
+   "shares": 575529046,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 11.0,
@@ -527,7 +527,7 @@
     "roe_3y_avg_pct": 11.0,
     "roce_pct": 12.9,
     "book_value": 685.0,
-    "price_to_book": 2.83,
+    "price_to_book": 2.81,
     "dividend_yield_pct": 0.36,
     "borrowings_crore": 8630.0,
     "net_worth_crore": 39400.0,
@@ -539,12 +539,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "AXISBANK": {
    "sector": "Financial Services",
-   "eps": 96.0,
-   "shares": 3117306034,
+   "eps": 96.07,
+   "shares": 3117085427,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 15.0,
@@ -569,12 +569,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BAJAJ-AUTO": {
    "sector": "Automobile and Auto Components",
-   "eps": 476.15,
-   "shares": 274803468,
+   "eps": 476.38,
+   "shares": 274804044,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 20.0,
@@ -587,8 +587,8 @@
     "roe_3y_avg_pct": 26.0,
     "roce_pct": 28.2,
     "book_value": 1332.0,
-    "price_to_book": 7.79,
-    "dividend_yield_pct": 1.45,
+    "price_to_book": 7.8,
+    "dividend_yield_pct": 1.44,
     "borrowings_crore": 26401.0,
     "net_worth_crore": 36606.0,
     "debt_to_equity": 0.72,
@@ -599,12 +599,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BAJAJFINSV": {
    "sector": "Financial Services",
-   "eps": 67.46,
-   "shares": 1602059946,
+   "eps": 67.31,
+   "shares": 1601798246,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 22.0,
@@ -617,7 +617,7 @@
     "roe_3y_avg_pct": 14.0,
     "roce_pct": 10.6,
     "book_value": 524.0,
-    "price_to_book": 3.5,
+    "price_to_book": 3.48,
     "dividend_yield_pct": 0.08,
     "borrowings_crore": 496132.0,
     "net_worth_crore": 83974.0,
@@ -629,12 +629,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BAJAJHLDNG": {
    "sector": "Financial Services",
-   "eps": 834.29,
-   "shares": 111290240,
+   "eps": 836.47,
+   "shares": 111290436,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 29.0,
@@ -647,8 +647,8 @@
     "roe_3y_avg_pct": 12.0,
     "roce_pct": 11.0,
     "book_value": 6630.0,
-    "price_to_book": 1.76,
-    "dividend_yield_pct": 1.24,
+    "price_to_book": 1.72,
+    "dividend_yield_pct": 1.27,
     "borrowings_crore": 0.0,
     "net_worth_crore": 73790.0,
     "debt_to_equity": 0.0,
@@ -659,12 +659,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BAJFINANCE": {
    "sector": "Financial Services",
-   "eps": 34.44,
-   "shares": 6345004608,
+   "eps": 34.46,
+   "shares": 6345004651,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 26.0,
@@ -677,7 +677,7 @@
     "roe_3y_avg_pct": 20.0,
     "roce_pct": 10.9,
     "book_value": 198.0,
-    "price_to_book": 5.48,
+    "price_to_book": 5.43,
     "dividend_yield_pct": 0.5,
     "borrowings_crore": null,
     "net_worth_crore": 123179.0,
@@ -689,12 +689,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BANKBARODA": {
    "sector": "Financial Services",
-   "eps": 45.8,
-   "shares": 5170484429,
+   "eps": 45.72,
+   "shares": 5180170068,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 13.0,
@@ -707,8 +707,8 @@
     "roe_3y_avg_pct": 15.0,
     "roce_pct": 5.63,
     "book_value": 338.0,
-    "price_to_book": 0.86,
-    "dividend_yield_pct": 2.94,
+    "price_to_book": 0.87,
+    "dividend_yield_pct": 2.89,
     "borrowings_crore": null,
     "net_worth_crore": 174782.0,
     "debt_to_equity": null,
@@ -719,12 +719,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BANKINDIA": {
    "sector": "Financial Services",
-   "eps": 27.52,
-   "shares": 4547018634,
+   "eps": 27.46,
+   "shares": 4558271605,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 16.0,
@@ -738,7 +738,7 @@
     "roce_pct": 5.93,
     "book_value": 207.0,
     "price_to_book": 0.78,
-    "dividend_yield_pct": 2.89,
+    "dividend_yield_pct": 2.87,
     "borrowings_crore": null,
     "net_worth_crore": 94042.0,
     "debt_to_equity": null,
@@ -749,7 +749,7 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BDL": {
    "sector": "Capital Goods",
@@ -779,12 +779,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BEL": {
    "sector": "Capital Goods",
    "eps": 8.75,
-   "shares": 7312347418,
+   "shares": 7316868932,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 16.0,
@@ -797,8 +797,8 @@
     "roe_3y_avg_pct": 28.0,
     "roce_pct": 36.4,
     "book_value": 35.9,
-    "price_to_book": 11.87,
-    "dividend_yield_pct": 0.59,
+    "price_to_book": 11.48,
+    "dividend_yield_pct": 0.61,
     "borrowings_crore": 85.0,
     "net_worth_crore": 26259.0,
     "debt_to_equity": 0.0,
@@ -809,12 +809,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BHARATFORG": {
    "sector": "Automobile and Auto Components",
-   "eps": 20.48,
-   "shares": 488670213,
+   "eps": 20.5,
+   "shares": 488642042,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 9.0,
@@ -827,8 +827,8 @@
     "roe_3y_avg_pct": 12.0,
     "roce_pct": 12.6,
     "book_value": 235.0,
-    "price_to_book": 8.0,
-    "dividend_yield_pct": 0.45,
+    "price_to_book": 7.83,
+    "dividend_yield_pct": 0.46,
     "borrowings_crore": 7828.0,
     "net_worth_crore": 11506.0,
     "debt_to_equity": 0.68,
@@ -839,12 +839,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BHARTIARTL": {
    "sector": "Telecommunication",
-   "eps": 53.5,
-   "shares": 6241497273,
+   "eps": 53.59,
+   "shares": 6241804124,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 15.0,
@@ -857,8 +857,8 @@
     "roe_3y_avg_pct": 20.0,
     "roce_pct": 17.6,
     "book_value": 253.0,
-    "price_to_book": 7.97,
-    "dividend_yield_pct": 1.19,
+    "price_to_book": 7.67,
+    "dividend_yield_pct": 1.24,
     "borrowings_crore": 199432.0,
     "net_worth_crore": 158047.0,
     "debt_to_equity": 1.26,
@@ -869,12 +869,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BHEL": {
    "sector": "Capital Goods",
-   "eps": 8.26,
-   "shares": 3485154867,
+   "eps": 8.28,
+   "shares": 3478982301,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 13.0,
@@ -899,12 +899,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BIOCON": {
    "sector": "Healthcare",
-   "eps": 4.18,
-   "shares": 1628942529,
+   "eps": 4.19,
+   "shares": 1629307876,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 15.0,
@@ -917,8 +917,8 @@
     "roe_3y_avg_pct": 4.0,
     "roce_pct": 3.61,
     "book_value": 214.0,
-    "price_to_book": 2.03,
-    "dividend_yield_pct": 0.11,
+    "price_to_book": 1.96,
+    "dividend_yield_pct": 0.12,
     "borrowings_crore": 15698.0,
     "net_worth_crore": 34843.0,
     "debt_to_equity": 0.45,
@@ -929,12 +929,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BLUESTARCO": {
    "sector": "Consumer Durables",
-   "eps": 26.08,
-   "shares": 205568047,
+   "eps": 26.05,
+   "shares": 205616099,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 16.0,
@@ -947,8 +947,8 @@
     "roe_3y_avg_pct": 19.0,
     "roce_pct": 21.2,
     "book_value": 170.0,
-    "price_to_book": 9.94,
-    "dividend_yield_pct": 0.5,
+    "price_to_book": 9.5,
+    "dividend_yield_pct": 0.53,
     "borrowings_crore": 780.0,
     "net_worth_crore": 3487.0,
     "debt_to_equity": 0.22,
@@ -959,12 +959,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BOSCHLTD": {
    "sector": "Automobile and Auto Components",
-   "eps": 902.71,
-   "shares": 29496113,
+   "eps": 45.1,
+   "shares": 589920690,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 10.0,
@@ -976,9 +976,9 @@
     "roe_pct": 16.4,
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 21.5,
-    "book_value": 2599.0,
-    "price_to_book": 21.78,
-    "dividend_yield_pct": 0.12,
+    "book_value": 130.0,
+    "price_to_book": 22.31,
+    "dividend_yield_pct": 0.47,
     "borrowings_crore": 206.0,
     "net_worth_crore": 7668.0,
     "debt_to_equity": 0.03,
@@ -989,12 +989,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BPCL": {
    "sector": "Oil Gas & Consumable Fuels",
-   "eps": 32.39,
-   "shares": 4338518519,
+   "eps": 32.41,
+   "shares": 4335547945,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": -1.0,
@@ -1007,8 +1007,8 @@
     "roe_3y_avg_pct": 29.0,
     "roce_pct": 25.6,
     "book_value": 234.0,
-    "price_to_book": 1.27,
-    "dividend_yield_pct": 5.89,
+    "price_to_book": 1.25,
+    "dividend_yield_pct": 6.0,
     "borrowings_crore": 63075.0,
     "net_worth_crore": 101464.0,
     "debt_to_equity": 0.62,
@@ -1019,12 +1019,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BRITANNIA": {
    "sector": "Fast Moving Consumer Goods",
-   "eps": 110.94,
-   "shares": 240868307,
+   "eps": 110.92,
+   "shares": 240848252,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 6.0,
@@ -1037,8 +1037,8 @@
     "roe_3y_avg_pct": 54.0,
     "roce_pct": 56.0,
     "book_value": 176.0,
-    "price_to_book": 27.48,
-    "dividend_yield_pct": 1.87,
+    "price_to_book": 26.66,
+    "dividend_yield_pct": 1.93,
     "borrowings_crore": 2616.0,
     "net_worth_crore": 4249.0,
     "debt_to_equity": 0.62,
@@ -1049,12 +1049,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "BSE": {
    "sector": "Financial Services",
-   "eps": 75.63,
-   "shares": 407884795,
+   "eps": 75.64,
+   "shares": 407885203,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 77.0,
@@ -1067,8 +1067,8 @@
     "roe_3y_avg_pct": 36.0,
     "roce_pct": 60.0,
     "book_value": 195.0,
-    "price_to_book": 21.99,
-    "dividend_yield_pct": 0.23,
+    "price_to_book": 21.8,
+    "dividend_yield_pct": 0.24,
     "borrowings_crore": 0.0,
     "net_worth_crore": 7952.0,
     "debt_to_equity": 0.0,
@@ -1079,12 +1079,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "CANBK": {
    "sector": "Financial Services",
-   "eps": 22.46,
-   "shares": 9083064516,
+   "eps": 22.55,
+   "shares": 9051612903,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 14.0,
@@ -1098,7 +1098,7 @@
     "roce_pct": 6.52,
     "book_value": 141.0,
     "price_to_book": 0.88,
-    "dividend_yield_pct": 3.38,
+    "dividend_yield_pct": 3.39,
     "borrowings_crore": null,
     "net_worth_crore": 128020.0,
     "debt_to_equity": null,
@@ -1109,12 +1109,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "CGPOWER": {
    "sector": "Capital Goods",
    "eps": 8.87,
-   "shares": 1576127024,
+   "shares": 1575437018,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 21.0,
@@ -1127,8 +1127,8 @@
     "roe_3y_avg_pct": 30.0,
     "roce_pct": 26.7,
     "book_value": 55.5,
-    "price_to_book": 14.47,
-    "dividend_yield_pct": 0.16,
+    "price_to_book": 14.02,
+    "dividend_yield_pct": 0.17,
     "borrowings_crore": 169.0,
     "net_worth_crore": 8739.0,
     "debt_to_equity": 0.02,
@@ -1139,12 +1139,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "CHOLAFIN": {
    "sector": "Financial Services",
    "eps": 72.62,
-   "shares": 857739530,
+   "shares": 857791165,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 34.0,
@@ -1169,12 +1169,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "CIPLA": {
    "sector": "Healthcare",
-   "eps": 38.44,
-   "shares": 807680210,
+   "eps": 38.42,
+   "shares": 807683800,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 7.0,
@@ -1187,7 +1187,7 @@
     "roe_3y_avg_pct": 15.0,
     "roce_pct": 15.5,
     "book_value": 438.0,
-    "price_to_book": 3.48,
+    "price_to_book": 3.51,
     "dividend_yield_pct": 0.85,
     "borrowings_crore": 699.0,
     "net_worth_crore": 35396.0,
@@ -1199,12 +1199,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "COALINDIA": {
    "sector": "Oil Gas & Consumable Fuels",
-   "eps": 54.13,
-   "shares": 6161136951,
+   "eps": 54.17,
+   "shares": 6162715405,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 7.0,
@@ -1217,8 +1217,8 @@
     "roe_3y_avg_pct": 38.0,
     "roce_pct": 35.0,
     "book_value": 207.0,
-    "price_to_book": 1.87,
-    "dividend_yield_pct": 6.85,
+    "price_to_book": 1.85,
+    "dividend_yield_pct": 6.92,
     "borrowings_crore": 15668.0,
     "net_worth_crore": 127470.0,
     "debt_to_equity": 0.12,
@@ -1229,12 +1229,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "COCHINSHIP": {
    "sector": "Capital Goods",
-   "eps": 23.8,
-   "shares": 262963303,
+   "eps": 23.83,
+   "shares": 263079812,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 29.0,
@@ -1247,8 +1247,8 @@
     "roe_3y_avg_pct": 15.0,
     "roce_pct": 16.2,
     "book_value": 231.0,
-    "price_to_book": 4.72,
-    "dividend_yield_pct": 0.83,
+    "price_to_book": 4.61,
+    "dividend_yield_pct": 0.85,
     "borrowings_crore": 2358.0,
     "net_worth_crore": 6071.0,
     "debt_to_equity": 0.39,
@@ -1259,12 +1259,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "COFORGE": {
    "sector": "Information Technology",
-   "eps": 49.02,
-   "shares": 443109571,
+   "eps": 48.99,
+   "shares": 443279817,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 27.0,
@@ -1277,8 +1277,8 @@
     "roe_3y_avg_pct": 20.0,
     "roce_pct": 23.5,
     "book_value": 505.0,
-    "price_to_book": 4.57,
-    "dividend_yield_pct": 0.52,
+    "price_to_book": 4.32,
+    "dividend_yield_pct": 0.55,
     "borrowings_crore": 6026.0,
     "net_worth_crore": 22362.0,
     "debt_to_equity": 0.27,
@@ -1289,12 +1289,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "COLPAL": {
    "sector": "Fast Moving Consumer Goods",
-   "eps": 15.9,
-   "shares": 271988131,
+   "eps": 15.82,
+   "shares": 272021277,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 15.0,
@@ -1307,8 +1307,8 @@
     "roe_3y_avg_pct": 139.0,
     "roce_pct": 179.0,
     "book_value": 12.1,
-    "price_to_book": 139.26,
-    "dividend_yield_pct": 2.85,
+    "price_to_book": 132.07,
+    "dividend_yield_pct": 3.0,
     "borrowings_crore": 5.0,
     "net_worth_crore": 331.0,
     "debt_to_equity": 0.02,
@@ -1319,12 +1319,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "CONCOR": {
    "sector": "Services",
-   "eps": 15.94,
-   "shares": 762200000,
+   "eps": 16.0,
+   "shares": 761625000,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 4.0,
@@ -1349,12 +1349,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "CUMMINSIND": {
    "sector": "Capital Goods",
-   "eps": 83.93,
-   "shares": 277206188,
+   "eps": 83.9,
+   "shares": 277180095,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 16.0,
@@ -1367,8 +1367,8 @@
     "roe_3y_avg_pct": 29.0,
     "roce_pct": 39.5,
     "book_value": 299.0,
-    "price_to_book": 14.48,
-    "dividend_yield_pct": 1.52,
+    "price_to_book": 14.11,
+    "dividend_yield_pct": 1.56,
     "borrowings_crore": 37.0,
     "net_worth_crore": 8299.0,
     "debt_to_equity": 0.0,
@@ -1379,12 +1379,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "DABUR": {
    "sector": "Fast Moving Consumer Goods",
    "eps": 11.48,
-   "shares": 1775219638,
+   "shares": 1775473684,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 5.0,
@@ -1397,8 +1397,8 @@
     "roe_3y_avg_pct": 18.0,
     "roce_pct": 20.3,
     "book_value": 64.8,
-    "price_to_book": 5.97,
-    "dividend_yield_pct": 2.13,
+    "price_to_book": 5.86,
+    "dividend_yield_pct": 2.17,
     "borrowings_crore": 1445.0,
     "net_worth_crore": 11492.0,
     "debt_to_equity": 0.13,
@@ -1409,12 +1409,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "DIVISLAB": {
    "sector": "Healthcare",
-   "eps": 128.7,
-   "shares": 265468254,
+   "eps": 129.29,
+   "shares": 265468327,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 11.0,
@@ -1427,8 +1427,8 @@
     "roe_3y_avg_pct": 15.0,
     "roce_pct": 22.0,
     "book_value": 678.0,
-    "price_to_book": 18.58,
-    "dividend_yield_pct": 0.24,
+    "price_to_book": 19.07,
+    "dividend_yield_pct": 0.23,
     "borrowings_crore": 6.0,
     "net_worth_crore": 17997.0,
     "debt_to_equity": 0.0,
@@ -1439,12 +1439,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "DIXON": {
    "sector": "Consumer Durables",
-   "eps": 253.28,
-   "shares": 61208006,
+   "eps": 253.25,
+   "shares": 61208010,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 59.0,
@@ -1457,7 +1457,7 @@
     "roe_3y_avg_pct": 27.0,
     "roce_pct": 29.2,
     "book_value": 961.0,
-    "price_to_book": 13.26,
+    "price_to_book": 12.89,
     "dividend_yield_pct": 0.08,
     "borrowings_crore": 1236.0,
     "net_worth_crore": 5878.0,
@@ -1469,12 +1469,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "DLF": {
    "sector": "Realty",
-   "eps": 18.57,
-   "shares": 2475625790,
+   "eps": 18.55,
+   "shares": 2475943517,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 13.0,
@@ -1487,8 +1487,8 @@
     "roe_3y_avg_pct": 9.0,
     "roce_pct": 6.32,
     "book_value": 184.0,
-    "price_to_book": 4.3,
-    "dividend_yield_pct": 1.01,
+    "price_to_book": 4.23,
+    "dividend_yield_pct": 1.03,
     "borrowings_crore": 314.0,
     "net_worth_crore": 45587.0,
     "debt_to_equity": 0.01,
@@ -1499,12 +1499,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "DMART": {
    "sector": "Consumer Services",
    "eps": 47.77,
-   "shares": 652316384,
+   "shares": 652332362,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 17.0,
@@ -1517,7 +1517,7 @@
     "roe_3y_avg_pct": 14.0,
     "roce_pct": 17.2,
     "book_value": 400.0,
-    "price_to_book": 8.85,
+    "price_to_book": 8.57,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 4264.0,
     "net_worth_crore": 26099.0,
@@ -1529,12 +1529,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "DRREDDY": {
    "sector": "Healthcare",
-   "eps": 33.51,
-   "shares": 835297664,
+   "eps": 33.5,
+   "shares": 834984962,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 11.0,
@@ -1547,7 +1547,7 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 13.0,
     "book_value": 465.0,
-    "price_to_book": 2.85,
+    "price_to_book": 2.86,
     "dividend_yield_pct": 0.6,
     "borrowings_crore": 7229.0,
     "net_worth_crore": 38808.0,
@@ -1559,12 +1559,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "EICHERMOT": {
    "sector": "Automobile and Auto Components",
-   "eps": 219.5,
-   "shares": 274547411,
+   "eps": 219.34,
+   "shares": 274547091,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 17.0,
@@ -1577,7 +1577,7 @@
     "roe_3y_avg_pct": 24.0,
     "roce_pct": 30.5,
     "book_value": 945.0,
-    "price_to_book": 8.85,
+    "price_to_book": 8.82,
     "dividend_yield_pct": 0.98,
     "borrowings_crore": 515.0,
     "net_worth_crore": 25941.0,
@@ -1589,7 +1589,7 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ENRIN": {
    "sector": "Capital Goods",
@@ -1619,12 +1619,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ETERNAL": {
    "sector": "Consumer Services",
    "eps": 0.51,
-   "shares": 9659975062,
+   "shares": 9653906634,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 97.0,
@@ -1637,7 +1637,7 @@
     "roe_3y_avg_pct": 1.0,
     "roce_pct": 2.48,
     "book_value": 32.4,
-    "price_to_book": 12.38,
+    "price_to_book": 12.56,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 5757.0,
     "net_worth_crore": 31275.0,
@@ -1649,12 +1649,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "EXIDEIND": {
    "sector": "Automobile and Auto Components",
-   "eps": 12.38,
-   "shares": 850000000,
+   "eps": 12.39,
+   "shares": 849487805,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 6.0,
@@ -1667,8 +1667,8 @@
     "roe_3y_avg_pct": 6.0,
     "roce_pct": 8.54,
     "book_value": 163.0,
-    "price_to_book": 2.46,
-    "dividend_yield_pct": 0.5,
+    "price_to_book": 2.52,
+    "dividend_yield_pct": 0.49,
     "borrowings_crore": 1617.0,
     "net_worth_crore": 13849.0,
     "debt_to_equity": 0.12,
@@ -1679,12 +1679,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "FEDERALBNK": {
    "sector": "Financial Services",
-   "eps": 21.06,
-   "shares": 2472136499,
+   "eps": 20.92,
+   "shares": 2474516129,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 19.0,
@@ -1697,8 +1697,8 @@
     "roe_3y_avg_pct": 13.0,
     "roce_pct": 6.39,
     "book_value": 173.0,
-    "price_to_book": 1.95,
-    "dividend_yield_pct": 0.36,
+    "price_to_book": 1.97,
+    "dividend_yield_pct": 0.35,
     "borrowings_crore": null,
     "net_worth_crore": 42754.0,
     "debt_to_equity": null,
@@ -1709,12 +1709,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "FORTIS": {
    "sector": "Healthcare",
    "eps": 14.21,
-   "shares": 754742729,
+   "shares": 754625551,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 13.0,
@@ -1727,7 +1727,7 @@
     "roe_3y_avg_pct": 10.0,
     "roce_pct": 13.4,
     "book_value": 139.0,
-    "price_to_book": 6.43,
+    "price_to_book": 6.53,
     "dividend_yield_pct": 0.11,
     "borrowings_crore": 3164.0,
     "net_worth_crore": 10478.0,
@@ -1739,12 +1739,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "GAIL": {
    "sector": "Oil Gas & Consumable Fuels",
-   "eps": 19.16,
-   "shares": 6592795699,
+   "eps": 19.23,
+   "shares": 6560939227,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": -1.0,
@@ -1757,8 +1757,8 @@
     "roe_3y_avg_pct": 12.0,
     "roce_pct": 9.67,
     "book_value": 147.0,
-    "price_to_book": 1.27,
-    "dividend_yield_pct": 2.95,
+    "price_to_book": 1.23,
+    "dividend_yield_pct": 3.05,
     "borrowings_crore": 24192.0,
     "net_worth_crore": 96733.0,
     "debt_to_equity": 0.25,
@@ -1769,12 +1769,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "GLENMARK": {
    "sector": "Healthcare",
-   "eps": 71.83,
-   "shares": 282224924,
+   "eps": 71.74,
+   "shares": 282207713,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 14.0,
@@ -1799,12 +1799,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "GMRAIRPORT": {
    "sector": "Services",
    "eps": 0.56,
-   "shares": 10664446831,
+   "shares": 10664463705,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 30.0,
@@ -1817,7 +1817,7 @@
     "roe_3y_avg_pct": null,
     "roce_pct": 11.6,
     "book_value": -2.33,
-    "price_to_book": -39.96,
+    "price_to_book": -39.61,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 47408.0,
     "net_worth_crore": -2482.0,
@@ -1829,12 +1829,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "GODFRYPHLP": {
    "sector": "Fast Moving Consumer Goods",
    "eps": 80.3,
-   "shares": 155969325,
+   "shares": 155980271,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 22.0,
@@ -1847,8 +1847,8 @@
     "roe_3y_avg_pct": 22.0,
     "roce_pct": 30.2,
     "book_value": 391.0,
-    "price_to_book": 4.17,
-    "dividend_yield_pct": 3.07,
+    "price_to_book": 4.15,
+    "dividend_yield_pct": 3.08,
     "borrowings_crore": 222.0,
     "net_worth_crore": 6098.0,
     "debt_to_equity": 0.04,
@@ -1859,12 +1859,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "GODREJCP": {
    "sector": "Fast Moving Consumer Goods",
    "eps": 20.76,
-   "shares": 1023458904,
+   "shares": 1023459268,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 4.0,
@@ -1877,8 +1877,8 @@
     "roe_3y_avg_pct": 14.0,
     "roce_pct": 18.8,
     "book_value": 123.0,
-    "price_to_book": 7.12,
-    "dividend_yield_pct": 2.28,
+    "price_to_book": 6.89,
+    "dividend_yield_pct": 2.36,
     "borrowings_crore": 5047.0,
     "net_worth_crore": 12618.0,
     "debt_to_equity": 0.4,
@@ -1889,12 +1889,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "GODREJPROP": {
    "sector": "Realty",
-   "eps": 45.38,
-   "shares": 301228650,
+   "eps": 45.41,
+   "shares": 301224719,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 32.0,
@@ -1907,8 +1907,8 @@
     "roe_3y_avg_pct": 9.0,
     "roce_pct": 7.63,
     "book_value": 643.0,
-    "price_to_book": 2.82,
-    "dividend_yield_pct": 0.55,
+    "price_to_book": 2.77,
+    "dividend_yield_pct": 0.56,
     "borrowings_crore": 20026.0,
     "net_worth_crore": 19359.0,
     "debt_to_equity": 1.03,
@@ -1919,12 +1919,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "GRASIM": {
    "sector": "Construction Materials",
-   "eps": 76.98,
-   "shares": 680495177,
+   "eps": 77.11,
+   "shares": 680624400,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 14.0,
@@ -1937,7 +1937,7 @@
     "roe_3y_avg_pct": 5.0,
     "roce_pct": 8.01,
     "book_value": 1573.0,
-    "price_to_book": 1.98,
+    "price_to_book": 1.99,
     "dividend_yield_pct": 0.32,
     "borrowings_crore": 256061.0,
     "net_worth_crore": 107040.0,
@@ -1949,12 +1949,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "GROWW": {
    "sector": "Financial Services",
    "eps": 4.3,
-   "shares": 6273070539,
+   "shares": 6268875000,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 60.0,
@@ -1967,7 +1967,7 @@
     "roe_3y_avg_pct": 34.0,
     "roce_pct": 37.3,
     "book_value": 18.4,
-    "price_to_book": 13.1,
+    "price_to_book": 13.04,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 77.0,
     "net_worth_crore": 11568.0,
@@ -1979,12 +1979,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "GVT&D": {
    "sector": "Capital Goods",
-   "eps": 7.3,
-   "shares": 256019783,
+   "eps": 7.29,
+   "shares": 256049901,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": null,
@@ -1997,8 +1997,8 @@
     "roe_3y_avg_pct": null,
     "roce_pct": null,
     "book_value": 41.9,
-    "price_to_book": 101.34,
-    "dividend_yield_pct": 0.24,
+    "price_to_book": 96.61,
+    "dividend_yield_pct": 0.25,
     "borrowings_crore": 896.0,
     "net_worth_crore": 1003.0,
     "debt_to_equity": 0.89,
@@ -2009,12 +2009,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HAL": {
    "sector": "Capital Goods",
-   "eps": 143.33,
-   "shares": 668833738,
+   "eps": 143.38,
+   "shares": 668774216,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 7.0,
@@ -2027,8 +2027,8 @@
     "roe_3y_avg_pct": 26.0,
     "roce_pct": 32.0,
     "book_value": 658.0,
-    "price_to_book": 8.76,
-    "dividend_yield_pct": 0.78,
+    "price_to_book": 8.63,
+    "dividend_yield_pct": 0.79,
     "borrowings_crore": 10.0,
     "net_worth_crore": 43999.0,
     "debt_to_equity": 0.0,
@@ -2039,12 +2039,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HAVELLS": {
    "sector": "Consumer Durables",
-   "eps": 27.04,
-   "shares": 627623574,
+   "eps": 27.07,
+   "shares": 627436149,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 10.0,
@@ -2057,8 +2057,8 @@
     "roe_3y_avg_pct": 19.0,
     "roce_pct": 24.9,
     "book_value": 156.0,
-    "price_to_book": 6.74,
-    "dividend_yield_pct": 0.95,
+    "price_to_book": 6.53,
+    "dividend_yield_pct": 0.98,
     "borrowings_crore": 239.0,
     "net_worth_crore": 9773.0,
     "debt_to_equity": 0.02,
@@ -2069,12 +2069,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HCLTECH": {
    "sector": "Information Technology",
-   "eps": 70.14,
-   "shares": 2713106061,
+   "eps": 70.05,
+   "shares": 2713665710,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 9.0,
@@ -2087,8 +2087,8 @@
     "roe_3y_avg_pct": 24.0,
     "roce_pct": 30.4,
     "book_value": 280.0,
-    "price_to_book": 5.19,
-    "dividend_yield_pct": 3.72,
+    "price_to_book": 4.98,
+    "dividend_yield_pct": 3.87,
     "borrowings_crore": 6013.0,
     "net_worth_crore": 76092.0,
     "debt_to_equity": 0.08,
@@ -2099,12 +2099,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HDFCAMC": {
    "sector": "Financial Services",
-   "eps": 69.44,
-   "shares": 429318432,
+   "eps": 69.31,
+   "shares": 429309160,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 23.0,
@@ -2117,8 +2117,8 @@
     "roe_3y_avg_pct": 32.0,
     "roce_pct": 42.9,
     "book_value": 201.0,
-    "price_to_book": 13.58,
-    "dividend_yield_pct": 1.98,
+    "price_to_book": 13.03,
+    "dividend_yield_pct": 2.06,
     "borrowings_crore": 0.0,
     "net_worth_crore": 8618.0,
     "debt_to_equity": 0.0,
@@ -2129,12 +2129,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HDFCBANK": {
    "sector": "Financial Services",
-   "eps": 51.98,
-   "shares": 15443018433,
+   "eps": 51.81,
+   "shares": 15432720930,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 27.0,
@@ -2147,8 +2147,8 @@
     "roe_3y_avg_pct": 15.0,
     "roce_pct": 7.02,
     "book_value": 391.0,
-    "price_to_book": 2.22,
-    "dividend_yield_pct": 1.5,
+    "price_to_book": 2.2,
+    "dividend_yield_pct": 1.51,
     "borrowings_crore": null,
     "net_worth_crore": 603469.0,
     "debt_to_equity": null,
@@ -2159,12 +2159,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HDFCLIFE": {
    "sector": "Financial Services",
    "eps": 9.42,
-   "shares": 2173983051,
+   "shares": 2173447684,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 12.0,
@@ -2177,7 +2177,7 @@
     "roe_3y_avg_pct": 11.0,
     "roce_pct": 10.3,
     "book_value": 89.6,
-    "price_to_book": 6.58,
+    "price_to_book": 6.51,
     "dividend_yield_pct": 0.36,
     "borrowings_crore": 3099.0,
     "net_worth_crore": 19468.0,
@@ -2189,12 +2189,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HEROMOTOCO": {
    "sector": "Automobile and Auto Components",
-   "eps": 303.66,
-   "shares": 200161837,
+   "eps": 304.07,
+   "shares": 200162524,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 12.0,
@@ -2207,8 +2207,8 @@
     "roe_3y_avg_pct": 25.0,
     "roce_pct": 35.2,
     "book_value": 1170.0,
-    "price_to_book": 4.54,
-    "dividend_yield_pct": 3.48,
+    "price_to_book": 4.47,
+    "dividend_yield_pct": 3.54,
     "borrowings_crore": 1419.0,
     "net_worth_crore": 23409.0,
     "debt_to_equity": 0.06,
@@ -2219,12 +2219,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HINDALCO": {
    "sector": "Metals & Mining",
-   "eps": 103.6,
-   "shares": 2247228261,
+   "eps": 103.72,
+   "shares": 2246130435,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 7.0,
@@ -2249,12 +2249,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HINDCOPPER": {
    "sector": "Metals & Mining",
-   "eps": 15.92,
-   "shares": 967651715,
+   "eps": 15.95,
+   "shares": 965740741,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 22.0,
@@ -2267,8 +2267,8 @@
     "roe_3y_avg_pct": 23.0,
     "roce_pct": 42.4,
     "book_value": 43.6,
-    "price_to_book": 8.69,
-    "dividend_yield_pct": 0.75,
+    "price_to_book": 8.67,
+    "dividend_yield_pct": 0.76,
     "borrowings_crore": 1.0,
     "net_worth_crore": 4219.0,
     "debt_to_equity": 0.0,
@@ -2279,12 +2279,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HINDPETRO": {
    "sector": "Oil Gas & Consumable Fuels",
    "eps": 6.75,
-   "shares": 2129179487,
+   "shares": 2128905852,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 0.0,
@@ -2297,8 +2297,8 @@
     "roe_3y_avg_pct": 28.0,
     "roce_pct": 22.2,
     "book_value": 248.0,
-    "price_to_book": 1.57,
-    "dividend_yield_pct": 6.21,
+    "price_to_book": 1.58,
+    "dividend_yield_pct": 6.17,
     "borrowings_crore": 73872.0,
     "net_worth_crore": 52688.0,
     "debt_to_equity": 1.4,
@@ -2309,12 +2309,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HINDUNILVR": {
    "sector": "Fast Moving Consumer Goods",
-   "eps": 47.7,
-   "shares": 2349917241,
+   "eps": 47.65,
+   "shares": 2349590588,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 2.0,
@@ -2327,8 +2327,8 @@
     "roe_3y_avg_pct": 24.0,
     "roce_pct": 28.4,
     "book_value": 208.0,
-    "price_to_book": 10.46,
-    "dividend_yield_pct": 1.88,
+    "price_to_book": 10.22,
+    "dividend_yield_pct": 1.93,
     "borrowings_crore": 1672.0,
     "net_worth_crore": 48830.0,
     "debt_to_equity": 0.03,
@@ -2339,12 +2339,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HINDZINC": {
    "sector": "Metals & Mining",
-   "eps": 49.17,
-   "shares": 4229253731,
+   "eps": 49.44,
+   "shares": 4228483146,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 6.0,
@@ -2357,8 +2357,8 @@
     "roe_3y_avg_pct": 69.0,
     "roce_pct": 69.5,
     "book_value": 70.9,
-    "price_to_book": 7.56,
-    "dividend_yield_pct": 2.05,
+    "price_to_book": 7.53,
+    "dividend_yield_pct": 2.06,
     "borrowings_crore": 6655.0,
     "net_worth_crore": 29966.0,
     "debt_to_equity": 0.22,
@@ -2369,12 +2369,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "HYUNDAI": {
    "sector": "Automobile and Auto Components",
-   "eps": 56.23,
-   "shares": 812629888,
+   "eps": 56.36,
+   "shares": 812497262,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 5.0,
@@ -2387,8 +2387,8 @@
     "roe_3y_avg_pct": 36.0,
     "roce_pct": 38.4,
     "book_value": 251.0,
-    "price_to_book": 7.44,
-    "dividend_yield_pct": 1.12,
+    "price_to_book": 7.27,
+    "dividend_yield_pct": 1.15,
     "borrowings_crore": 636.0,
     "net_worth_crore": 20375.0,
     "debt_to_equity": 0.03,
@@ -2399,12 +2399,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ICICIAMC": {
    "sector": "Financial Services",
-   "eps": 59.51,
-   "shares": 494275510,
+   "eps": 59.56,
+   "shares": 494260135,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": null,
@@ -2418,7 +2418,7 @@
     "roce_pct": null,
     "book_value": null,
     "price_to_book": null,
-    "dividend_yield_pct": 1.02,
+    "dividend_yield_pct": 1.01,
     "borrowings_crore": null,
     "net_worth_crore": null,
     "debt_to_equity": null,
@@ -2429,12 +2429,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ICICIBANK": {
    "sector": "Financial Services",
-   "eps": 82.02,
-   "shares": 7189310345,
+   "eps": 82.32,
+   "shares": 7188153374,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 17.0,
@@ -2447,7 +2447,7 @@
     "roe_3y_avg_pct": 17.0,
     "roce_pct": 7.18,
     "book_value": 540.0,
-    "price_to_book": 3.01,
+    "price_to_book": 3.02,
     "dividend_yield_pct": 0.74,
     "borrowings_crore": null,
     "net_worth_crore": 387662.0,
@@ -2459,7 +2459,7 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ICICIGI": {
    "sector": "Financial Services",
@@ -2489,12 +2489,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "IDEA": {
    "sector": "Telecommunication",
    "eps": null,
-   "shares": 108047272727,
+   "shares": 108644444444,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 2.0,
@@ -2507,7 +2507,7 @@
     "roe_3y_avg_pct": null,
     "roce_pct": -1.72,
     "book_value": -4.09,
-    "price_to_book": -2.69,
+    "price_to_book": -2.64,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 203306.0,
     "net_worth_crore": -44298.0,
@@ -2519,12 +2519,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "IDFCFIRSTB": {
    "sector": "Financial Services",
-   "eps": 3.49,
-   "shares": 8634663342,
+   "eps": 3.48,
+   "shares": 8632459426,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 21.0,
@@ -2549,12 +2549,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "INDHOTEL": {
    "sector": "Consumer Services",
    "eps": 14.13,
-   "shares": 1423191964,
+   "shares": 1423431818,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 19.0,
@@ -2567,8 +2567,8 @@
     "roe_3y_avg_pct": 15.0,
     "roce_pct": 17.1,
     "book_value": 95.8,
-    "price_to_book": 9.35,
-    "dividend_yield_pct": 0.36,
+    "price_to_book": 9.19,
+    "dividend_yield_pct": 0.37,
     "borrowings_crore": 3471.0,
     "net_worth_crore": 13640.0,
     "debt_to_equity": 0.25,
@@ -2579,12 +2579,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "INDIANB": {
    "sector": "Financial Services",
-   "eps": 98.09,
-   "shares": 1346887872,
+   "eps": 98.2,
+   "shares": 1346345934,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 14.0,
@@ -2597,7 +2597,7 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 6.32,
     "book_value": 645.0,
-    "price_to_book": 1.36,
+    "price_to_book": 1.35,
     "dividend_yield_pct": 2.09,
     "borrowings_crore": null,
     "net_worth_crore": 86862.0,
@@ -2609,12 +2609,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "INDIGO": {
    "sector": "Services",
    "eps": null,
-   "shares": 386667268,
+   "shares": 386667925,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 16.0,
@@ -2627,7 +2627,7 @@
     "roe_3y_avg_pct": null,
     "roce_pct": 5.24,
     "book_value": 129.0,
-    "price_to_book": 42.98,
+    "price_to_book": 41.09,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 87303.0,
     "net_worth_crore": 4996.0,
@@ -2639,12 +2639,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "INDUSINDBK": {
    "sector": "Financial Services",
-   "eps": 38.6,
-   "shares": 778875502,
+   "eps": 38.45,
+   "shares": 779300493,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 8.0,
@@ -2657,7 +2657,7 @@
     "roe_3y_avg_pct": 7.0,
     "roce_pct": 5.68,
     "book_value": 870.0,
-    "price_to_book": 1.14,
+    "price_to_book": 1.17,
     "dividend_yield_pct": 0.15,
     "borrowings_crore": null,
     "net_worth_crore": 67785.0,
@@ -2669,12 +2669,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "INDUSTOWER": {
    "sector": "Telecommunication",
-   "eps": 26.96,
-   "shares": 2636747312,
+   "eps": 27.01,
+   "shares": 2639254144,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 5.0,
@@ -2687,8 +2687,8 @@
     "roe_3y_avg_pct": 25.0,
     "roce_pct": 19.5,
     "book_value": 150.0,
-    "price_to_book": 2.48,
-    "dividend_yield_pct": 3.77,
+    "price_to_book": 2.41,
+    "dividend_yield_pct": 3.87,
     "borrowings_crore": 22059.0,
     "net_worth_crore": 39463.0,
     "debt_to_equity": 0.56,
@@ -2699,12 +2699,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "INFY": {
    "sector": "Information Technology",
-   "eps": 77.97,
-   "shares": 4058573991,
+   "eps": 77.99,
+   "shares": 4056706642,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 7.0,
@@ -2717,8 +2717,8 @@
     "roe_3y_avg_pct": 31.0,
     "roce_pct": 40.0,
     "book_value": 244.0,
-    "price_to_book": 4.57,
-    "dividend_yield_pct": 4.3,
+    "price_to_book": 4.44,
+    "dividend_yield_pct": 4.43,
     "borrowings_crore": 8525.0,
     "net_worth_crore": 99077.0,
     "debt_to_equity": 0.09,
@@ -2729,12 +2729,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "IOC": {
    "sector": "Oil Gas & Consumable Fuels",
-   "eps": 33.49,
-   "shares": 14121250000,
+   "eps": 33.56,
+   "shares": 14091428571,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": -2.0,
@@ -2747,8 +2747,8 @@
     "roe_3y_avg_pct": 17.0,
     "roce_pct": 18.7,
     "book_value": 165.0,
-    "price_to_book": 0.87,
-    "dividend_yield_pct": 5.73,
+    "price_to_book": 0.89,
+    "dividend_yield_pct": 5.62,
     "borrowings_crore": 139960.0,
     "net_worth_crore": 233258.0,
     "debt_to_equity": 0.6,
@@ -2759,12 +2759,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "IRCTC": {
    "sector": "Consumer Services",
-   "eps": 17.25,
-   "shares": 800000000,
+   "eps": 17.21,
+   "shares": 800658824,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 14.0,
@@ -2777,8 +2777,8 @@
     "roe_3y_avg_pct": 37.0,
     "roce_pct": 46.1,
     "book_value": 60.8,
-    "price_to_book": 7.12,
-    "dividend_yield_pct": 2.08,
+    "price_to_book": 6.99,
+    "dividend_yield_pct": 2.12,
     "borrowings_crore": 75.0,
     "net_worth_crore": 4862.0,
     "debt_to_equity": 0.02,
@@ -2789,12 +2789,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "IREDA": {
    "sector": "Financial Services",
-   "eps": 7.02,
-   "shares": 2807522124,
+   "eps": 7.01,
+   "shares": 2810434783,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": null,
@@ -2807,8 +2807,8 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 8.69,
     "book_value": 51.0,
-    "price_to_book": 2.22,
-    "dividend_yield_pct": 1.2,
+    "price_to_book": 2.25,
+    "dividend_yield_pct": 1.17,
     "borrowings_crore": null,
     "net_worth_crore": 14340.0,
     "debt_to_equity": null,
@@ -2819,7 +2819,7 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "IRFC": {
    "sector": "Financial Services",
@@ -2849,12 +2849,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ITC": {
    "sector": "Fast Moving Consumer Goods",
-   "eps": 15.05,
-   "shares": 12532691030,
+   "eps": 15.03,
+   "shares": 12554155405,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 4.0,
@@ -2867,8 +2867,8 @@
     "roe_3y_avg_pct": 35.0,
     "roce_pct": 38.9,
     "book_value": 57.0,
-    "price_to_book": 5.28,
-    "dividend_yield_pct": 4.82,
+    "price_to_book": 5.19,
+    "dividend_yield_pct": 4.89,
     "borrowings_crore": 491.0,
     "net_worth_crore": 71402.0,
     "debt_to_equity": 0.01,
@@ -2879,12 +2879,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "JINDALSTEL": {
    "sector": "Metals & Mining",
-   "eps": 31.56,
-   "shares": 1020366300,
+   "eps": 31.6,
+   "shares": 1019806808,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 0.0,
@@ -2897,7 +2897,7 @@
     "roe_3y_avg_pct": 10.0,
     "roce_pct": 9.7,
     "book_value": 513.0,
-    "price_to_book": 2.13,
+    "price_to_book": 2.12,
     "dividend_yield_pct": 0.18,
     "borrowings_crore": 22354.0,
     "net_worth_crore": 52367.0,
@@ -2909,12 +2909,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "JIOFIN": {
    "sector": "Financial Services",
-   "eps": 2.49,
-   "shares": 6869950980,
+   "eps": 2.5,
+   "shares": 6856502463,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 328.0,
@@ -2928,7 +2928,7 @@
     "roce_pct": 1.86,
     "book_value": 196.0,
     "price_to_book": 1.04,
-    "dividend_yield_pct": 0.29,
+    "dividend_yield_pct": 0.3,
     "borrowings_crore": 41325.0,
     "net_worth_crore": 129595.0,
     "debt_to_equity": 0.32,
@@ -2939,12 +2939,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "JSWENERGY": {
    "sector": "Power",
-   "eps": 12.86,
-   "shares": 1832921811,
+   "eps": 12.84,
+   "shares": 1833873684,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 22.0,
@@ -2957,8 +2957,8 @@
     "roe_3y_avg_pct": 8.0,
     "roce_pct": 8.16,
     "book_value": 200.0,
-    "price_to_book": 2.43,
-    "dividend_yield_pct": 0.41,
+    "price_to_book": 2.38,
+    "dividend_yield_pct": 0.42,
     "borrowings_crore": 82547.0,
     "net_worth_crore": 36710.0,
     "debt_to_equity": 2.25,
@@ -2969,12 +2969,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "JSWSTEEL": {
    "sector": "Metals & Mining",
-   "eps": 64.04,
-   "shares": 2446392308,
+   "eps": 64.17,
+   "shares": 2446203209,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 4.0,
@@ -2987,8 +2987,8 @@
     "roe_3y_avg_pct": 9.0,
     "roce_pct": 11.0,
     "book_value": 463.0,
-    "price_to_book": 2.81,
-    "dividend_yield_pct": 0.55,
+    "price_to_book": 2.83,
+    "dividend_yield_pct": 0.54,
     "borrowings_crore": 69820.0,
     "net_worth_crore": 113306.0,
     "debt_to_equity": 0.62,
@@ -2999,12 +2999,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "JUBLFOOD": {
    "sector": "Consumer Services",
-   "eps": 5.85,
-   "shares": 659837209,
+   "eps": 5.84,
+   "shares": 660558252,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 23.0,
@@ -3017,8 +3017,8 @@
     "roe_3y_avg_pct": 15.0,
     "roce_pct": 14.8,
     "book_value": 37.7,
-    "price_to_book": 11.41,
-    "dividend_yield_pct": 0.28,
+    "price_to_book": 10.93,
+    "dividend_yield_pct": 0.29,
     "borrowings_crore": 4850.0,
     "net_worth_crore": 2488.0,
     "debt_to_equity": 1.95,
@@ -3029,12 +3029,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "KALYANKJIL": {
    "sector": "Consumer Durables",
-   "eps": 15.23,
-   "shares": 1033333333,
+   "eps": 15.22,
+   "shares": 1033235704,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 36.0,
@@ -3047,8 +3047,8 @@
     "roe_3y_avg_pct": 19.0,
     "roce_pct": 21.2,
     "book_value": 64.3,
-    "price_to_book": 10.64,
-    "dividend_yield_pct": 0.37,
+    "price_to_book": 11.15,
+    "dividend_yield_pct": 0.35,
     "borrowings_crore": 6127.0,
     "net_worth_crore": 6638.0,
     "debt_to_equity": 0.92,
@@ -3059,12 +3059,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "KEI": {
    "sector": "Capital Goods",
-   "eps": 110.36,
-   "shares": 95645118,
+   "eps": 110.41,
+   "shares": 95655877,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 19.0,
@@ -3077,8 +3077,8 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 20.0,
     "book_value": 753.0,
-    "price_to_book": 4.91,
-    "dividend_yield_pct": 0.12,
+    "price_to_book": 4.68,
+    "dividend_yield_pct": 0.13,
     "borrowings_crore": 350.0,
     "net_worth_crore": 7203.0,
     "debt_to_equity": 0.05,
@@ -3089,12 +3089,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "KOTAKBANK": {
    "sector": "Financial Services",
-   "eps": 21.31,
-   "shares": 9950191571,
+   "eps": 21.34,
+   "shares": 9950196078,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 18.0,
@@ -3107,8 +3107,8 @@
     "roe_3y_avg_pct": 14.0,
     "roce_pct": 6.98,
     "book_value": 196.0,
-    "price_to_book": 2.66,
-    "dividend_yield_pct": 0.12,
+    "price_to_book": 2.6,
+    "dividend_yield_pct": 0.13,
     "borrowings_crore": null,
     "net_worth_crore": 194706.0,
     "debt_to_equity": null,
@@ -3119,12 +3119,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "LAURUSLABS": {
    "sector": "Healthcare",
-   "eps": 24.92,
-   "shares": 540230398,
+   "eps": 24.71,
+   "shares": 540312071,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 4.0,
@@ -3137,7 +3137,7 @@
     "roe_3y_avg_pct": 10.0,
     "roce_pct": 17.8,
     "book_value": 112.0,
-    "price_to_book": 24.03,
+    "price_to_book": 26.04,
     "dividend_yield_pct": 0.07,
     "borrowings_crore": 2625.0,
     "net_worth_crore": 6061.0,
@@ -3149,12 +3149,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "LENSKART": {
    "sector": "Consumer Services",
    "eps": 4.51,
-   "shares": 1739761571,
+   "shares": 1740589888,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 33.0,
@@ -3167,7 +3167,7 @@
     "roe_3y_avg_pct": 4.0,
     "roce_pct": 8.08,
     "book_value": 53.6,
-    "price_to_book": 13.3,
+    "price_to_book": 13.28,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 3455.0,
     "net_worth_crore": 9322.0,
@@ -3179,7 +3179,7 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "LGEINDIA": {
    "sector": "Consumer Durables",
@@ -3209,17 +3209,17 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "LICHSGFIN": {
    "sector": "Financial Services",
-   "eps": 107.21,
-   "shares": 549563636,
+   "eps": 107.12,
+   "shares": 550069930,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 8.0,
     "sales_growth_5y_pct": 8.0,
-    "sales_growth_ttm_pct": -1.0,
+    "sales_growth_ttm_pct": 0.0,
     "profit_growth_3y_pct": 25.0,
     "profit_growth_5y_pct": 15.0,
     "profit_growth_ttm_pct": 7.0,
@@ -3227,8 +3227,8 @@
     "roe_3y_avg_pct": 15.0,
     "roce_pct": 8.59,
     "book_value": 798.0,
-    "price_to_book": 0.69,
-    "dividend_yield_pct": 1.82,
+    "price_to_book": 0.72,
+    "dividend_yield_pct": 1.75,
     "borrowings_crore": null,
     "net_worth_crore": 43879.0,
     "debt_to_equity": null,
@@ -3239,12 +3239,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "LICI": {
    "sector": "Financial Services",
-   "eps": 49.1,
-   "shares": 12650000000,
+   "eps": 49.14,
+   "shares": 12634253731,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 8.0,
@@ -3257,8 +3257,8 @@
     "roe_3y_avg_pct": 46.0,
     "roce_pct": 35.1,
     "book_value": 150.0,
-    "price_to_book": 2.71,
-    "dividend_yield_pct": 2.46,
+    "price_to_book": 2.68,
+    "dividend_yield_pct": 2.49,
     "borrowings_crore": 1.0,
     "net_worth_crore": 189743.0,
     "debt_to_equity": 0.0,
@@ -3269,12 +3269,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "LODHA": {
    "sector": "Realty",
-   "eps": 43.55,
-   "shares": 999568000,
+   "eps": 43.48,
+   "shares": 999612468,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 21.0,
@@ -3287,8 +3287,8 @@
     "roe_3y_avg_pct": 14.0,
     "roce_pct": 16.4,
     "book_value": 253.0,
-    "price_to_book": 4.94,
-    "dividend_yield_pct": 0.34,
+    "price_to_book": 4.69,
+    "dividend_yield_pct": 0.36,
     "borrowings_crore": 10429.0,
     "net_worth_crore": 25287.0,
     "debt_to_equity": 0.41,
@@ -3299,12 +3299,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "LT": {
    "sector": "Construction",
-   "eps": 137.5,
-   "shares": 1375916084,
+   "eps": 137.46,
+   "shares": 1375917062,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 16.0,
@@ -3317,8 +3317,8 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 14.6,
     "book_value": 821.0,
-    "price_to_book": 5.23,
-    "dividend_yield_pct": 0.89,
+    "price_to_book": 5.14,
+    "dividend_yield_pct": 0.9,
     "borrowings_crore": 140300.0,
     "net_worth_crore": 113029.0,
     "debt_to_equity": 1.24,
@@ -3329,12 +3329,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "LTF": {
    "sector": "Financial Services",
-   "eps": 13.75,
-   "shares": 2506174242,
+   "eps": 13.72,
+   "shares": 2507137405,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 12.0,
@@ -3347,8 +3347,8 @@
     "roe_3y_avg_pct": 11.0,
     "roce_pct": 8.4,
     "book_value": 117.0,
-    "price_to_book": 2.26,
-    "dividend_yield_pct": 1.04,
+    "price_to_book": 2.24,
+    "dividend_yield_pct": 1.05,
     "borrowings_crore": null,
     "net_worth_crore": 29267.0,
     "debt_to_equity": null,
@@ -3359,12 +3359,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "LTM": {
    "sector": "Information Technology",
-   "eps": 188.6,
-   "shares": 296641987,
+   "eps": 189.31,
+   "shares": 296640701,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 8.0,
@@ -3377,8 +3377,8 @@
     "roe_3y_avg_pct": 23.0,
     "roce_pct": 29.6,
     "book_value": 872.0,
-    "price_to_book": 4.8,
-    "dividend_yield_pct": 1.79,
+    "price_to_book": 4.71,
+    "dividend_yield_pct": 1.83,
     "borrowings_crore": 2383.0,
     "net_worth_crore": 25874.0,
     "debt_to_equity": 0.09,
@@ -3389,12 +3389,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "LUPIN": {
    "sector": "Healthcare",
-   "eps": 123.24,
-   "shares": 457279852,
+   "eps": 123.43,
+   "shares": 457300989,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 19.0,
@@ -3407,8 +3407,8 @@
     "roe_3y_avg_pct": 22.0,
     "roce_pct": 29.9,
     "book_value": 526.0,
-    "price_to_book": 4.12,
-    "dividend_yield_pct": 0.83,
+    "price_to_book": 4.04,
+    "dividend_yield_pct": 0.85,
     "borrowings_crore": 6180.0,
     "net_worth_crore": 24050.0,
     "debt_to_equity": 0.26,
@@ -3419,12 +3419,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "M&M": {
    "sector": "Automobile and Auto Components",
-   "eps": 161.34,
-   "shares": 1243385940,
+   "eps": 161.6,
+   "shares": 1243529924,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 18.0,
@@ -3437,8 +3437,8 @@
     "roe_3y_avg_pct": 19.0,
     "roce_pct": 15.1,
     "book_value": 787.0,
-    "price_to_book": 4.43,
-    "dividend_yield_pct": 0.95,
+    "price_to_book": 4.37,
+    "dividend_yield_pct": 0.96,
     "borrowings_crore": 154094.0,
     "net_worth_crore": 97917.0,
     "debt_to_equity": 1.57,
@@ -3449,12 +3449,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "M&MFIN": {
    "sector": "Financial Services",
-   "eps": 26.57,
-   "shares": 1391007752,
+   "eps": 26.56,
+   "shares": 1391843137,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 18.0,
@@ -3467,8 +3467,8 @@
     "roe_3y_avg_pct": 11.0,
     "roce_pct": 8.72,
     "book_value": 198.0,
-    "price_to_book": 1.3,
-    "dividend_yield_pct": 2.91,
+    "price_to_book": 1.29,
+    "dividend_yield_pct": 2.94,
     "borrowings_crore": null,
     "net_worth_crore": 27487.0,
     "debt_to_equity": null,
@@ -3479,12 +3479,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MAHABANK": {
    "sector": "Financial Services",
-   "eps": 10.4,
-   "shares": 7695102506,
+   "eps": 10.41,
+   "shares": 7690734463,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 23.0,
@@ -3497,8 +3497,8 @@
     "roe_3y_avg_pct": 23.0,
     "roce_pct": 6.03,
     "book_value": 48.6,
-    "price_to_book": 1.81,
-    "dividend_yield_pct": 2.5,
+    "price_to_book": 1.82,
+    "dividend_yield_pct": 2.49,
     "borrowings_crore": null,
     "net_worth_crore": 37351.0,
     "debt_to_equity": null,
@@ -3509,12 +3509,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MANKIND": {
    "sector": "Healthcare",
-   "eps": 56.51,
-   "shares": 413024669,
+   "eps": 56.43,
+   "shares": 413081851,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 18.0,
@@ -3527,7 +3527,7 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 13.5,
     "book_value": 426.0,
-    "price_to_book": 6.57,
+    "price_to_book": 6.6,
     "dividend_yield_pct": 0.04,
     "borrowings_crore": 5422.0,
     "net_worth_crore": 17582.0,
@@ -3539,7 +3539,7 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MARICO": {
    "sector": "Fast Moving Consumer Goods",
@@ -3569,12 +3569,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MARUTI": {
    "sector": "Automobile and Auto Components",
-   "eps": 427.55,
-   "shares": 314402815,
+   "eps": 428.19,
+   "shares": 314402539,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 16.0,
@@ -3587,8 +3587,8 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 18.9,
     "book_value": 3467.0,
-    "price_to_book": 3.93,
-    "dividend_yield_pct": 1.03,
+    "price_to_book": 3.82,
+    "dividend_yield_pct": 1.06,
     "borrowings_crore": 83.0,
     "net_worth_crore": 109002.0,
     "debt_to_equity": 0.0,
@@ -3599,12 +3599,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MAXHEALTH": {
    "sector": "Healthcare",
    "eps": 14.58,
-   "shares": 974146127,
+   "shares": 973890411,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 22.0,
@@ -3617,7 +3617,7 @@
     "roe_3y_avg_pct": 14.0,
     "roce_pct": 14.7,
     "book_value": 116.0,
-    "price_to_book": 9.79,
+    "price_to_book": 9.44,
     "dividend_yield_pct": 0.18,
     "borrowings_crore": 3795.0,
     "net_worth_crore": 11332.0,
@@ -3629,12 +3629,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MAZDOCK": {
    "sector": "Capital Goods",
-   "eps": 60.83,
-   "shares": 403382353,
+   "eps": 60.81,
+   "shares": 403443673,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 18.0,
@@ -3647,8 +3647,8 @@
     "roe_3y_avg_pct": 32.0,
     "roce_pct": 36.0,
     "book_value": 259.0,
-    "price_to_book": 7.35,
-    "dividend_yield_pct": 0.95,
+    "price_to_book": 7.23,
+    "dividend_yield_pct": 0.97,
     "borrowings_crore": 811.0,
     "net_worth_crore": 10459.0,
     "debt_to_equity": 0.08,
@@ -3659,12 +3659,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MCX": {
    "sector": "Financial Services",
-   "eps": 70.5,
-   "shares": 255004933,
+   "eps": 70.61,
+   "shares": 254992386,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 65.0,
@@ -3677,7 +3677,7 @@
     "roe_3y_avg_pct": 36.0,
     "roce_pct": 71.4,
     "book_value": 138.0,
-    "price_to_book": 29.38,
+    "price_to_book": 28.55,
     "dividend_yield_pct": 0.2,
     "borrowings_crore": 9.0,
     "net_worth_crore": 3512.0,
@@ -3689,12 +3689,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MEESHO": {
    "sector": "Consumer Services",
    "eps": null,
-   "shares": 4624907749,
+   "shares": 4642030075,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 30.0,
@@ -3707,7 +3707,7 @@
     "roe_3y_avg_pct": -63.0,
     "roce_pct": -40.0,
     "book_value": 9.09,
-    "price_to_book": 29.81,
+    "price_to_book": 29.26,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 49.0,
     "net_worth_crore": 4206.0,
@@ -3719,12 +3719,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MFSL": {
    "sector": "Financial Services",
    "eps": 5.34,
-   "shares": 345112202,
+   "shares": 345112676,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 15.0,
@@ -3737,7 +3737,7 @@
     "roe_3y_avg_pct": 6.0,
     "roce_pct": 2.87,
     "book_value": 166.0,
-    "price_to_book": 8.59,
+    "price_to_book": 8.55,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 2013.0,
     "net_worth_crore": 5718.0,
@@ -3749,12 +3749,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MOTHERSON": {
    "sector": "Automobile and Auto Components",
-   "eps": 4.6,
-   "shares": 10644060606,
+   "eps": 4.59,
+   "shares": 10657682927,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 17.0,
@@ -3767,8 +3767,8 @@
     "roe_3y_avg_pct": 12.0,
     "roce_pct": 13.4,
     "book_value": 43.0,
-    "price_to_book": 3.84,
-    "dividend_yield_pct": 0.36,
+    "price_to_book": 3.81,
+    "dividend_yield_pct": 0.37,
     "borrowings_crore": 23086.0,
     "net_worth_crore": 45379.0,
     "debt_to_equity": 0.51,
@@ -3779,12 +3779,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MOTILALOFS": {
    "sector": "Financial Services",
-   "eps": 44.68,
-   "shares": 604491979,
+   "eps": 44.6,
+   "shares": 604685803,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 31.0,
@@ -3797,8 +3797,8 @@
     "roe_3y_avg_pct": 23.0,
     "roce_pct": 12.7,
     "book_value": 258.0,
-    "price_to_book": 5.07,
-    "dividend_yield_pct": 0.46,
+    "price_to_book": 5.0,
+    "dividend_yield_pct": 0.47,
     "borrowings_crore": 26842.0,
     "net_worth_crore": 15541.0,
     "debt_to_equity": 1.73,
@@ -3809,12 +3809,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MPHASIS": {
    "sector": "Information Technology",
-   "eps": 106.05,
-   "shares": 191157982,
+   "eps": 105.93,
+   "shares": 191221879,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 5.0,
@@ -3827,8 +3827,8 @@
     "roe_3y_avg_pct": 18.0,
     "roce_pct": 22.1,
     "book_value": 565.0,
-    "price_to_book": 4.28,
-    "dividend_yield_pct": 2.56,
+    "price_to_book": 4.01,
+    "dividend_yield_pct": 2.73,
     "borrowings_crore": 3194.0,
     "net_worth_crore": 10798.0,
     "debt_to_equity": 0.3,
@@ -3839,12 +3839,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MRF": {
    "sector": "Automobile and Auto Components",
-   "eps": 5489.45,
-   "shares": 4241122,
+   "eps": 5482.56,
+   "shares": 4241177,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 11.0,
@@ -3857,7 +3857,7 @@
     "roe_3y_avg_pct": 12.0,
     "roce_pct": 15.7,
     "book_value": 51340.0,
-    "price_to_book": 2.53,
+    "price_to_book": 2.54,
     "dividend_yield_pct": 0.18,
     "borrowings_crore": 4219.0,
     "net_worth_crore": 21774.0,
@@ -3869,12 +3869,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "MUTHOOTFIN": {
    "sector": "Financial Services",
-   "eps": 303.82,
-   "shares": 401420455,
+   "eps": 303.69,
+   "shares": 401468447,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 38.0,
@@ -3887,8 +3887,8 @@
     "roe_3y_avg_pct": 24.0,
     "roce_pct": 15.8,
     "book_value": 1094.0,
-    "price_to_book": 2.25,
-    "dividend_yield_pct": 1.22,
+    "price_to_book": 2.26,
+    "dividend_yield_pct": 1.21,
     "borrowings_crore": null,
     "net_worth_crore": 43926.0,
     "debt_to_equity": null,
@@ -3899,12 +3899,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "NATIONALUM": {
    "sector": "Metals & Mining",
-   "eps": 38.97,
-   "shares": 1836920530,
+   "eps": 38.99,
+   "shares": 1834760274,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 8.0,
@@ -3917,8 +3917,8 @@
     "roe_3y_avg_pct": 26.0,
     "roce_pct": 39.6,
     "book_value": 136.0,
-    "price_to_book": 2.22,
-    "dividend_yield_pct": 3.81,
+    "price_to_book": 2.15,
+    "dividend_yield_pct": 3.94,
     "borrowings_crore": 58.0,
     "net_worth_crore": 24894.0,
     "debt_to_equity": 0.0,
@@ -3929,12 +3929,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "NAUKRI": {
    "sector": "Consumer Services",
-   "eps": 25.56,
-   "shares": 648528698,
+   "eps": 25.55,
+   "shares": 648526936,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 12.0,
@@ -3947,8 +3947,8 @@
     "roe_3y_avg_pct": 2.0,
     "roce_pct": 3.45,
     "book_value": 712.0,
-    "price_to_book": 1.74,
-    "dividend_yield_pct": 0.68,
+    "price_to_book": 1.67,
+    "dividend_yield_pct": 0.71,
     "borrowings_crore": 242.0,
     "net_worth_crore": 46180.0,
     "debt_to_equity": 0.01,
@@ -3959,12 +3959,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "NESTLEIND": {
    "sector": "Fast Moving Consumer Goods",
-   "eps": 20.6,
-   "shares": 1928312977,
+   "eps": 20.61,
+   "shares": 1927558502,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": null,
@@ -3977,8 +3977,8 @@
     "roe_3y_avg_pct": 90.0,
     "roce_pct": 85.3,
     "book_value": 30.0,
-    "price_to_book": 43.67,
-    "dividend_yield_pct": 0.92,
+    "price_to_book": 42.73,
+    "dividend_yield_pct": 0.94,
     "borrowings_crore": 464.0,
     "net_worth_crore": 5777.0,
     "debt_to_equity": 0.08,
@@ -3989,12 +3989,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "NHPC": {
    "sector": "Power",
    "eps": 4.3,
-   "shares": 10050396825,
+   "shares": 10042352941,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 3.0,
@@ -4007,8 +4007,8 @@
     "roe_3y_avg_pct": 9.0,
     "roce_pct": 5.75,
     "book_value": 43.5,
-    "price_to_book": 1.74,
-    "dividend_yield_pct": 2.13,
+    "price_to_book": 1.76,
+    "dividend_yield_pct": 2.11,
     "borrowings_crore": 57408.0,
     "net_worth_crore": 43741.0,
     "debt_to_equity": 1.31,
@@ -4019,12 +4019,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "NLCINDIA": {
    "sector": "Power",
-   "eps": 28.32,
-   "shares": 1385223214,
+   "eps": 28.35,
+   "shares": 1384045455,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 3.0,
@@ -4037,8 +4037,8 @@
     "roe_3y_avg_pct": 12.0,
     "roce_pct": 8.42,
     "book_value": 169.0,
-    "price_to_book": 1.33,
-    "dividend_yield_pct": 1.72,
+    "price_to_book": 1.3,
+    "dividend_yield_pct": 1.75,
     "borrowings_crore": 28248.0,
     "net_worth_crore": 23401.0,
     "debt_to_equity": 1.21,
@@ -4049,12 +4049,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "NMDC": {
    "sector": "Metals & Mining",
    "eps": 8.45,
-   "shares": 8791793313,
+   "shares": 8791858679,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 22.0,
@@ -4067,8 +4067,8 @@
     "roe_3y_avg_pct": 24.0,
     "roce_pct": 27.6,
     "book_value": 41.9,
-    "price_to_book": 1.57,
-    "dividend_yield_pct": 5.32,
+    "price_to_book": 1.55,
+    "dividend_yield_pct": 5.38,
     "borrowings_crore": 7291.0,
     "net_worth_crore": 36820.0,
     "debt_to_equity": 0.2,
@@ -4079,12 +4079,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "NTPC": {
    "sector": "Power",
-   "eps": 30.67,
-   "shares": 9698181818,
+   "eps": 30.68,
+   "shares": 9702816456,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 2.0,
@@ -4097,8 +4097,8 @@
     "roe_3y_avg_pct": 14.0,
     "roce_pct": 8.92,
     "book_value": 220.0,
-    "price_to_book": 1.45,
-    "dividend_yield_pct": 2.82,
+    "price_to_book": 1.44,
+    "dividend_yield_pct": 2.85,
     "borrowings_crore": 279526.0,
     "net_worth_crore": 213472.0,
     "debt_to_equity": 1.31,
@@ -4109,12 +4109,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "NYKAA": {
    "sector": "Consumer Services",
    "eps": 1.16,
-   "shares": 2862994792,
+   "shares": 2863696809,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 25.0,
@@ -4127,7 +4127,7 @@
     "roe_3y_avg_pct": 8.0,
     "roce_pct": 17.2,
     "book_value": 5.78,
-    "price_to_book": 66.44,
+    "price_to_book": 65.05,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 1519.0,
     "net_worth_crore": 1654.0,
@@ -4139,12 +4139,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "OBEROIRLTY": {
    "sector": "Realty",
-   "eps": 72.7,
-   "shares": 363599556,
+   "eps": 72.73,
+   "shares": 363602273,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 13.0,
@@ -4157,8 +4157,8 @@
     "roe_3y_avg_pct": 14.0,
     "roce_pct": 17.3,
     "book_value": 525.0,
-    "price_to_book": 3.43,
-    "dividend_yield_pct": 0.44,
+    "price_to_book": 3.35,
+    "dividend_yield_pct": 0.45,
     "borrowings_crore": 2638.0,
     "net_worth_crore": 19090.0,
     "debt_to_equity": 0.14,
@@ -4169,12 +4169,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "OFSS": {
    "sector": "Information Technology",
-   "eps": 408.8,
-   "shares": 87169554,
+   "eps": 410.09,
+   "shares": 87168984,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 10.0,
@@ -4187,8 +4187,8 @@
     "roe_3y_avg_pct": 30.0,
     "roce_pct": 45.3,
     "book_value": 883.0,
-    "price_to_book": 10.79,
-    "dividend_yield_pct": 4.2,
+    "price_to_book": 10.59,
+    "dividend_yield_pct": 4.28,
     "borrowings_crore": 36.0,
     "net_worth_crore": 7689.0,
     "debt_to_equity": 0.0,
@@ -4199,12 +4199,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "OIL": {
    "sector": "Oil Gas & Consumable Fuels",
-   "eps": 56.8,
-   "shares": 1624694836,
+   "eps": 56.75,
+   "shares": 1627788462,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": -3.0,
@@ -4217,8 +4217,8 @@
     "roe_3y_avg_pct": 14.0,
     "roce_pct": 11.5,
     "book_value": 393.0,
-    "price_to_book": 1.08,
-    "dividend_yield_pct": 2.7,
+    "price_to_book": 1.06,
+    "dividend_yield_pct": 2.76,
     "borrowings_crore": 41302.0,
     "net_worth_crore": 63985.0,
     "debt_to_equity": 0.65,
@@ -4229,12 +4229,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ONGC": {
    "sector": "Oil Gas & Consumable Fuels",
    "eps": 39.6,
-   "shares": 12572764977,
+   "shares": 12553594470,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": -1.0,
@@ -4248,7 +4248,7 @@
     "roce_pct": 14.2,
     "book_value": 318.0,
     "price_to_book": 0.68,
-    "dividend_yield_pct": 6.11,
+    "dividend_yield_pct": 6.12,
     "borrowings_crore": 183002.0,
     "net_worth_crore": 400573.0,
     "debt_to_equity": 0.46,
@@ -4259,7 +4259,7 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "PAGEIND": {
    "sector": "Textiles",
@@ -4289,12 +4289,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "PATANJALI": {
    "sector": "Fast Moving Consumer Goods",
-   "eps": 19.01,
-   "shares": 1088104575,
+   "eps": 19.04,
+   "shares": 1089393939,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": null,
@@ -4307,8 +4307,8 @@
     "roe_3y_avg_pct": null,
     "roce_pct": 12.1,
     "book_value": 124.0,
-    "price_to_book": 2.47,
-    "dividend_yield_pct": 1.63,
+    "price_to_book": 2.4,
+    "dividend_yield_pct": 1.68,
     "borrowings_crore": 2981.0,
     "net_worth_crore": 13446.0,
     "debt_to_equity": 0.22,
@@ -4319,12 +4319,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "PAYTM": {
    "sector": "Financial Services",
-   "eps": 13.04,
-   "shares": 642568472,
+   "eps": 13.1,
+   "shares": 642569832,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 2.0,
@@ -4337,7 +4337,7 @@
     "roe_3y_avg_pct": -5.0,
     "roce_pct": 4.96,
     "book_value": 259.0,
-    "price_to_book": 6.34,
+    "price_to_book": 6.22,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 256.0,
     "net_worth_crore": 16604.0,
@@ -4349,12 +4349,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "PERSISTENT": {
    "sector": "Information Technology",
-   "eps": 112.83,
-   "shares": 165834123,
+   "eps": 112.8,
+   "shares": 165834300,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 21.0,
@@ -4367,8 +4367,8 @@
     "roe_3y_avg_pct": 26.0,
     "roce_pct": 34.4,
     "book_value": 544.0,
-    "price_to_book": 11.64,
-    "dividend_yield_pct": 0.63,
+    "price_to_book": 11.09,
+    "dividend_yield_pct": 0.66,
     "borrowings_crore": 575.0,
     "net_worth_crore": 8590.0,
     "debt_to_equity": 0.07,
@@ -4379,12 +4379,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "PFC": {
    "sector": "Financial Services",
-   "eps": 79.79,
-   "shares": 3304383117,
+   "eps": 79.84,
+   "shares": 3297934426,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 14.0,
@@ -4398,7 +4398,7 @@
     "roce_pct": 9.71,
     "book_value": 445.0,
     "price_to_book": 0.69,
-    "dividend_yield_pct": 6.01,
+    "dividend_yield_pct": 6.09,
     "borrowings_crore": null,
     "net_worth_crore": 146874.0,
     "debt_to_equity": null,
@@ -4409,12 +4409,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "PHOENIXLTD": {
    "sector": "Realty",
-   "eps": 36.85,
-   "shares": 357702280,
+   "eps": 36.87,
+   "shares": 357688289,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 19.0,
@@ -4427,7 +4427,7 @@
     "roe_3y_avg_pct": 11.0,
     "roce_pct": 12.4,
     "book_value": 254.0,
-    "price_to_book": 8.81,
+    "price_to_book": 9.04,
     "dividend_yield_pct": 0.11,
     "borrowings_crore": 6116.0,
     "net_worth_crore": 9100.0,
@@ -4439,12 +4439,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "PIDILITIND": {
    "sector": "Chemicals",
-   "eps": 26.34,
-   "shares": 1018305191,
+   "eps": 26.35,
+   "shares": 1018557875,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 7.0,
@@ -4457,8 +4457,8 @@
     "roe_3y_avg_pct": 23.0,
     "roce_pct": 31.0,
     "book_value": 110.0,
-    "price_to_book": 14.54,
-    "dividend_yield_pct": 0.72,
+    "price_to_book": 14.37,
+    "dividend_yield_pct": 0.73,
     "borrowings_crore": 351.0,
     "net_worth_crore": 11212.0,
     "debt_to_equity": 0.03,
@@ -4469,12 +4469,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "PIIND": {
    "sector": "Chemicals",
-   "eps": 52.25,
-   "shares": 151709531,
+   "eps": 52.38,
+   "shares": 151721440,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 1.0,
@@ -4487,8 +4487,8 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 15.0,
     "book_value": 755.0,
-    "price_to_book": 1.75,
-    "dividend_yield_pct": 1.13,
+    "price_to_book": 1.69,
+    "dividend_yield_pct": 1.17,
     "borrowings_crore": 300.0,
     "net_worth_crore": 11457.0,
     "debt_to_equity": 0.03,
@@ -4499,12 +4499,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "PNB": {
    "sector": "Financial Services",
-   "eps": 19.86,
-   "shares": 11510851064,
+   "eps": 19.83,
+   "shares": 11532605634,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 15.0,
@@ -4518,7 +4518,7 @@
     "roce_pct": 6.13,
     "book_value": 140.0,
     "price_to_book": 1.01,
-    "dividend_yield_pct": 2.12,
+    "dividend_yield_pct": 2.11,
     "borrowings_crore": null,
     "net_worth_crore": 160982.0,
     "debt_to_equity": null,
@@ -4529,12 +4529,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "POLICYBZR": {
    "sector": "Financial Services",
-   "eps": 17.3,
-   "shares": 465586817,
+   "eps": 17.31,
+   "shares": 465623472,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 38.0,
@@ -4547,7 +4547,7 @@
     "roe_3y_avg_pct": 6.0,
     "roce_pct": 10.3,
     "book_value": 168.0,
-    "price_to_book": 7.4,
+    "price_to_book": 7.3,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 410.0,
     "net_worth_crore": 7775.0,
@@ -4559,12 +4559,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "POLYCAB": {
    "sector": "Capital Goods",
-   "eps": 209.4,
-   "shares": 150710204,
+   "eps": 209.62,
+   "shares": 150709951,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 27.0,
@@ -4577,8 +4577,8 @@
     "roe_3y_avg_pct": 23.0,
     "roce_pct": 33.2,
     "book_value": 869.0,
-    "price_to_book": 8.46,
-    "dividend_yield_pct": 0.64,
+    "price_to_book": 8.15,
+    "dividend_yield_pct": 0.66,
     "borrowings_crore": 272.0,
     "net_worth_crore": 13094.0,
     "debt_to_equity": 0.02,
@@ -4589,12 +4589,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "POWERGRID": {
    "sector": "Power",
-   "eps": 17.45,
-   "shares": 9290149813,
+   "eps": 17.4,
+   "shares": 9293656716,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 1.0,
@@ -4607,8 +4607,8 @@
     "roe_3y_avg_pct": 17.0,
     "roce_pct": 9.1,
     "book_value": 115.0,
-    "price_to_book": 2.32,
-    "dividend_yield_pct": 3.37,
+    "price_to_book": 2.33,
+    "dividend_yield_pct": 3.36,
     "borrowings_crore": 151269.0,
     "net_worth_crore": 106749.0,
     "debt_to_equity": 1.42,
@@ -4619,7 +4619,7 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "POWERINDIA": {
    "sector": "Capital Goods",
@@ -4649,12 +4649,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "PREMIERENE": {
    "sector": "Capital Goods",
-   "eps": 38.93,
-   "shares": 454083694,
+   "eps": 39.06,
+   "shares": 454182077,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 76.0,
@@ -4667,7 +4667,7 @@
     "roe_3y_avg_pct": 45.0,
     "roce_pct": 32.7,
     "book_value": 114.0,
-    "price_to_book": 6.08,
+    "price_to_book": 6.17,
     "dividend_yield_pct": 0.14,
     "borrowings_crore": 3732.0,
     "net_worth_crore": 5169.0,
@@ -4679,12 +4679,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "PRESTIGE": {
    "sector": "Realty",
-   "eps": 21.66,
-   "shares": 430784672,
+   "eps": 21.65,
+   "shares": 430652174,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 15.0,
@@ -4697,7 +4697,7 @@
     "roe_3y_avg_pct": 6.0,
     "roce_pct": 10.4,
     "book_value": 386.0,
-    "price_to_book": 4.26,
+    "price_to_book": 4.29,
     "dividend_yield_pct": 0.12,
     "borrowings_crore": 16882.0,
     "net_worth_crore": 16647.0,
@@ -4709,12 +4709,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "RADICO": {
    "sector": "Fast Moving Consumer Goods",
-   "eps": 59.97,
-   "shares": 133990136,
+   "eps": 59.99,
+   "shares": 133988194,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 24.0,
@@ -4727,7 +4727,7 @@
     "roe_3y_avg_pct": 15.0,
     "roce_pct": 24.2,
     "book_value": 274.0,
-    "price_to_book": 15.54,
+    "price_to_book": 15.46,
     "dividend_yield_pct": 0.21,
     "borrowings_crore": 394.0,
     "net_worth_crore": 3670.0,
@@ -4739,12 +4739,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "RECLTD": {
    "sector": "Financial Services",
-   "eps": 57.29,
-   "shares": 2636523297,
+   "eps": 57.38,
+   "shares": 2631821429,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 15.0,
@@ -4758,7 +4758,7 @@
     "roce_pct": 9.71,
     "book_value": 362.0,
     "price_to_book": 0.77,
-    "dividend_yield_pct": 6.64,
+    "dividend_yield_pct": 6.63,
     "borrowings_crore": null,
     "net_worth_crore": 95219.0,
     "debt_to_equity": null,
@@ -4769,12 +4769,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "RELIANCE": {
    "sector": "Oil Gas & Consumable Fuels",
-   "eps": 60.59,
-   "shares": 13527063107,
+   "eps": 60.84,
+   "shares": 13530333605,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 6.0,
@@ -4787,7 +4787,7 @@
     "roe_3y_avg_pct": 9.0,
     "roce_pct": 10.3,
     "book_value": 698.0,
-    "price_to_book": 1.77,
+    "price_to_book": 1.76,
     "dividend_yield_pct": 0.49,
     "borrowings_crore": 405322.0,
     "net_worth_crore": 944404.0,
@@ -4799,12 +4799,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "RVNL": {
    "sector": "Construction",
-   "eps": 4.41,
-   "shares": 2083901099,
+   "eps": 4.42,
+   "shares": 2079347826,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 0.0,
@@ -4817,8 +4817,8 @@
     "roe_3y_avg_pct": 14.0,
     "roce_pct": 10.8,
     "book_value": 48.4,
-    "price_to_book": 3.76,
-    "dividend_yield_pct": 0.94,
+    "price_to_book": 3.8,
+    "dividend_yield_pct": 0.93,
     "borrowings_crore": 4308.0,
     "net_worth_crore": 10101.0,
     "debt_to_equity": 0.43,
@@ -4829,12 +4829,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SAIL": {
    "sector": "Metals & Mining",
-   "eps": 14.53,
-   "shares": 4128896104,
+   "eps": 14.43,
+   "shares": 4137254902,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 2.0,
@@ -4847,7 +4847,7 @@
     "roe_3y_avg_pct": 6.0,
     "roce_pct": 7.92,
     "book_value": 151.0,
-    "price_to_book": 1.02,
+    "price_to_book": 1.01,
     "dividend_yield_pct": 1.53,
     "borrowings_crore": 31464.0,
     "net_worth_crore": 62520.0,
@@ -4859,7 +4859,7 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SBICARD": {
    "sector": "Financial Services",
@@ -4889,7 +4889,7 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SBILIFE": {
    "sector": "Financial Services",
@@ -4919,12 +4919,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SBIN": {
    "sector": "Financial Services",
-   "eps": 92.56,
-   "shares": 9230766390,
+   "eps": 92.54,
+   "shares": 9230769231,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 14.0,
@@ -4937,8 +4937,8 @@
     "roe_3y_avg_pct": 17.0,
     "roce_pct": 6.13,
     "book_value": 728.0,
-    "price_to_book": 1.49,
-    "dividend_yield_pct": 1.6,
+    "price_to_book": 1.5,
+    "dividend_yield_pct": 1.59,
     "borrowings_crore": null,
     "net_worth_crore": 671592.0,
     "debt_to_equity": null,
@@ -4949,12 +4949,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SHRIRAMFIN": {
    "sector": "Financial Services",
-   "eps": 53.9,
-   "shares": 2352895928,
+   "eps": 53.83,
+   "shares": 2353979358,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 16.0,
@@ -4967,8 +4967,8 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 11.5,
     "book_value": 474.0,
-    "price_to_book": 1.86,
-    "dividend_yield_pct": 1.22,
+    "price_to_book": 1.84,
+    "dividend_yield_pct": 1.24,
     "borrowings_crore": null,
     "net_worth_crore": 111435.0,
     "debt_to_equity": null,
@@ -4979,12 +4979,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SIEMENS": {
    "sector": "Capital Goods",
-   "eps": 42.89,
-   "shares": 356084211,
+   "eps": 42.87,
+   "shares": 356120805,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 1.0,
@@ -4997,8 +4997,8 @@
     "roe_3y_avg_pct": 17.0,
     "roce_pct": 21.4,
     "book_value": 444.0,
-    "price_to_book": 8.56,
-    "dividend_yield_pct": 0.47,
+    "price_to_book": 8.39,
+    "dividend_yield_pct": 0.48,
     "borrowings_crore": 385.0,
     "net_worth_crore": 15800.0,
     "debt_to_equity": 0.02,
@@ -5009,12 +5009,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SOLARINDS": {
    "sector": "Chemicals",
-   "eps": 250.13,
-   "shares": 90490206,
+   "eps": 250.19,
+   "shares": 90490226,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 12.0,
@@ -5027,7 +5027,7 @@
     "roe_3y_avg_pct": 32.0,
     "roce_pct": 38.1,
     "book_value": 848.0,
-    "price_to_book": 23.48,
+    "price_to_book": 22.92,
     "dividend_yield_pct": 0.06,
     "borrowings_crore": 1788.0,
     "net_worth_crore": 7673.0,
@@ -5039,12 +5039,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SRF": {
    "sector": "Chemicals",
-   "eps": 79.58,
-   "shares": 296404239,
+   "eps": 79.7,
+   "shares": 296412999,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 2.0,
@@ -5057,8 +5057,8 @@
     "roe_3y_avg_pct": 12.0,
     "roce_pct": 14.6,
     "book_value": 516.0,
-    "price_to_book": 5.12,
-    "dividend_yield_pct": 0.34,
+    "price_to_book": 4.71,
+    "dividend_yield_pct": 0.37,
     "borrowings_crore": 5375.0,
     "net_worth_crore": 15304.0,
     "debt_to_equity": 0.35,
@@ -5069,12 +5069,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SUNPHARMA": {
    "sector": "Healthcare",
-   "eps": 51.31,
-   "shares": 2399333333,
+   "eps": 51.33,
+   "shares": 2399896714,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 10.0,
@@ -5087,8 +5087,8 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 20.5,
     "book_value": 372.0,
-    "price_to_book": 5.81,
-    "dividend_yield_pct": 0.74,
+    "price_to_book": 5.73,
+    "dividend_yield_pct": 0.75,
     "borrowings_crore": 3241.0,
     "net_worth_crore": 89280.0,
     "debt_to_equity": 0.04,
@@ -5099,12 +5099,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SUPREMEIND": {
    "sector": "Capital Goods",
-   "eps": 88.92,
-   "shares": 127026936,
+   "eps": 88.98,
+   "shares": 127022822,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 7.0,
@@ -5117,8 +5117,8 @@
     "roe_3y_avg_pct": 18.0,
     "roce_pct": 20.7,
     "book_value": 503.0,
-    "price_to_book": 5.9,
-    "dividend_yield_pct": 1.21,
+    "price_to_book": 5.75,
+    "dividend_yield_pct": 1.24,
     "borrowings_crore": 80.0,
     "net_worth_crore": 6393.0,
     "debt_to_equity": 0.01,
@@ -5129,12 +5129,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SUZLON": {
    "sector": "Capital Goods",
    "eps": 1.66,
-   "shares": 13628437500,
+   "shares": 13636774194,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 41.0,
@@ -5147,7 +5147,7 @@
     "roe_3y_avg_pct": 38.0,
     "roce_pct": 34.2,
     "book_value": 7.54,
-    "price_to_book": 4.24,
+    "price_to_book": 4.11,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 673.0,
     "net_worth_crore": 10277.0,
@@ -5159,12 +5159,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "SWIGGY": {
    "sector": "Consumer Services",
    "eps": null,
-   "shares": 2760187793,
+   "shares": 2759368932,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 41.0,
@@ -5177,7 +5177,7 @@
     "roe_3y_avg_pct": null,
     "roce_pct": -24.1,
     "book_value": 61.5,
-    "price_to_book": 3.46,
+    "price_to_book": 3.35,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 2514.0,
     "net_worth_crore": 16970.0,
@@ -5189,12 +5189,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TATACAP": {
    "sector": "Financial Services",
    "eps": 14.16,
-   "shares": 4243620178,
+   "shares": 4244866469,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 32.0,
@@ -5219,12 +5219,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TATACOMM": {
    "sector": "Telecommunication",
-   "eps": 42.47,
-   "shares": 285079818,
+   "eps": 42.45,
+   "shares": 285189504,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 12.0,
@@ -5237,8 +5237,8 @@
     "roe_3y_avg_pct": 48.0,
     "roce_pct": 14.6,
     "book_value": 119.0,
-    "price_to_book": 14.74,
-    "dividend_yield_pct": 1.0,
+    "price_to_book": 14.41,
+    "dividend_yield_pct": 1.02,
     "borrowings_crore": 13369.0,
     "net_worth_crore": 3401.0,
     "debt_to_equity": 3.93,
@@ -5249,12 +5249,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TATACONSUM": {
    "sector": "Fast Moving Consumer Goods",
-   "eps": 17.37,
-   "shares": 989627706,
+   "eps": 17.38,
+   "shares": 989710526,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 14.0,
@@ -5267,8 +5267,8 @@
     "roe_3y_avg_pct": 8.0,
     "roce_pct": 9.24,
     "book_value": 223.0,
-    "price_to_book": 5.18,
-    "dividend_yield_pct": 0.87,
+    "price_to_book": 5.11,
+    "dividend_yield_pct": 0.88,
     "borrowings_crore": 2504.0,
     "net_worth_crore": 22102.0,
     "debt_to_equity": 0.11,
@@ -5279,12 +5279,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TATAPOWER": {
    "sector": "Power",
-   "eps": 13.39,
-   "shares": 3199567901,
+   "eps": 13.43,
+   "shares": 3194605678,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 4.0,
@@ -5297,8 +5297,8 @@
     "roe_3y_avg_pct": 11.0,
     "roce_pct": 10.5,
     "book_value": 130.0,
-    "price_to_book": 2.49,
-    "dividend_yield_pct": 0.77,
+    "price_to_book": 2.44,
+    "dividend_yield_pct": 0.79,
     "borrowings_crore": 79142.0,
     "net_worth_crore": 41449.0,
     "debt_to_equity": 1.91,
@@ -5309,12 +5309,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TATASTEEL": {
    "sector": "Metals & Mining",
-   "eps": 9.53,
-   "shares": 12476521739,
+   "eps": 9.46,
+   "shares": 12515949367,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": -2.0,
@@ -5327,8 +5327,8 @@
     "roe_3y_avg_pct": 7.0,
     "roce_pct": 12.5,
     "book_value": 83.1,
-    "price_to_book": 1.94,
-    "dividend_yield_pct": 2.49,
+    "price_to_book": 1.9,
+    "dividend_yield_pct": 2.53,
     "borrowings_crore": 102368.0,
     "net_worth_crore": 103736.0,
     "debt_to_equity": 0.99,
@@ -5339,12 +5339,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TCS": {
    "sector": "Information Technology",
-   "eps": 151.45,
-   "shares": 3617657120,
+   "eps": 150.91,
+   "shares": 3617939394,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 6.0,
@@ -5357,8 +5357,8 @@
     "roe_3y_avg_pct": 52.0,
     "roce_pct": 63.0,
     "book_value": 329.0,
-    "price_to_book": 7.64,
-    "dividend_yield_pct": 2.55,
+    "price_to_book": 7.52,
+    "dividend_yield_pct": 2.59,
     "borrowings_crore": 11808.0,
     "net_worth_crore": 118986.0,
     "debt_to_equity": 0.1,
@@ -5369,12 +5369,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TECHM": {
    "sector": "Information Technology",
-   "eps": 29.11,
-   "shares": 1962342437,
+   "eps": 29.12,
+   "shares": 1960650954,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 2.0,
@@ -5387,8 +5387,8 @@
     "roe_3y_avg_pct": 14.0,
     "roce_pct": 23.1,
     "book_value": 151.0,
-    "price_to_book": 6.3,
-    "dividend_yield_pct": 2.68,
+    "price_to_book": 5.9,
+    "dividend_yield_pct": 2.86,
     "borrowings_crore": 2184.0,
     "net_worth_crore": 29673.0,
     "debt_to_equity": 0.07,
@@ -5399,12 +5399,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TIINDIA": {
    "sector": "Automobile and Auto Components",
-   "eps": 35.61,
-   "shares": 193608147,
+   "eps": 35.59,
+   "shares": 193544814,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 15.0,
@@ -5417,8 +5417,8 @@
     "roe_3y_avg_pct": 15.0,
     "roce_pct": 17.1,
     "book_value": 419.0,
-    "price_to_book": 4.92,
-    "dividend_yield_pct": 0.17,
+    "price_to_book": 4.74,
+    "dividend_yield_pct": 0.18,
     "borrowings_crore": 910.0,
     "net_worth_crore": 8110.0,
     "debt_to_equity": 0.11,
@@ -5429,12 +5429,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TITAN": {
    "sector": "Consumer Durables",
-   "eps": 80.1,
-   "shares": 887785744,
+   "eps": 80.13,
+   "shares": 887786851,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 29.0,
@@ -5447,8 +5447,8 @@
     "roe_3y_avg_pct": 34.0,
     "roce_pct": 20.5,
     "book_value": 206.0,
-    "price_to_book": 23.02,
-    "dividend_yield_pct": 0.32,
+    "price_to_book": 23.18,
+    "dividend_yield_pct": 0.31,
     "borrowings_crore": 27638.0,
     "net_worth_crore": 18263.0,
     "debt_to_equity": 1.51,
@@ -5459,12 +5459,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TMCV": {
    "sector": "Capital Goods",
-   "eps": 19.39,
-   "shares": 3681525424,
+   "eps": 19.37,
+   "shares": 3683765586,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": null,
@@ -5477,8 +5477,8 @@
     "roe_3y_avg_pct": null,
     "roce_pct": 35.9,
     "book_value": 41.5,
-    "price_to_book": 9.95,
-    "dividend_yield_pct": 0.97,
+    "price_to_book": 9.66,
+    "dividend_yield_pct": 1.0,
     "borrowings_crore": 3780.0,
     "net_worth_crore": 15288.0,
     "debt_to_equity": 0.25,
@@ -5489,12 +5489,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TMPV": {
    "sector": "Automobile and Auto Components",
-   "eps": 12.94,
-   "shares": 3685258964,
+   "eps": 12.89,
+   "shares": 3679360000,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": -1.0,
@@ -5508,7 +5508,7 @@
     "roce_pct": 2.73,
     "book_value": 285.0,
     "price_to_book": 0.88,
-    "dividend_yield_pct": 1.19,
+    "dividend_yield_pct": 1.2,
     "borrowings_crore": 88772.0,
     "net_worth_crore": 105126.0,
     "debt_to_equity": 0.84,
@@ -5519,12 +5519,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TORNTPHARM": {
    "sector": "Healthcare",
-   "eps": 57.06,
-   "shares": 380405933,
+   "eps": 57.09,
+   "shares": 380367546,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 13.0,
@@ -5537,7 +5537,7 @@
     "roe_3y_avg_pct": 26.0,
     "roce_pct": 15.2,
     "book_value": 483.0,
-    "price_to_book": 10.61,
+    "price_to_book": 10.59,
     "dividend_yield_pct": 0.74,
     "borrowings_crore": 14107.0,
     "net_worth_crore": 18373.0,
@@ -5549,12 +5549,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TRENT": {
    "sector": "Consumer Services",
-   "eps": 35.9,
-   "shares": 533233385,
+   "eps": 35.92,
+   "shares": 533232638,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 35.0,
@@ -5567,7 +5567,7 @@
     "roe_3y_avg_pct": 29.0,
     "roce_pct": 28.3,
     "book_value": 146.0,
-    "price_to_book": 22.16,
+    "price_to_book": 21.99,
     "dividend_yield_pct": 0.12,
     "borrowings_crore": 2328.0,
     "net_worth_crore": 7769.0,
@@ -5579,12 +5579,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "TVSMOTOR": {
    "sector": "Automobile and Auto Components",
-   "eps": 81.26,
-   "shares": 475086895,
+   "eps": 81.23,
+   "shares": 475087264,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 21.0,
@@ -5597,7 +5597,7 @@
     "roe_3y_avg_pct": 30.0,
     "roce_pct": 17.4,
     "book_value": 239.0,
-    "price_to_book": 17.82,
+    "price_to_book": 17.74,
     "dividend_yield_pct": 0.28,
     "borrowings_crore": 39453.0,
     "net_worth_crore": 11348.0,
@@ -5609,12 +5609,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ULTRACEMCO": {
    "sector": "Construction Materials",
-   "eps": 301.53,
-   "shares": 294679389,
+   "eps": 301.71,
+   "shares": 294679156,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 12.0,
@@ -5628,7 +5628,7 @@
     "roce_pct": 12.7,
     "book_value": 2497.0,
     "price_to_book": 4.72,
-    "dividend_yield_pct": 2.04,
+    "dividend_yield_pct": 2.03,
     "borrowings_crore": 29289.0,
     "net_worth_crore": 73588.0,
     "debt_to_equity": 0.4,
@@ -5639,12 +5639,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "UNIONBANK": {
    "sector": "Financial Services",
-   "eps": 28.8,
-   "shares": 7637897436,
+   "eps": 28.74,
+   "shares": 7650765306,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 10.0,
@@ -5657,8 +5657,8 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 6.3,
     "book_value": 189.0,
-    "price_to_book": 1.03,
-    "dividend_yield_pct": 2.56,
+    "price_to_book": 1.04,
+    "dividend_yield_pct": 2.55,
     "borrowings_crore": null,
     "net_worth_crore": 144181.0,
     "debt_to_equity": null,
@@ -5669,12 +5669,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "UNITDSPR": {
    "sector": "Fast Moving Consumer Goods",
-   "eps": 24.92,
-   "shares": 727248753,
+   "eps": 24.93,
+   "shares": 727245509,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 6.0,
@@ -5687,8 +5687,8 @@
     "roe_3y_avg_pct": 21.0,
     "roce_pct": 26.4,
     "book_value": 125.0,
-    "price_to_book": 11.22,
-    "dividend_yield_pct": 1.21,
+    "price_to_book": 10.69,
+    "dividend_yield_pct": 1.27,
     "borrowings_crore": 430.0,
     "net_worth_crore": 9062.0,
     "debt_to_equity": 0.05,
@@ -5699,12 +5699,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "UPL": {
    "sector": "Chemicals",
-   "eps": 22.64,
-   "shares": 844759036,
+   "eps": 22.62,
+   "shares": 844070248,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": -1.0,
@@ -5717,8 +5717,8 @@
     "roe_3y_avg_pct": 2.0,
     "roce_pct": 10.1,
     "book_value": 413.0,
-    "price_to_book": 1.21,
-    "dividend_yield_pct": 1.2,
+    "price_to_book": 1.17,
+    "dividend_yield_pct": 1.24,
     "borrowings_crore": 34240.0,
     "net_worth_crore": 34824.0,
     "debt_to_equity": 0.98,
@@ -5729,12 +5729,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "VAML": {
    "sector": "Metals & Mining",
-   "eps": 38.25,
-   "shares": 3912086957,
+   "eps": 38.29,
+   "shares": 3908714286,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": null,
@@ -5747,8 +5747,8 @@
     "roe_3y_avg_pct": null,
     "roce_pct": null,
     "book_value": 59.0,
-    "price_to_book": 5.85,
-    "dividend_yield_pct": 2.32,
+    "price_to_book": 5.93,
+    "dividend_yield_pct": 2.29,
     "borrowings_crore": 32849.0,
     "net_worth_crore": 23056.0,
     "debt_to_equity": 1.42,
@@ -5759,12 +5759,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "VBL": {
    "sector": "Fast Moving Consumer Goods",
-   "eps": 10.21,
-   "shares": 3382546729,
+   "eps": 10.22,
+   "shares": 3384162679,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 18.0,
@@ -5776,25 +5776,25 @@
     "roe_pct": 16.4,
     "roe_3y_avg_pct": 22.0,
     "roce_pct": 19.7,
-    "book_value": 57.9,
-    "price_to_book": 7.39,
-    "dividend_yield_pct": 0.35,
-    "borrowings_crore": 2508.0,
-    "net_worth_crore": 19578.0,
-    "debt_to_equity": 0.13,
-    "balance_sheet_as_of": "Dec 2025",
+    "book_value": 64.4,
+    "price_to_book": 6.49,
+    "dividend_yield_pct": 0.36,
+    "borrowings_crore": 3484.0,
+    "net_worth_crore": 21770.0,
+    "debt_to_equity": 0.16,
+    "balance_sheet_as_of": "Jun 2026",
     "growth_periods_years": [
      3,
      5
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "VEDL": {
    "sector": "Metals & Mining",
-   "eps": 33.73,
-   "shares": 3914711111,
+   "eps": 33.74,
+   "shares": 3910405405,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": -19.0,
@@ -5807,8 +5807,8 @@
     "roe_3y_avg_pct": 31.0,
     "roce_pct": 16.1,
     "book_value": 32.6,
-    "price_to_book": 6.9,
-    "dividend_yield_pct": 15.1,
+    "price_to_book": 6.81,
+    "dividend_yield_pct": 15.3,
     "borrowings_crore": 31113.0,
     "net_worth_crore": 12761.0,
     "debt_to_equity": 2.44,
@@ -5819,12 +5819,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "VMM": {
    "sector": "Consumer Services",
-   "eps": 1.92,
-   "shares": 4683821805,
+   "eps": 1.91,
+   "shares": 4686094317,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 19.0,
@@ -5837,7 +5837,7 @@
     "roe_3y_avg_pct": 11.0,
     "roce_pct": 15.2,
     "book_value": 16.8,
-    "price_to_book": 5.08,
+    "price_to_book": 4.92,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": 2123.0,
     "net_worth_crore": 7896.0,
@@ -5849,12 +5849,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "VOLTAS": {
    "sector": "Consumer Durables",
-   "eps": 14.66,
-   "shares": 330969388,
+   "eps": 14.68,
+   "shares": 330737123,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 14.0,
@@ -5867,8 +5867,8 @@
     "roe_3y_avg_pct": 8.0,
     "roce_pct": 9.04,
     "book_value": 204.0,
-    "price_to_book": 5.76,
-    "dividend_yield_pct": 0.34,
+    "price_to_book": 5.52,
+    "dividend_yield_pct": 0.36,
     "borrowings_crore": 1563.0,
     "net_worth_crore": 6749.0,
     "debt_to_equity": 0.23,
@@ -5879,12 +5879,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "WAAREEENER": {
    "sector": "Capital Goods",
-   "eps": 135.14,
-   "shares": 287650000,
+   "eps": 135.49,
+   "shares": 287650728,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 58.0,
@@ -5897,8 +5897,8 @@
     "roe_3y_avg_pct": 31.0,
     "roce_pct": 38.4,
     "book_value": 557.0,
-    "price_to_book": 3.59,
-    "dividend_yield_pct": 0.2,
+    "price_to_book": 3.45,
+    "dividend_yield_pct": 0.21,
     "borrowings_crore": 5293.0,
     "net_worth_crore": 16020.0,
     "debt_to_equity": 0.33,
@@ -5909,12 +5909,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "WIPRO": {
    "sector": "Information Technology",
-   "eps": 13.29,
-   "shares": 9885736842,
+   "eps": 13.28,
+   "shares": 9913626374,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 1.0,
@@ -5927,8 +5927,8 @@
     "roe_3y_avg_pct": 16.0,
     "roce_pct": 17.8,
     "book_value": 79.7,
-    "price_to_book": 2.38,
-    "dividend_yield_pct": 5.8,
+    "price_to_book": 2.28,
+    "dividend_yield_pct": 6.04,
     "borrowings_crore": 22106.0,
     "net_worth_crore": 78959.0,
     "debt_to_equity": 0.28,
@@ -5939,12 +5939,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "YESBANK": {
    "sector": "Financial Services",
    "eps": 1.34,
-   "shares": 31341621622,
+   "shares": 31377157360,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 10.0,
@@ -5957,7 +5957,7 @@
     "roe_3y_avg_pct": 5.0,
     "roce_pct": 5.98,
     "book_value": 17.0,
-    "price_to_book": 1.09,
+    "price_to_book": 1.16,
     "dividend_yield_pct": 0.0,
     "borrowings_crore": null,
     "net_worth_crore": 53373.0,
@@ -5969,12 +5969,12 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   },
   "ZYDUSLIFE": {
    "sector": "Healthcare",
-   "eps": 45.39,
-   "shares": 997503759,
+   "eps": 45.49,
+   "shares": 997656489,
    "financials": {
     "figures": "consolidated",
     "sales_growth_3y_pct": 16.0,
@@ -5987,7 +5987,7 @@
     "roe_3y_avg_pct": 21.0,
     "roce_pct": 21.1,
     "book_value": 279.0,
-    "price_to_book": 4.77,
+    "price_to_book": 4.7,
     "dividend_yield_pct": 0.08,
     "borrowings_crore": 13966.0,
     "net_worth_crore": 27818.0,
@@ -5999,7 +5999,7 @@
     ],
     "ttm_months": 12
    },
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-26"
   }
  }
 }
